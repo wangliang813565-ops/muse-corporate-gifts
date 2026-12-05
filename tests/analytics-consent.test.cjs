@@ -7,11 +7,15 @@ function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={})
   const events={}, documentEvents={}, scripts=[], cookieWrites=[], stored=new Map();
   const key='muse-gifts-analytics-consent-v1';
   if(choice)stored.set(key,JSON.stringify({value:choice,at:Date.now()}));
-  const buttons=['granted','denied'].map(value=>({dataset:{analyticsChoice:value},addEventListener(_,fn){this.click=fn;},focus(){}}));
-  const panel={hidden:true,dataset:{measurementId:'G-TEST1234'},querySelectorAll(){return buttons;},querySelector(){return buttons[0];}};
+  const buttons=['granted','denied','analytics_and_ads'].map(value=>({dataset:{analyticsChoice:value},addEventListener(_,fn){this.click=fn;},focus(){}}));
+  const panel={hidden:true,dataset:{measurementId:'G-TEST1234',adsPixelId:'test-pixel'},querySelectorAll(){return buttons;},querySelector(){return buttons[0];}};
   const settings={hidden:true,addEventListener(_,fn){this.click=fn;},focus(){}};
   const context={URL,Date,JSON,encodeURIComponent,navigator:{},location:{hostname:host,origin:'https://'+host,pathname:'/ar/',search:'?email=private@example.com',hash:'#sensitive',reload(){context.reloaded=true;}},localStorage:{getItem(k){if(storageBlocked)throw Error('disabled');return stored.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('disabled');stored.set(k,v);}},document:{referrer:'https://example.com/private?email=person@example.com',getElementById(){return panel;},querySelector(){return settings;},createElement(){return {};},head:{appendChild(s){scripts.push(s);}}}};
   Object.defineProperty(context.document,'cookie',{get(){return '_ga=example; _ga_TEST1234=example; unrelated=keep';},set(v){cookieWrites.push(v);}});
+  context.URLSearchParams=URLSearchParams;
+  context.document.documentElement={dataset:{},lang:'en'};
+  context.document.dispatchEvent=()=>{};
+  context.CustomEvent=class{constructor(type){this.type=type;}};
   context.document.addEventListener=(name,fn)=>{documentEvents[name]=fn;};
   context.window=context;context.addEventListener=(name,fn)=>{events[name]=fn;};
   vm.runInNewContext(source,context);
@@ -80,4 +84,46 @@ test('prepare form, unrelated hosts, cancelled actions and right clicks do not c
 test('a tag failure does not stop normal link navigation',()=>{
   const b=browser({choice:'granted'});b.context.gtag=()=>{throw Error('unavailable');};
   assert.doesNotThrow(()=>click(b));
+});
+test('ad consent starts one pixel, reports real actions and excludes private brief data',()=>{
+  const b=browser({choice:'granted'});
+  click(b);
+  assert.equal(b.context.oaiq,undefined);
+  b.buttons[2].click();
+  b.buttons[2].click();
+  assert.equal(b.scripts.filter(s=>s.src==='https://bzrcdn.openai.com/sdk/oaiq.min.js').length,1);
+  const calls=()=>JSON.parse(JSON.stringify(Array.from(b.context.oaiq.q,a=>Array.from(a))));
+  assert.deepEqual(calls(),[['consent',true],['init',{pixelId:'test-pixel'}]]);
+  b.documentEvents['gift-detail-opened']({detail:{productId:'muse-cup'}});
+  click(b,{href:'https://wa.me/999'});click(b,{defaultPrevented:true});click(b);
+  assert.deepEqual(calls().slice(2),[
+    ['measure','contents_viewed',{type:'contents',contents:[{id:'muse-cup',content_type:'product'}]},{opt_out:true}],
+    ['measure','custom',{type:'custom'},{custom_event_name:'whatsapp_click',opt_out:true}]
+  ]);
+  b.buttons[0].click();
+  click(b);
+  assert.deepEqual(calls().at(-1),['consent',false]);
+  assert.equal(b.context.reloaded,undefined);
+  assert.equal(whatsappEvents(b).length,3);
+});
+test('a saved ad opt-in is revoked across tabs and ignored on preview domains',()=>{
+  const b=browser({choice:'analytics_and_ads'});
+  b.stored.delete(b.key);b.events.storage({key:null});click(b);
+  assert.equal(b.context.oaiq.q.at(-1)[1],false);
+  assert.equal(b.context.reloaded,true);
+  assert.equal(browser({host:'example.test',choice:'analytics_and_ads'}).scripts.length,0);
+});
+test('paid drafts use only an allowlisted visible reference and are restored on withdrawal',()=>{
+  const b=browser();
+  const link={href:'https://wa.me/971525682660?text=Existing',dataset:{}};
+  b.context.document.querySelectorAll=()=>[link];
+  b.context.location.search='?utm_source=chatgpt&utm_medium=paid&utm_campaign=gcc_cafe_cups&email=private';
+  b.buttons[2].click();
+  assert.equal(new URL(link.href).searchParams.get('text'),'Existing\n\nRef: CG-CUPS');
+  assert.equal(b.context.document.documentElement.dataset.enquiryReference,'CG-CUPS');
+  b.buttons[0].click();
+  assert.equal(link.href,'https://wa.me/971525682660?text=Existing');
+  b.context.location.search='?utm_source=chatgpt&utm_medium=paid&utm_campaign=__proto__';
+  b.buttons[2].click();
+  assert.equal(b.context.document.documentElement.dataset.enquiryReference,'');
 });

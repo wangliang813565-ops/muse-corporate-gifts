@@ -180,6 +180,7 @@
     detailAdd.textContent = selected.has(id) ? `${ui.added} ✓` : `${ui.add} +`;
     detailAdd.setAttribute('aria-pressed',String(selected.has(id)));
     dialog.showModal(); document.body.classList.add('gift-dialog-open');
+    document.dispatchEvent(new CustomEvent('gift-detail-opened', {detail: {productId: p.id}}));
   }
   studio.querySelectorAll('[data-view]').forEach(button => button.addEventListener('click', () => openDetail(button.dataset.view,button)));
   studio.querySelector('[data-close]').addEventListener('click', () => dialog.close());
@@ -213,12 +214,15 @@
     const lines = [copy.messageIntro,'',...fields.map(([label,value])=>`${label}: ${value}`),'',`${copy.selectedText}:`,selected.size ? [...selected.values()].map(p=>`• ${title(p)}`).join('\n') : copy.noProducts];
     if (fieldText('notes')) lines.push('',`${copy.notesText}: ${fieldText('notes')}`);
     lines.push('',`${copy.sourceText}: ${studio.dataset.source}`);
+    const enquiryReference = document.documentElement.dataset.enquiryReference;
+    if (enquiryReference) lines.push(`Ref: ${enquiryReference}`);
     const text = lines.join('\n'); message.value = text;
     const url = new URL(`https://wa.me/${studio.dataset.phone}`); url.searchParams.set('text',text); sendLink.href = url.href;
     form.hidden = true; review.hidden = false;
     if (focus) document.getElementById('cg-review-heading').focus();
   }
   form.addEventListener('submit', event => {event.preventDefault(); if (form.reportValidity()) showReview();});
+  document.addEventListener('gift-enquiry-reference-changed', () => {if (!review.hidden) showReview(false);});
   studio.querySelector('[data-edit]').addEventListener('click', () => {review.hidden = true; form.hidden = false; form.elements.occasion.focus();});
   try {const saved = JSON.parse(sessionStorage.getItem('muse-gift-list-v2') || '[]'); if (Array.isArray(saved)) saved.filter(id=>products.has(id)).forEach(id=>selected.set(id,products.get(id)));} catch (_) { /* Ignore invalid local state. */ }
   function revealOccasionAnchor() {
