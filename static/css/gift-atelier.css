@@ -56,3 +56,9 @@ body.page-corporate-gifts{--cg-ink:#2b211e;--cg-paper:#f8f5ef;--cg-muted:#6d625b
 .vg-share-tools [role=status]{color:#723b42;font-weight:600}
 @media(max-width:768px){body.viewing-shared-gifts .vg-whatsapp-float{right:auto;left:16px}}
 @media(max-width:480px){.vg-shared-items article{grid-template-columns:68px minmax(0,1fr);padding:14px;gap:12px}.vg-shared-items h3{font-size:19px}}
+.vg [data-native-share][hidden],.vg-detail-share input[hidden]{display:none}
+.vg-detail-share{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-block:12px}
+.vg-detail-share button{border:0;background:transparent;color:#723b42;font:inherit;font-size:15px;font-weight:600;min-height:44px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.vg-detail-share input{width:100%;min-width:0;padding:9px;font-size:16px;border:1px solid #723b42}
+.vg-detail-share [role=status]{width:100%;text-align:center;font-size:14px;color:#723b42}
+.vg-detail-share [role=status]:empty{display:none}

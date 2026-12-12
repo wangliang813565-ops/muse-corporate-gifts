@@ -178,6 +178,7 @@
 
   function openDetail(id, trigger) {
     const p = products.get(id); if (!p) return;
+    clearGiftShare();
     detailId = id; lastDialogTrigger = trigger;
     const img = studio.querySelector('[data-detail-image]'); img.src = productImage(p); img.alt = title(p);
     const gallery = studio.querySelector('[data-detail-gallery]');
@@ -258,6 +259,49 @@
   window.addEventListener('hashchange', revealOccasionAnchor);
   // Build a new address from catalogue keys only. Never reuse the current URL or the brief.
   const shareHash = ids => '#picks=' + ids.join(',');
+  const detailShare = dialog.querySelector('[data-detail-share]');
+  const shareUrl = ids => location.origin + (lang === 'ar' ? '/ar/' : '/') + shareHash(ids);
+  function clearGiftShare() {
+    const field = detailShare.querySelector('input');
+    field.value = '';
+    field.hidden = true;
+    detailShare.querySelector('[role=status]').textContent = '';
+  }
+  async function shareGift(single, native) {
+    const ids = single ? [detailId] : [...selected.keys()];
+    if (!ids.length || !ids.every(id => products.has(id))) return;
+    const url = shareUrl(ids);
+    const field = single ? detailShare.querySelector('input') : linkField;
+    const status = single ? detailShare.querySelector('[role=status]') : shareStatus;
+    field.hidden = true;
+    field.value = url;
+    status.textContent = '';
+    const current = () => field.value === url && (!single || (dialog.open && ids[0] === detailId));
+    try {
+      if (native) {
+        const label = single ? title(products.get(ids[0])) : (lang === 'ar' ? 'هدايا مقترحة لفريقك' : 'Gifts for your team to review');
+        await navigator.share({title: label, url});
+        document.dispatchEvent(new CustomEvent('gift-share-handoff'));
+      } else {
+        await navigator.clipboard.writeText(url);
+        document.dispatchEvent(new CustomEvent('gift-item-link-copied'));
+        if (current()) status.textContent = lang === 'ar' ? 'تم نسخ رابط الهدية.' : 'Gift link copied.';
+      }
+    } catch (error) {
+      if (!current() || (native && error?.name === 'AbortError')) return;
+      field.hidden = false;
+      field.focus();
+      field.select();
+      status.textContent = lang === 'ar' ? 'انسخ الرابط المحدّد لمشاركته.' : 'Copy the selected link to share it.';
+    }
+  }
+  detailShare.querySelector('[data-copy-gift]').addEventListener('click', () => shareGift(true, false));
+  if (typeof navigator.share === 'function') {
+    for (const button of studio.querySelectorAll('[data-native-share]')) {
+      button.hidden = false;
+      button.addEventListener('click', () => shareGift(button.dataset.nativeShare === 'gift', true));
+    }
+  }
   function comparisonText(url) {
     const ar = lang === 'ar';
     const items = [...selected.values()].map(p => [
@@ -270,7 +314,7 @@
   }
   async function copySelection(compare) {
     if (!selected.size) return;
-    const url = location.origin + (lang === 'ar' ? '/ar/' : '/') + shareHash([...selected.keys()]);
+    const url = shareUrl([...selected.keys()]);
     const text = compare ? comparisonText(url) : url;
     linkField.hidden = true;
     linkField.value = text;
@@ -317,7 +361,10 @@
       note.textContent = p.selection?.[lang] || p.scene[lang];
       const pick = document.createElement('button');
       pick.type = 'button'; pick.className = 'vg-shared-action'; pick.dataset.sharedPick = id;
-      pick.addEventListener('click', () => toggleProduct(id));
+      pick.addEventListener('click', () => {
+        toggleProduct(id);
+        if (selected.has(id)) document.dispatchEvent(new CustomEvent('gift-shared-pick-added'));
+      });
       body.append(heading, note, pick);
       row.append(img, body); sharedItems.append(row);
     }

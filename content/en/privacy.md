@@ -4,7 +4,7 @@ description: "How gifts.aimuse.ae handles your gift brief, optional Google Analy
 translationKey: "gift-site-privacy"
 type: "company"
 layout: "information"
-lastmod: "2026-12-12T15:59:04+04:00"
+lastmod: "2026-12-12T16:44:40+04:00"
 intro: "This notice covers gifts.aimuse.ae, operated by MUSE Information Services L.L.C-FZ, Dubai, UAE. Contact musetrendytoy@gmail.com about this site's data use or your privacy choices."
 ---
 
@@ -12,7 +12,7 @@ intro: "This notice covers gifts.aimuse.ae, operated by MUSE Information Service
 
 Sample checklist ticks stay on this page. The blank checklist link contains no selections. Copying open items puts the outstanding checks on your clipboard. With Analytics enabled, we count the first checklist interaction on a page and successful copies of links or open items. We send no tick states or copied text to Analytics.
 
-When you copy a shortlist link, anyone you share it with can see the selected catalogue products. The link contains only public product codes. It excludes your form entries, contact details and notes.
+You can copy a link for one gift or a shortlist. Where supported, Share opens your device’s sharing options so you can choose the app and recipient. Anyone with the link can see the selected catalogue products. The link contains only public product codes. It excludes your form entries, contact details and notes.
 
 Choosing products and preparing a project brief happens in your browser. Your shortlist is stored for the browser session. The form lets you review the brief before opening WhatsApp; it does not submit it to a website form database.
 
@@ -22,7 +22,7 @@ For the initial enquiry, send the project requirements rather than recipient lis
 
 ## Optional visit analytics
 
-With analytics enabled, we count successful copies of shortlist links and views of shared lists. These events exclude the products selected and the link itself. For recognised campaign links we use fixed source, channel and campaign labels to distinguish referrals, social traffic and paid visits.
+With analytics enabled, we count copies of gift links and comparisons, handoffs to your device’s sharing system, views of shared lists and additions from a shared list. We cannot tell who received a link. These events exclude the products selected and the link itself. For recognised campaign links we use fixed source, channel and campaign labels to distinguish referrals, social traffic and paid visits.
 
 Google Analytics loads when you choose **Analytics only** or **Analytics & ad measurement**. You can decline and continue using the gift catalogue, shortlist and contact links.
 

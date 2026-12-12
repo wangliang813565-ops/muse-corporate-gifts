@@ -174,3 +174,17 @@ test('sample checks, successful copies and contact placement omit state and use 
   assert.equal(events.at(-1)[2].cta_placement,'sample_checklist');
   assert.doesNotMatch(JSON.stringify(events),/private|#|@|sample-checklist/i);
 });
+test('gift sharing and recipient actions are anonymous and consent gated',()=>{
+  const b=browser();
+  const names=['gift-item-link-copied','gift-share-handoff','gift-shared-pick-added'];
+  const emit=()=>names.forEach(k=>b.documentEvents[k]({detail:'PRIVATE'}));
+  emit();
+  assert.equal(b.context.dataLayer,undefined);
+  b.buttons[0].click();
+  emit();
+  b.buttons[1].click();
+  emit();
+  const events=Array.from(b.context.dataLayer,a=>Array.from(a)).filter(a=>a[0]==='event');
+  assert.deepEqual(events.map(e=>e[1]),['gift_item_link_copy','gift_share_handoff','gift_shared_add']);
+  assert.doesNotMatch(JSON.stringify(events),/PRIVATE|#|@|picks=|anker|utm_/i);
+});

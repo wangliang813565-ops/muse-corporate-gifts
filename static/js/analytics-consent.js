@@ -45,6 +45,9 @@
   }
   document.addEventListener('gift-shortlist-viewed', sharedView);
   document.addEventListener('gift-shortlist-copied', function () { catalogueEvent('gift_shortlist_copy'); });
+  document.addEventListener('gift-item-link-copied', function () { catalogueEvent('gift_item_link_copy'); });
+  document.addEventListener('gift-share-handoff', function () { catalogueEvent('gift_share_handoff'); });
+  document.addEventListener('gift-shared-pick-added', function () { catalogueEvent('gift_shared_add'); });
   // Report the action only. Never pass clipboard text, sample state or a URL fragment.
   document.addEventListener('gift-review-start', function () { catalogueEvent('gift_review_start'); });
   document.addEventListener('gift-review-link', function () { catalogueEvent('gift_review_link_copy'); });
