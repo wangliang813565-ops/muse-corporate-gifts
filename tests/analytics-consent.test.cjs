@@ -14,7 +14,8 @@ function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={})
   if(choice)stored.set(key,JSON.stringify({value:choice,at:Date.now()}));
   const buttons=['granted','denied','analytics_and_ads'].map(value=>({dataset:{analyticsChoice:value},addEventListener(_,fn){this.click=fn;},focus(){}}));
   const panel={hidden:true,dataset:{measurementId:'G-TEST1234',adsPixelId:'test-pixel'},querySelectorAll(){return buttons;},querySelector(){return buttons[0];}};
-  const settings={hidden:true,addEventListener(_,fn){this.click=fn;},focus(){}};
+  const settings={hidden:true,addEventListener(_,fn){this.click=fn;},
+    getBoundingClientRect(){return {top:610,bottom:654};},focus(options){this.focused=options||true;}};
   const context={URL,Date,JSON,encodeURIComponent,navigator:{},location:{hostname:host,origin:'https://'+host,pathname:'/ar/',search:'?email=private@example.com',hash:'#sensitive',reload(){context.reloaded=true;}},localStorage:{getItem(k){if(storageBlocked)throw Error('disabled');return stored.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('disabled');stored.set(k,v);}},document:{referrer:'https://example.com/private?email=person@example.com',getElementById(){return panel;},querySelector(){return settings;},createElement(){return {};},head:{appendChild(s){scripts.push(s);}}}};
   Object.defineProperty(context.document,'cookie',{get(){return '_ga=example; _ga_TEST1234=example; unrelated=keep';},set(v){cookieWrites.push(v);}});
   context.URLSearchParams=URLSearchParams;
@@ -23,6 +24,7 @@ function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={})
   context.document.dispatchEvent=()=>{};
   context.CustomEvent=class{constructor(type){this.type=type;}};
   context.document.addEventListener=(name,fn)=>{documentEvents[name]=fn;};
+  context.innerHeight=800;
   context.window=context;context.addEventListener=(name,fn)=>{events[name]=fn;};
   vm.runInNewContext(source,context);
   return {context,panel,settings,scripts,cookieWrites,buttons,events,documentEvents,stored,key};
@@ -207,4 +209,24 @@ test('a catalogue comparison is not a received share, even when analytics starts
   internal=false;
   b.documentEvents['gift-shortlist-viewed']();
   assert.equal(count(),1);
+});
+test('a first choice never sends visitors to the footer; manual settings restore focus',()=>{
+  for(const index of [0,1,2]){
+    const b=browser();
+    b.buttons[index].click();
+    assert.equal(b.settings.focused,undefined);
+    b.settings.click();
+    b.buttons[index].click();
+    assert.equal(b.settings.focused.preventScroll,true);
+  }
+});
+test('resume visible deep links without scrolling back to a target the reader has passed',()=>{
+  for(const top of [-500,80,1100]){
+    const b=browser();
+    const anchor={getBoundingClientRect(){return {top,bottom:top+50};},focus(options){this.focused=options;}};
+    b.context.document.querySelector=selector=>selector.includes(':target')?anchor:null;
+    b.buttons[1].click();
+    assert.equal(anchor.focused?.preventScroll,top===80?true:undefined);
+    assert.equal(b.settings.focused,undefined);
+  }
 });

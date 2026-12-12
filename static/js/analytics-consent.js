@@ -149,7 +149,9 @@
     });
     document.dispatchEvent(new CustomEvent('gift-enquiry-reference-changed'));
   }
+  var openedFromSettings = false;
   function applyChoice(value) {
+    openedFromSettings = false;
     panel.hidden = value !== null;
     updateEnquiryReference(value === 'analytics_and_ads');
     setAdsConsent(value === 'analytics_and_ads');
@@ -163,8 +165,15 @@
   }
   function choose(value) {
     try { localStorage.setItem(key, JSON.stringify({value:value, at:Date.now()})); } catch (_) {}
+    // Only return to the footer when it opened the notice. The automatic
+    // prompt can appear over a shared selection or a guide deep link.
+    var resume = openedFromSettings ? settings :
+      document.querySelector('main :target[tabindex="-1"], [data-shared-board]:not([hidden]) #shared-heading');
     applyChoice(value);
-    if (settings) settings.focus();
+    var rect = resume && resume.getBoundingClientRect();
+    if (rect && rect.bottom > 0 && rect.top < window.innerHeight) {
+      resume.focus({preventScroll:true});
+    }
   }
   // Delegation also covers the reviewed brief after its link is populated.
   // Never collect the outbound URL: its query can contain a private brief.
@@ -212,6 +221,7 @@
   if (settings) {
     settings.hidden = false;
     settings.addEventListener('click', function () {
+      openedFromSettings = true;
       panel.hidden = false;
       panel.querySelector('[data-analytics-choice]').focus();
     });
