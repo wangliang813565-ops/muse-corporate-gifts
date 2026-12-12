@@ -1,4 +1,10 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}
+  {{ $kitStyle := resources.FromString "css/gift-welcome.css" (readFile "static/css/gift-welcome.css") | fingerprint }}
+  {{ $kitScript := resources.FromString "js/gift-welcome.js" (readFile "static/js/gift-welcome.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $kitStyle.RelPermalink }}">
+  <script defer src="{{ $kitScript.RelPermalink }}"></script>
+{{ end }}
 {{ if eq .Params.knowledgeId hugo.Data.gift_knowledge.sample_review.guide }}
   {{ $sheetCSS := resources.FromString "css/gift-review.css" (readFile "static/css/gift-review.css") | fingerprint }}
   {{ $sheetJS := resources.FromString "js/gift-review.js" (readFile "static/js/gift-review.js") | fingerprint }}
@@ -19,13 +25,19 @@
   {{ if index hugo.Data.gift_comparisons .Params.knowledgeId }}
     <a class="gk-read" data-open-comparison href="{{ $home }}#compare-{{ .Params.knowledgeId }}">{{ if eq $lang "ar" }}قارن الهدايا وأضف ما يناسبك إلى قائمتك{{ else }}Compare these gifts and build a shortlist{{ end }} ↗</a>
   {{ end }}
+  {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}
+    <a class="gk-read" href="#kit-planner">{{ if eq $lang "ar" }}احسب الكميات ونزّل كشف التعبئة{{ else }}Calculate quantities and download a packing list{{ end }} ↓</a>
+  {{ else if in (slice "arabic-english-name-personalisation-gifts" "corporate-gift-selection" "anker-prime-power-bank-desktop-gifts") .Params.knowledgeId }}
+    <a class="gk-read" href="{{ "guides/employee-welcome-kits-dubai-uae/" | relLangURL }}#kit-planner">{{ if eq $lang "ar" }}احسب عدد أطقم الترحيب بالموظفين والبطاقات لكل مكتب{{ else }}Plan new starter kits and cards by office{{ end }} ↗</a>
+  {{ end }}
   {{ $review := hugo.Data.gift_knowledge.sample_review }}
   {{ if in (slice $review.guide "premium-technology-gifts") .Params.knowledgeId }}
     {{ $target := cond (eq .Params.knowledgeId $review.guide) "#sample-checklist" (printf "%s#sample-checklist" (relLangURL (printf "guides/%s/" $review.guide))) }}
     <a class="gk-read" href="{{ $target }}">{{ if eq $lang "ar" }}افتح قائمة فحص العيّنة القابلة للطباعة{{ else }}Open the printable sample checklist{{ end }} ↗</a>
   {{ end }}
   </header>
-  <figure class="gk-hero{{ if eq .Params.imageFit "contain" }} gk-hero--contain{{ end }}"><img src="{{ .Params.image }}" alt="{{ .Description }}" width="{{ .Params.imageWidth | default 1536 }}" height="{{ .Params.imageHeight | default 1024 }}" fetchpriority="high"></figure>
+  {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}{{ partial "gift-welcome.html" . }}{{ end }}
+  <figure class="gk-hero{{ if eq .Params.imageFit "contain" }} gk-hero--contain{{ end }}"><img src="{{ .Params.image }}" alt="{{ .Params.imageAlt | default .Description }}" width="{{ .Params.imageWidth | default 1536 }}" height="{{ .Params.imageHeight | default 1024 }}" fetchpriority="high"></figure>
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
   {{ if eq .Params.knowledgeId $review.guide }}{{ partial "gift-review.html" . }}{{ end }}

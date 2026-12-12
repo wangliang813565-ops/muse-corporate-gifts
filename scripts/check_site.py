@@ -128,7 +128,7 @@ def inspect(path):
             require(note and note.get_text(strip=True) == p["selection"][lang], path + p["id"] + ": visible selection note")
             require(item["description"] == p["text"][lang] and item["url"] == CANONICAL + path + "#gift-" + p["id"], path + p["id"] + ": catalogue schema mismatch")
         require(len(soup.select(".vg-buyer-routes a")) == 3, path + ": buyer routes")
-        core_guides = {"uae-corporate-gifting-calendar", "premium-technology-gifts", "corporate-gift-customisation", "ramadan-eid-corporate-gifts", "corporate-gift-selection"}
+        core_guides = {a["slug"] for a in json.loads((ROOT / "data/gift_knowledge.json").read_text(encoding="utf-8"))["articles"] if a["kind"] == "guide"}
         visible_guides = {a.get("href") for a in soup.select("[data-core-guides] .gk-card > a")}
         require(visible_guides == {"/" + path + "guides/" + slug + "/" for slug in core_guides}, path + ": stable buyer-guide navigation")
     if path.endswith("guides/uae-corporate-gifting-calendar/"):
@@ -263,6 +263,12 @@ try:
                     for pid in ids:
                         card = html(home).find(id="gift-" + pid)
                         require(card and card.find("a", href="/" + article_path), article_path + ": missing comparison on " + pid)
+                if a["id"] == "employee-welcome-kits-dubai-uae":
+                    planner = page.select_one("#kit-planner")
+                    require(planner and planner["data-source"] == v["url"] + "#kit-planner" and len(planner.select("option")) == 7, article_path + ": kit planner")
+                    for selector, attr in (('script[src*="gift-welcome."]', 'src'),('link[href*="gift-welcome."]', 'href')):
+                        asset = urlsplit(urljoin(CANONICAL, page.select_one(selector)[attr]))
+                        require(asset.netloc == "gifts.aimuse.ae" and sha256(get(asset.path)).hexdigest() == asset.path.split(".")[-2], "planner asset mismatch")
                 if a["id"] == "corporate-gift-customisation":
                     sheet = v["sample_review"]
                     box = page.select_one("#sample-checklist")

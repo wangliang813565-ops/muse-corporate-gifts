@@ -12,6 +12,8 @@
     {{ end }}
   {{ end }}
 {{ else }}
+{{/* Route to the HR worksheet through relevant topics without displacing unrelated reading. */}}
+{{ with .Site.GetPage "guides/employee-welcome-kits-dubai-uae" }}{{ $seen = $seen | append .RelPermalink }}{{ end }}
 {{ with .Site.GetPage $corePath }}{{ $related = $related | append . }}{{ $seen = $seen | append .RelPermalink }}{{ end }}
 {{ range (where .Site.RegularPages "Type" "knowledge").ByDate.Reverse }}
   {{ if and (lt (len $related) 3) (not (in $seen .RelPermalink)) (gt (len (intersect $.Params.products .Params.products)) 0) }}

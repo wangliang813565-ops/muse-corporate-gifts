@@ -35,11 +35,11 @@
   {{/* QW2: og:image dimensions + alt + twitter:card=summary_large_image */}}
   <meta property="og:image:width" content="{{ $size.Width }}">
   <meta property="og:image:height" content="{{ $size.Height }}">
-  <meta property="og:image:alt" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta property="og:image:alt" content="{{ with (.Params.imageAlt | default .Description) }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <meta name="twitter:title" content="{{ .Title }}">
   <meta name="twitter:description" content="{{ .Description | default .Site.Params.description }}">
   <meta name="twitter:image" content="{{ $photo | absURL }}">
-  <meta name="twitter:image:alt" content="{{ .Description | default .Site.Params.description }}">
+  <meta name="twitter:image:alt" content="{{ .Params.imageAlt | default .Description | default .Site.Params.description }}">
   <meta name="twitter:card" content="summary_large_image">
 
   {{ partial "schema-org.html" . }}

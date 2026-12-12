@@ -1,0 +1,45 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $url := printf "%s#kit-planner" .Permalink }}
+<section class="wk" id="kit-planner" aria-labelledby="wk-title" data-source="{{ $url }}">
+ <p class="gk-kicker">{{ if $ar }}الموارد البشرية · المشتريات{{ else }}HR · Procurement{{ end }}</p>
+ <h2 id="wk-title">{{ if $ar }}حاسبة أطقم الترحيب بالموظفين{{ else }}Welcome kit packing list{{ end }}</h2>
+ <p>{{ if $ar }}خصّص صفاً لكل مكتب وموعد مباشرة. أدخل عدد الموظفين الجدد بمن فيهم من لم تُعتمَد أسماؤهم بعد. عدد الأطقم يساوي عدد الموظفين مع الاحتياطي. لكل طقم بطاقة واحدة.{{ else }}Use one row per office and start date. Include everyone awaiting name approval in the starter count. Kits equal starters plus spares. Allow one card per kit.{{ end }}</p>
+ <p>{{ if $ar }}البطاقات بالاسم = عدد الموظفين الجدد − الأسماء قيد الاعتماد. البطاقات الفارغة = الأسماء قيد الاعتماد + الاحتياطي.{{ else }}Named cards = starters − names pending. Blank cards = names pending + spares.{{ end }}</p>
+ <div data-kit-tool hidden>
+  <div data-batches></div>
+  <template>
+   <fieldset>
+    <legend>{{ if $ar }}الدفعة{{ else }}Batch{{ end }} <span></span></legend>
+    <div class="wk-fields">
+     <label>{{ if $ar }}الإمارة{{ else }}Emirate{{ end }}
+      <select data-area>
+      {{ range cond $ar (slice "دبي" "أبوظبي" "الشارقة" "عجمان" "رأس الخيمة" "الفجيرة" "أم القيوين") (slice "Dubai" "Abu Dhabi" "Sharjah" "Ajman" "Ras Al Khaimah" "Fujairah" "Umm Al Quwain") }}<option>{{ . }}</option>{{ end }}
+      </select>
+     </label>
+     <label>{{ if $ar }}تاريخ المباشرة (اختياري){{ else }}Start date (optional){{ end }}<input type="date" data-date autocomplete="off"></label>
+     {{ range $i,$label := cond $ar (slice "الموظفون الجدد" "أسماء قيد الاعتماد" "أطقم احتياطية") (slice "Starters" "Names pending" "Spare kits") }}
+     <label>{{ $label }}<input type="text" inputmode="numeric" dir="ltr" data-count autocomplete="off" placeholder="0"></label>
+     {{ end }}
+    </div>
+    <div class="wk-actions"><output></output><button type="button" data-remove>{{ if $ar }}حذف الدفعة{{ else }}Remove batch{{ end }}</button></div>
+   </fieldset>
+  </template>
+  <div class="wk-actions"><button type="button" data-add>{{ if $ar }}أضف دفعة{{ else }}Add a batch{{ end }}</button>
+  <button type="button" data-example>{{ if $ar }}جرّب مثال المكتبين{{ else }}Try the two-office example{{ end }}</button>
+  <button type="button" data-reset>{{ if $ar }}مسح الأعداد والتواريخ{{ else }}Clear plan{{ end }}</button></div>
+  <p role="status" data-error></p>
+  <div class="wk-totals" aria-live="polite" aria-atomic="true">
+    {{ range cond $ar (slice "إجمالي الأطقم" "بطاقات بالاسم" "بطاقات فارغة") (slice "Total kits" "Named cards" "Blank cards") }}<div><strong>0</strong>{{ . }}</div>{{ end }}
+  </div>
+  <p>{{ if $ar }}أدخل الأعداد فقط دون أسماء. لتنزيل الكشف استخدم ملف CSV. لمراجعة طلب التسعير في واتساب، افتح المسودة وأضف الهدية وشعار الشركة وموعد التسليم المطلوب.{{ else }}Use counts only. Download the CSV for your team or review the draft in WhatsApp and add the gift, branding and required delivery date.{{ end }}</p>
+  <div class="wk-actions"><button type="button" data-export disabled>{{ if $ar }}نزّل كشف التعبئة CSV{{ else }}Download packing list · CSV{{ end }}</button>
+    <a data-send-link data-kits-contact target="_blank" rel="noopener noreferrer" hidden>{{ if $ar }}راجع الطلب في واتساب{{ else }}Review in WhatsApp{{ end }} ↗</a>
+  </div>
+  <p data-example-note hidden>{{ if $ar }}هذه أعداد المثال. عدّلها أو امسحها قبل طلب التسعير.{{ else }}These are example quantities. Edit or clear them before requesting a quote.{{ end }}</p>
+ </div>
+ <noscript><p>{{ if $ar }}استخدم مثال المكتبين في الدليل لحساب الكميات.{{ else }}Use the two-office example in the guide to calculate each batch.{{ end }}</p></noscript>
+ <div class="wk-actions"><button type="button" data-copy-plan hidden>{{ if $ar }}انسخ رابط الحاسبة دون البيانات{{ else }}Copy blank planner link{{ end }}</button>
+ <a class="gk-read" href="{{ .Permalink }}">{{ if $ar }}العودة إلى الدليل{{ else }}Back to the guide{{ end }} ↑</a></div>
+ <input type="text" data-copy-fallback dir="ltr" readonly hidden aria-label="{{ if $ar }}رابط الحاسبة{{ else }}Planner link{{ end }}">
+ <p role="status" data-link-note></p>
+</section>

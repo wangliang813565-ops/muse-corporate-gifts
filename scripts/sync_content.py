@@ -87,6 +87,7 @@ def synchronise():
                 assert a["imageFit"] in ("cover", "contain")
                 fields["imageFit"] = a["imageFit"]
             if c.get("seoTitle"): fields["seoTitle"] = c["seoTitle"]
+            if c.get("imageAlt"): fields["imageAlt"] = c["imageAlt"]
             if a.get("occasion_index"): fields["occasionIndex"] = True
             if a.get("date"):
                 fields["date"] = a.get("published_at", a["date"])
