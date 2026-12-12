@@ -18,6 +18,8 @@
 .gc-insert p[lang=ar]{font:400 1.17rem/1.75 Tahoma,Arial,sans-serif;margin:1.2rem 0 .9rem}
 .gc-insert p[lang=en]{margin:0 0 1.35rem}
 .gc-controls{margin-top:.9rem}
+.gc-controls:has([data-gc="share"]:not([hidden])){display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gc-controls button{overflow-wrap:anywhere}
 .gc-controls button{font-size:.86rem;padding:.5rem;flex:1 1 auto}
 .gc-controls button:first-child,.gc-gifts a.gc-ask{background:#68323c;color:#fff;border-color:#68323c}
 .gc button:hover,.gc-jumps a:hover,.gc-gifts a:hover{background:#4e252e;color:#fff}

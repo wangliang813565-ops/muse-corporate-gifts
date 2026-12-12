@@ -38,6 +38,18 @@
       window.gtag('event', name, {send_to:id, page_location:location.origin + location.pathname});
     } catch (_) { /* A missing tag must not affect sharing. */ }
   }
+  // A card entry is a document load at a valid card, not a unique recipient.
+  // Never relay the fragment. Exclude same-site language switches and internal navigation.
+  function atCardEntry() {
+    if (!location.hash.startsWith('#card-')) return false;
+    var card = document.getElementById(location.hash.slice(1));
+    if (!card || !card.matches('#greetings .gc-card')) return false;
+    try { return !document.referrer || new URL(document.referrer).origin !== location.origin; }
+    catch (_) { return false; }
+  }
+  var cardEntry = atCardEntry() ? location.hash : null;
+  document.addEventListener('gift-card-link-copied', function () { catalogueEvent('gift_card_link_copy'); });
+  document.addEventListener('gift-card-handoff', function () { catalogueEvent('gift_card_handoff'); });
   function sharedView() {
     if (!loaded || sharedViewReported || !document.querySelector('[data-shared-items] [data-shared-pick]')) return;
     if (document.querySelector('[data-shared-board][data-internal-comparison]')) return;
@@ -89,6 +101,7 @@
       cookie_update: false
     }, campaignLabels()));
     sharedView();
+    if (cardEntry && location.hash === cardEntry && atCardEntry()) catalogueEvent('gift_card_entry');
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);

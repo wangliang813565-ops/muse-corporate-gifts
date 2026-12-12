@@ -8,7 +8,7 @@ test('all catalogue entry scripts parse before launch', () => {
     new vm.Script(fs.readFileSync('static/js/' + file, 'utf8'), {filename:file});
   }
 });
-function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={}) {
+function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false, hash="#sensitive", referrer}={}) {
   const events={}, documentEvents={}, scripts=[], cookieWrites=[], stored=new Map();
   const key='muse-gifts-analytics-consent-v1';
   if(choice)stored.set(key,JSON.stringify({value:choice,at:Date.now()}));
@@ -16,8 +16,11 @@ function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={})
   const panel={hidden:true,dataset:{measurementId:'G-TEST1234',adsPixelId:'test-pixel'},querySelectorAll(){return buttons;},querySelector(){return buttons[0];}};
   const settings={hidden:true,addEventListener(_,fn){this.click=fn;},
     getBoundingClientRect(){return {top:610,bottom:654};},focus(options){this.focused=options||true;}};
-  const context={URL,Date,JSON,encodeURIComponent,navigator:{},location:{hostname:host,origin:'https://'+host,pathname:'/ar/',search:'?email=private@example.com',hash:'#sensitive',reload(){context.reloaded=true;}},localStorage:{getItem(k){if(storageBlocked)throw Error('disabled');return stored.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('disabled');stored.set(k,v);}},document:{referrer:'https://example.com/private?email=person@example.com',getElementById(){return panel;},querySelector(){return settings;},createElement(){return {};},head:{appendChild(s){scripts.push(s);}}}};
+  const context={URL,Date,JSON,encodeURIComponent,navigator:{},location:{hostname:host,origin:'https://'+host,pathname:'/ar/',search:'?email=private@example.com',hash,reload(){context.reloaded=true;}},localStorage:{getItem(k){if(storageBlocked)throw Error('disabled');return stored.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('disabled');stored.set(k,v);}},document:{referrer:'https://example.com/private?email=person@example.com',getElementById(){return panel;},querySelector(){return settings;},createElement(){return {};},head:{appendChild(s){scripts.push(s);}}}};
   Object.defineProperty(context.document,'cookie',{get(){return '_ga=example; _ga_TEST1234=example; unrelated=keep';},set(v){cookieWrites.push(v);}});
+  if(referrer!==undefined)context.document.referrer=referrer;
+  context.document.getElementById=id=>id==='analytics-notice'?panel:
+    id==='card-ramadan-team'?{matches:selector=>selector==='#greetings .gc-card'}:null;
   context.URLSearchParams=URLSearchParams;
   context.document.querySelector=selector=>selector==='[data-analytics-settings]' ? settings : null;
   context.document.documentElement={dataset:{},lang:'en'};
@@ -229,4 +232,35 @@ test('resume visible deep links without scrolling back to a target the reader ha
     assert.equal(anchor.focused?.preventScroll,top===80?true:undefined);
     assert.equal(b.settings.focused,undefined);
   }
+});
+test('card metrics follow analytics choice and omit all link contents',()=>{
+  for(const index of [0,1,2]){
+    const b=browser({hash:'#card-ramadan-team'});
+    b.documentEvents['gift-card-link-copied']();
+    b.documentEvents['gift-card-handoff']();
+    assert.equal(b.context.dataLayer,undefined);
+    b.buttons[index].click();
+    b.documentEvents['gift-card-link-copied']();
+    b.documentEvents['gift-card-handoff']();
+    b.buttons[index].click();
+    if(index===1){assert.equal(b.context.dataLayer,undefined);continue;}
+    const actions=Array.from(b.context.dataLayer).filter(e=>e[0]==='event');
+    assert.deepEqual(actions.map(e=>e[1]),['gift_card_entry','gift_card_link_copy','gift_card_handoff']);
+    for(const event of actions)assert.deepEqual({...event[2]},{send_to:'G-TEST1234',page_location:'https://gifts.aimuse.ae/ar/'});
+    b.buttons[1].click();
+    b.documentEvents['gift-card-handoff']();
+    assert.equal(b.context.dataLayer.filter(e=>e[0]==='event').length,3);
+  }
+});
+test('card entry requires the original public target and excludes internal navigation',()=>{
+  const hash='#card-ramadan-team';
+  for(const options of [{hash:'#card-private-name'}, {hash,referrer:'https://gifts.aimuse.ae/en/'}, {hash:'#greetings'}, {hash:''}]){
+    const b=browser(options);b.context.location.hash=hash;b.buttons[0].click();
+    assert.equal(b.context.dataLayer.some(e=>e[1]==='gift_card_entry'),false);
+  }
+  const changed=browser({hash});
+  changed.context.location.hash='#greetings';changed.buttons[0].click();
+  assert.equal(changed.context.dataLayer.some(e=>e[1]==='gift_card_entry'),false);
+  const saved=browser({hash,choice:'granted',referrer:''});
+  assert.equal(saved.context.dataLayer.filter(e=>e[1]==='gift_card_entry').length,1);
 });

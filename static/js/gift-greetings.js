@@ -9,6 +9,18 @@
       document.body.classList.toggle('reading-greetings', entry.isIntersecting);
     }).observe(root);
   }
+  // Retain only known public destinations when switching language.
+  const switches = [...document.querySelectorAll('#site-navigation a[lang], .gc-jumps a[hreflang]')];
+  const original = switches.map(a => a.getAttribute('href'));
+  function syncLanguage() {
+    const target = document.getElementById(location.hash.slice(1));
+    const keep = target && root.contains(target) && target.matches('.gc-card,.gc-group,#greetings');
+    switches.forEach((a, i) => {
+      a.setAttribute('href', keep ? original[i].split('#')[0] + '#' + target.id : original[i]);
+    });
+  }
+  syncLanguage();
+  window.addEventListener('hashchange', syncLanguage);
   let sheet;
   function clean() {
     document.body.classList.remove('gc-printing');
@@ -29,6 +41,7 @@
   const printAvailable = typeof window.print === 'function';
   for (const controls of root.querySelectorAll('.gc-controls')) {
     controls.querySelector('[data-gc="print"]').hidden = !printAvailable;
+    controls.querySelector('[data-gc="share"]').hidden = typeof navigator.share !== 'function';
     controls.hidden = false;
   }
   root.addEventListener('click', async event => {
@@ -43,22 +56,37 @@
       catch (_) { status.textContent = ar ? 'تعذّرت الطباعة. انسخ النصين للطباعة من مستند.' : 'Printing unavailable. Copy the text into a document to print.'; }
       return;
     }
-    const link = button.dataset.gc === 'link';
-    const text = link ? location.origin + location.pathname + '#' + card.id :
-      [...insert.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
-    try {
-      await navigator.clipboard.writeText(text);
-      status.textContent = link ? (ar ? 'تم نسخ رابط البطاقة.' : 'Card link copied.') :
-        (ar ? 'تم نسخ النصين.' : 'Both greetings copied.');
-    } catch (_) {
-      const box = document.createElement('textarea');
-      box.value = text;
-      box.readOnly = true;
-      box.dir = link ? 'ltr' : 'auto';
-      const label = ar ? 'حدّد النص وانسخه يدوياً.' : 'Select and copy manually.';
-      box.setAttribute('aria-label', label);
-      status.append(label, box);
-      box.select();
+    const url = location.origin + location.pathname + '#' + card.id;
+    const sharing = button.dataset.gc === 'share';
+    if (sharing) {
+      try {
+        await navigator.share({title: card.querySelector('h4').textContent.trim(), url});
+        document.dispatchEvent(new CustomEvent('gift-card-handoff'));
+        return;
+      } catch (error) {
+        if (error?.name === 'AbortError') return;
+        // Leave the clipboard untouched when the system blocks a share.
+      }
     }
+    const link = button.dataset.gc === 'link' || sharing;
+    const text = link ? url :
+      [...insert.querySelectorAll('p')].map(p => p.textContent.trim()).join('\n\n');
+    if (!sharing) {
+      try {
+        await navigator.clipboard.writeText(text);
+        if (link) document.dispatchEvent(new CustomEvent('gift-card-link-copied'));
+        status.textContent = link ? (ar ? 'تم نسخ رابط البطاقة.' : 'Card link copied.') :
+          (ar ? 'تم نسخ النصين.' : 'Both greetings copied.');
+        return;
+      } catch (_) { /* Keep the selection available for manual copying. */ }
+    }
+    const box = document.createElement('textarea');
+    box.value = text;
+    box.readOnly = true;
+    box.dir = link ? 'ltr' : 'auto';
+    const label = ar ? 'حدّد النص وانسخه يدوياً.' : 'Select and copy manually.';
+    box.setAttribute('aria-label', label);
+    status.append(label, box);
+    box.select();
   });
 })();
