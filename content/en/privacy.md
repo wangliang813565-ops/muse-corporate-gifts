@@ -4,7 +4,7 @@ description: "How gifts.aimuse.ae handles your gift brief, optional Google Analy
 translationKey: "gift-site-privacy"
 type: "company"
 layout: "information"
-lastmod: "2026-12-12T21:04:00+04:00"
+lastmod: "2026-12-12T23:14:00+04:00"
 intro: "This notice covers gifts.aimuse.ae, operated by MUSE Information Services L.L.C-FZ, Dubai, UAE. Contact musetrendytoy@gmail.com about this site's data use or your privacy choices."
 ---
 
@@ -26,7 +26,7 @@ Articles and guides let you share a public link. The order calculator can share 
 
 When you share a greeting card, the link opens the chosen bilingual card. With analytics enabled, we count successful card link copies, handoffs to your device’s share menu and visits that open on a card. These events omit the card, message, recipient and link fragment. A handoff does not confirm delivery.
 
-With analytics enabled, we count copies of gift links and comparisons, handoffs to your device’s sharing system, views of shared lists and additions from a shared list. We cannot tell who received a link. These events exclude the products selected and the link itself. For recognised campaign links we use fixed source, channel and campaign labels to distinguish referrals, social traffic and paid visits.
+With analytics enabled, we count copies of gift links and comparisons, handoffs to your device’s sharing system, views of shared lists and additions from a shared list. We cannot tell who received a link. These events exclude the products selected and the link itself. For recognised campaign links we use fixed source, channel and campaign labels to distinguish referrals, social traffic and paid visits. A fixed label may also identify the public post where we shared a link. This label is the same for every reader.
 
 Google Analytics loads when you choose **Analytics only** or **Analytics & ad measurement**. You can decline and continue using the gift catalogue, shortlist and contact links.
 

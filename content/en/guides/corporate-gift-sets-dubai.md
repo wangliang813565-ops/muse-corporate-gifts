@@ -20,7 +20,7 @@ imageFit: "contain"
 seoTitle: "Corporate Gift Sets Dubai | Plan Quantities & Get a Quote"
 imageAlt: "MUSE personalised leather folio for desk and travel sets"
 date: "2026-12-12T21:59:00+04:00"
-lastmod: "2026-12-12T21:59:00+04:00"
+lastmod: "2026-12-12T23:14:00+04:00"
 ---
 
 ## What goes into each gift set?

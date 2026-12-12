@@ -79,7 +79,8 @@
   {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-moq.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}{{ partial "gift-welcome.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "corporate-gift-sets-dubai" }}
-    {{ partial "gift-sets.html" . }}
+    <div id="packing-list" tabindex="-1" style="scroll-margin-top:100px">{{ partial "gift-sets.html" . }}</div>
+    {{ partial "gift-team.html" . }}
   {{ else if .Params.designs }}
     {{ partial "gift-oud.html" . }}
   {{ else }}
@@ -87,7 +88,7 @@
   {{ end }}
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
-  {{ if ne .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-team.html" . }}{{ end }}
+  {{ if not (in (slice "corporate-gift-moq-calculator-uae" "corporate-gift-sets-dubai") .Params.knowledgeId) }}{{ partial "gift-team.html" . }}{{ end }}
   {{ if in (slice "corporate-gift-selection" "corporate-gift-customisation" "vip-corporate-gifts-dubai" "premium-technology-gifts" "coffee-gifts-picopresso-timemore-qahwa") .Params.knowledgeId }}
     <p><a class="gk-read" href="{{ "guides/corporate-gift-sets-dubai/" | relLangURL }}#sets">{{ if eq $lang "ar" }}اجمع أطقم المكتب والسفر والضيافة في قائمة تعبئة واحدة{{ else }}Combine desk, travel and host sets in one packing list{{ end }} ↗</a></p>
   {{ end }}

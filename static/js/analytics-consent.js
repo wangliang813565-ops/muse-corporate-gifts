@@ -30,7 +30,15 @@
         return query.getAll(field).length === 1 && query.get(field) === values[i];
       });
     });
-    return row ? {campaign_source:row[0], campaign_medium:row[1], campaign_name:row[2]} : {};
+    if (!row) return {};
+    var labels = {campaign_source:row[0], campaign_medium:row[1], campaign_name:row[2]};
+    // Match only the published public link. Never pass through arbitrary UTM values.
+    if (row[0] === 'facebook' && row[1] === 'social' && row[2] === 'gift_selection' &&
+        /^\/(?:ar\/)?guides\/corporate-gift-sets-dubai\/$/.test(location.pathname) &&
+        query.getAll('utm_content').length === 1 && query.get('utm_content') === 'uae_gifts_sets') {
+      labels.campaign_content = 'uae_gifts_sets';
+    }
+    return labels;
   }
   function catalogueEvent(name) {
     if (!loaded || window['ga-disable-' + id]) return;
@@ -52,7 +60,7 @@
   }
   // The static link is identical for every reader. An opening is not a unique visitor.
   var teamShare = document.querySelector('[data-team-url]');
-  var teamEntry = teamShare && ['#team-guide','#example-80'].includes(location.hash) &&
+  var teamEntry = teamShare && ['#team-guide','#example-80','#packing-list'].includes(location.hash) &&
     teamShare.dataset.teamUrl === location.origin + location.pathname + location.hash &&
     externalEntry() ? location.hash : null;
   if (teamShare) {

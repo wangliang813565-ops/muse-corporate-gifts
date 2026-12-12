@@ -100,6 +100,26 @@ test('only complete unambiguous public campaign labels reach the consented confi
     assert.equal(b.context.dataLayer.find(e=>e[0]==='config')[2].campaign_source,undefined);
   }
 });
+test('only the fixed public group label can distinguish a consented calculator visit',()=>{
+  const path='/guides/corporate-gift-sets-dubai/';
+  const query='?utm_source=facebook&utm_medium=social&utm_campaign=gift_selection&utm_content=uae_gifts_sets';
+  for(const [where,search,ok] of [
+    [path,query+'&fbclid=private',true],['/ar'+path,query,true],
+    [path,query+'&utm_content=uae_gifts_sets',false],[path,query+'&utm_content=private',false],
+    [path,query.replace('uae_gifts_sets','email%40example.com'),false],
+    [path,query.replace('facebook','instagram'),false],[path,query.replace('social','paid'),false],
+    [path,query+'&utm_source=facebook',false],['/',query,false]
+  ]) {
+    const b=browser(); b.context.location.pathname=where; b.context.location.search=search;
+    b.buttons[1].click(); assert.equal(b.context.dataLayer,undefined);
+    b.buttons[0].click();
+    const cfg=b.context.dataLayer.find(e=>e[0]==='config')[2];
+    assert.equal(cfg.campaign_content,ok?'uae_gifts_sets':undefined);
+    assert.equal(cfg.page_location,'https://gifts.aimuse.ae'+where);
+    assert.doesNotMatch(JSON.stringify(cfg),/private|fbclid|utm_|email|sensitive/);
+    assert.equal(b.context.document.documentElement.dataset.enquiryReference,undefined);
+  }
+});
 test('WhatsApp clicks require opt-in and stop immediately on withdrawal',()=>{
   const b=browser();click(b);assert.equal(whatsappEvents(b).length,0);
   b.buttons[0].click();click(b);assert.equal(whatsappEvents(b).length,1);
@@ -266,7 +286,7 @@ test('card entry requires the original public target and excludes internal navig
   assert.equal(saved.context.dataLayer.filter(e=>e[1]==='gift_card_entry').length,1);
 });
 test('public guide links count actions only with consent and omit private data',()=>{
-  for (const team of ['#team-guide','#example-80']) {
+  for (const team of ['#team-guide','#example-80','#packing-list']) {
     const b=browser({hash:team,team,referrer:''});
     b.documentEvents['gift-team-copy'](); b.documentEvents['gift-team-handoff']();
     assert.equal(b.context.dataLayer,undefined);
@@ -275,7 +295,7 @@ test('public guide links count actions only with consent and omit private data',
     const events=()=>Array.from(b.context.dataLayer).filter(e=>e[0]==='event');
     assert.deepEqual(events().map(e=>e[1]),['gift_guide_entry','gift_guide_link_copy','gift_guide_handoff']);
     assert.ok(events().every(e=>e[2].page_location==='https://gifts.aimuse.ae/ar/'));
-    assert.doesNotMatch(JSON.stringify(b.context.dataLayer),/private|example-80|#team-guide/);
+    assert.doesNotMatch(JSON.stringify(b.context.dataLayer),/private|example-80|#team-guide|packing-list/);
     b.buttons[1].click(); b.documentEvents['gift-team-copy'](); b.documentEvents['gift-team-handoff']();
     assert.equal(events().length,3);
   }

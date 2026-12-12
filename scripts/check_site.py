@@ -381,7 +381,8 @@ try:
                         card = html(home).find(id="gift-" + pid)
                         require(card and card.find("a", href="/" + article_path), article_path + ": missing comparison on " + pid)
                 team = page.select("[data-team-url]")
-                marker = "example-80" if a["id"] == "corporate-gift-moq-calculator-uae" else "team-guide"
+                marker = {"corporate-gift-moq-calculator-uae": "example-80",
+                          "corporate-gift-sets-dubai": "packing-list"}.get(a["id"], "team-guide")
                 require(len(team) == 1 and team[0]["data-team-url"] == v["url"] + "#" + marker
                         and page.find(id=marker) and team[0].select_one('[data-team-copy]')
                         and team[0].select_one('[data-team-native]'), article_path + ": public sharing URL")
