@@ -40,12 +40,24 @@
   }
   // A card entry is a document load at a valid card, not a unique recipient.
   // Never relay the fragment. Exclude same-site language switches and internal navigation.
+  function externalEntry() {
+    try { return !document.referrer || new URL(document.referrer).origin !== location.origin; }
+    catch (_) { return false; }
+  }
   function atCardEntry() {
     if (!location.hash.startsWith('#card-')) return false;
     var card = document.getElementById(location.hash.slice(1));
     if (!card || !card.matches('#greetings .gc-card')) return false;
-    try { return !document.referrer || new URL(document.referrer).origin !== location.origin; }
-    catch (_) { return false; }
+    return externalEntry();
+  }
+  // The static link is identical for every reader. An opening is not a unique visitor.
+  var teamShare = document.querySelector('[data-team-url]');
+  var teamEntry = teamShare && ['#team-guide','#example-80'].includes(location.hash) &&
+    teamShare.dataset.teamUrl === location.origin + location.pathname + location.hash &&
+    externalEntry() ? location.hash : null;
+  if (teamShare) {
+    document.addEventListener('gift-team-copy', function () { catalogueEvent('gift_guide_link_copy'); });
+    document.addEventListener('gift-team-handoff', function () { catalogueEvent('gift_guide_handoff'); });
   }
   var cardEntry = atCardEntry() ? location.hash : null;
   document.addEventListener('gift-card-link-copied', function () { catalogueEvent('gift_card_link_copy'); });
@@ -102,6 +114,7 @@
     }, campaignLabels()));
     sharedView();
     if (cardEntry && location.hash === cardEntry && atCardEntry()) catalogueEvent('gift_card_entry');
+    if (teamEntry && location.hash === teamEntry) catalogueEvent('gift_guide_entry');
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);

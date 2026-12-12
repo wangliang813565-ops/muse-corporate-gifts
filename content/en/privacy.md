@@ -4,7 +4,7 @@ description: "How gifts.aimuse.ae handles your gift brief, optional Google Analy
 translationKey: "gift-site-privacy"
 type: "company"
 layout: "information"
-lastmod: "2026-12-12T20:07:10+04:00"
+lastmod: "2026-12-12T21:04:00+04:00"
 intro: "This notice covers gifts.aimuse.ae, operated by MUSE Information Services L.L.C-FZ, Dubai, UAE. Contact musetrendytoy@gmail.com about this site's data use or your privacy choices."
 ---
 
@@ -21,6 +21,8 @@ When you choose to open WhatsApp with the prepared brief, that text passes to Wh
 For the initial enquiry, send the project requirements rather than recipient lists, identity documents or payment details. We discuss any information needed for personalisation or delivery as part of your project.
 
 ## Optional visit analytics
+
+Articles and guides let you share a public link. The order calculator can share a fixed example for 80 people, never your inputs. With analytics enabled, we count successful copies of these links, handoffs to your device’s share menu and visits starting on these links from another site or without a referrer. These counts do not confirm delivery or identify the recipient.
 
 When you share a greeting card, the link opens the chosen bilingual card. With analytics enabled, we count successful card link copies, handoffs to your device’s share menu and visits that open on a card. These events omit the card, message, recipient and link fragment. A handoff does not confirm delivery.
 

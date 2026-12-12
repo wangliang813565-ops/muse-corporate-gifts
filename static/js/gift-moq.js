@@ -79,20 +79,31 @@
     csv = rows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n')+'\r\n';
     save.disabled = false;
   }
-  example.addEventListener('click',()=>{
+  const switchLink = find('a[lang]');
+  function showExample() {
     if (fields.some(el=>el.value.trim())) return;
     [80,0,100,10,80,8].forEach((v,i)=>fields[i].value=String(v));
     find('[data-demo]').hidden=false;
+    switchLink.hash = 'example-80';
     render();
-  });
+  }
+  function exitExample() {
+    find('[data-demo]').hidden=true;
+    switchLink.hash = 'quantities';
+    if (location.hash === '#example-80') {
+      try { history.replaceState(history.state, '', '#quantities'); } catch (_) {}
+    }
+  }
+  example.addEventListener('click',showExample);
   find('[data-clear]').addEventListener('click',()=>{
     fields.forEach(el=>el.value='');
-    find('[data-demo]').hidden=true;
+    exitExample();
     render();
     people.focus();
   });
-  root.addEventListener('input',()=>{
-    if (fields.every(el=>!el.value.trim())) find('[data-demo]').hidden=true;
+  root.addEventListener('input',event=>{
+    if (!fields.includes(event.target)) return;
+    exitExample();
     render();
   });
   save.addEventListener('click',()=>{
@@ -121,5 +132,9 @@
     }
   });
   find('[data-calculator]').hidden=false;
-  render();
+  if (location.hash === '#example-80' && !fields.some(el=>el.value.trim())) showExample();
+  else render();
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#example-80') showExample();
+  });
 })();

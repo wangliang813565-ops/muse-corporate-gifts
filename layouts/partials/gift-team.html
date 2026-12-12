@@ -1,0 +1,18 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $demo := eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}
+{{ $anchor := cond $demo "#example-80" "#team-guide" }}
+{{ $title := .Title }}
+{{ $body := .Title }}
+{{ if $demo }}
+  {{ $body = cond $ar "نحتاج إلى 80 هدية. إذا اشترينا 100 بخصم 10٪، ندفع ما يعادل 90 قطعة. لتتساوى التكلفة نحتاج إلى خصم 20٪، مع تطابق المواصفات وتساوي الرسوم الثابتة." "Need 80 gifts? Ordering 100 at 10% off costs the same as 90 at full unit cost. Break-even takes 20% off, assuming identical specifications and equal fixed fees." }}
+{{ end }}
+<div class="gt-share" data-team-url="{{ .Permalink }}{{ $anchor }}" data-team-title="{{ $title }}" hidden>
+  <p data-team-message>{{ $body }}</p>
+  <div class="gt-actions">
+    <button type="button" data-team-native hidden>{{ if $demo }}{{ if $ar }}شارك مثال 80 شخصًا{{ else }}Share the 80-person example{{ end }}{{ else }}{{ if $ar }}شارك مع فريقك{{ else }}Share with your team{{ end }}{{ end }}</button>
+    <button type="button" data-team-copy>{{ if $demo }}{{ if $ar }}انسخ رابط المثال{{ else }}Copy example link{{ end }}{{ else }}{{ if $ar }}انسخ رابط الصفحة{{ else }}Copy page link{{ end }}{{ end }}</button>
+  </div>
+  {{ if $demo }}<small>{{ if $ar }}يفتح الرابط المثال فقط. لا تظهر أرقامك فيه.{{ else }}The link opens the example only. Your figures stay on this device.{{ end }}</small>{{ end }}
+  <span role="status"></span>
+  <input hidden readonly dir="ltr" aria-label="{{ if $ar }}رابط المشاركة{{ else }}Link to share{{ end }}">
+</div>

@@ -8,7 +8,7 @@
   {{ $quotes = slice "العرض أ" "العرض ب" }}
 {{ end }}
 <section id="quantities" class="gb" tabindex="-1" aria-labelledby="gb-title" data-blank="{{ .Permalink }}#quantities">
-  <div class="gb-top">
+  <div class="gb-top" id="example-80" tabindex="-1">
     <h2 id="gb-title">{{ if $ar }}مقارنة كميات الطلب{{ else }}Compare order quantities{{ end }}</h2>
     <a href="{{ (index .Translations 0).RelPermalink }}#quantities" lang="{{ (index .Translations 0).Lang }}">{{ if $ar }}English{{ else }}العربية{{ end }}</a>
   </div>
@@ -47,3 +47,4 @@
     <p class="gb-note">{{ if $ar }}تُحسب الأرقام على جهازك. يحتفظ ملف CSV بالأرقام، ويفتح الرابط حاسبة فارغة. لا تُضاف الكميات إلى رسالة واتساب.{{ else }}Calculations run on your device. The CSV contains your figures. The link opens a blank calculator and the WhatsApp draft excludes quantities.{{ end }}</p>
   </div>
 </section>
+{{ partial "gift-team.html" . }}

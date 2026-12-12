@@ -8,7 +8,7 @@ test('all catalogue entry scripts parse before launch', () => {
     new vm.Script(fs.readFileSync('static/js/' + file, 'utf8'), {filename:file});
   }
 });
-function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false, hash="#sensitive", referrer}={}) {
+function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false, hash="#sensitive", referrer, team}={}) {
   const events={}, documentEvents={}, scripts=[], cookieWrites=[], stored=new Map();
   const key='muse-gifts-analytics-consent-v1';
   if(choice)stored.set(key,JSON.stringify({value:choice,at:Date.now()}));
@@ -22,7 +22,8 @@ function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false, has
   context.document.getElementById=id=>id==='analytics-notice'?panel:
     id==='card-ramadan-team'?{matches:selector=>selector==='#greetings .gc-card'}:null;
   context.URLSearchParams=URLSearchParams;
-  context.document.querySelector=selector=>selector==='[data-analytics-settings]' ? settings : null;
+  context.document.querySelector=selector=>selector==='[data-analytics-settings]' ? settings :
+    selector==='[data-team-url]' && team ? {dataset:{teamUrl:'https://gifts.aimuse.ae/ar/'+team}} : null;
   context.document.documentElement={dataset:{},lang:'en'};
   context.document.dispatchEvent=()=>{};
   context.CustomEvent=class{constructor(type){this.type=type;}};
@@ -263,4 +264,28 @@ test('card entry requires the original public target and excludes internal navig
   assert.equal(changed.context.dataLayer.some(e=>e[1]==='gift_card_entry'),false);
   const saved=browser({hash,choice:'granted',referrer:''});
   assert.equal(saved.context.dataLayer.filter(e=>e[1]==='gift_card_entry').length,1);
+});
+test('public guide links count actions only with consent and omit private data',()=>{
+  for (const team of ['#team-guide','#example-80']) {
+    const b=browser({hash:team,team,referrer:''});
+    b.documentEvents['gift-team-copy'](); b.documentEvents['gift-team-handoff']();
+    assert.equal(b.context.dataLayer,undefined);
+    b.buttons[0].click(); b.buttons[0].click();
+    b.documentEvents['gift-team-copy'](); b.documentEvents['gift-team-handoff']();
+    const events=()=>Array.from(b.context.dataLayer).filter(e=>e[0]==='event');
+    assert.deepEqual(events().map(e=>e[1]),['gift_guide_entry','gift_guide_link_copy','gift_guide_handoff']);
+    assert.ok(events().every(e=>e[2].page_location==='https://gifts.aimuse.ae/ar/'));
+    assert.doesNotMatch(JSON.stringify(b.context.dataLayer),/private|example-80|#team-guide/);
+    b.buttons[1].click(); b.documentEvents['gift-team-copy'](); b.documentEvents['gift-team-handoff']();
+    assert.equal(events().length,3);
+  }
+});
+test('ignore internal navigation, mismatched tools, absent pages and private fragments',()=>{
+  const team='#team-guide';
+  for (const options of [{team,hash:team,referrer:'https://gifts.aimuse.ae/'},{hash:team},{team,hash:'#example-80'},{team,hash:'#team-guide?name=private'},{team,hash:'#quantities'}]) {
+    const b=browser({...options,choice:'granted'});
+    assert.ok(!b.context.dataLayer.some(e=>e[1]==='gift_guide_entry'));
+  }
+  const b=browser({team,hash:team}); b.context.location.hash=''; b.buttons[0].click();
+  assert.ok(!b.context.dataLayer.some(e=>e[1]==='gift_guide_entry'));
 });

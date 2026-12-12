@@ -1,0 +1,12 @@
+#team-guide,#example-80{scroll-margin-top:6rem}
+.gt-share[hidden],.gt-share [hidden]{display:none!important}
+.gt-share{box-sizing:border-box;margin:1.8rem auto;max-width:760px;background:#f6f1ea;color:#36261f;padding:clamp(1rem,3vw,1.7rem);border-inline-start:3px solid #8b5837;line-height:1.55}
+.gt-share [data-team-message]{font-size:1.08rem;font-weight:600;margin:0 0 1rem;line-height:1.55;overflow-wrap:anywhere}
+.gt-actions{display:flex;flex-wrap:wrap;gap:.65rem}
+.gt-actions button{font:inherit;border-radius:.35rem;min-height:46px;padding:.62rem 1rem;background:#fff;color:#572833;border:1px solid #572833;cursor:pointer}
+.gt-actions [data-team-native]{background:#572833;color:#fff}
+.gt-share small,.gt-share [role=status]:not(:empty){display:block;font-size:.94rem;margin-top:.6rem}
+.gt-share input{display:block;box-sizing:border-box;min-width:0;width:100%;padding:.6rem;margin-top:.65rem;font-size:1rem}
+.gt-share :focus-visible{outline:3px solid #92531f;outline-offset:3px}
+@media(max-width:560px){.gt-actions button{width:100%}}
+@media print{.gt-share{display:none!important}}
