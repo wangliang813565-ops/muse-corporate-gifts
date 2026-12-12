@@ -1,0 +1,11 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $feed := .OutputFormats.Get "RSS" }}
+<details id="subscribe" style="scroll-margin-top:7rem;border-block:1px solid #d2c6b8;margin:1.6rem 0;padding:.85rem 0;color:#3a3028">
+  <summary style="cursor:pointer;font-weight:600">{{ if $ar }}تابع أفكار هدايا الشركات عبر RSS{{ else }}Follow corporate gift ideas by RSS{{ end }}</summary>
+  <p style="margin:.8rem 0">{{ if $ar }}انسخ الرابط إلى قارئ الأخبار لمتابعة المقالات بالعربية، أو استورد ملف القائمتين لمتابعة مجلّتَي ميوز للهدايا والمقتنيات.{{ else }}Copy this link into your feed reader for English articles, or import both MUSE journals for corporate gifts and designer toys.{{ end }}</p>
+  <textarea rows="2" aria-label="{{ if $ar }}رابط الاشتراك{{ else }}RSS subscription address{{ end }}" dir="ltr" readonly style="display:block;box-sizing:border-box;width:100%;max-width:34rem;background:#fff;color:#34251c;font:1rem/1.5 system-ui;padding:.65rem;border:1px solid #9f9384;overflow-wrap:anywhere;resize:vertical">{{ $feed.Permalink }}</textarea>
+  <div style="display:flex;gap:1rem 1.5rem;flex-wrap:wrap;padding-top:.8rem;text-decoration:underline;text-underline-offset:.2em">
+    <a href="{{ $feed.Permalink }}" type="application/rss+xml">{{ if $ar }}افتح موجز RSS{{ else }}Open RSS feed{{ end }}</a>
+    <a download href="/muse-{{ .Lang }}.opml">{{ if $ar }}نزّل الاشتراك في المجلّتَين (OPML){{ else }}Download both feeds (OPML){{ end }}</a>
+  </div>
+</details>

@@ -1,0 +1,27 @@
+{{- $ar := eq .Lang "ar" -}}
+{{- $self := .OutputFormats.Get "RSS" -}}
+{{- $items := .RegularPages.ByPublishDate.Reverse -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>\n" | safeHTML -}}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
+<channel>
+  <title>{{ if eq .Section "guides" }}{{ if $ar }}أدلة الشراء · ميوز دبي{{ else }}MUSE Buying Guides · Dubai{{ end }}{{ else if $ar }}ميوز لهدايا الشركات · دبي{{ else }}MUSE Corporate Gifts · Dubai{{ end }}</title>
+  <link>{{ .Permalink }}</link>
+  <atom:link href="{{ $self.Permalink }}" rel="self" type="application/rss+xml"/>
+  <language>{{ .Lang }}</language>
+  <description>{{ .Description | transform.XMLEscape | safeHTML }}</description>
+  {{ with .Lastmod }}<lastBuildDate>{{ .Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>{{ end }}
+  {{ range $items }}
+    {{ $photo := .Params.image | default "" }}
+    {{ if not $photo }}{{ with findRESubmatch `<img\b[^>]*\bsrc="(/images/[^"]+)"[^>]*>` .Content 1 }}{{ $photo = index . 0 1 }}{{ end }}{{ end }}
+    <item>
+      <title>{{ .Title | transform.XMLEscape | safeHTML }}</title>
+      <link>{{ .Permalink }}</link>
+      <guid isPermaLink="true">{{ .Permalink }}</guid>
+      <pubDate>{{ .PublishDate.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</pubDate>
+      <atom:updated>{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}</atom:updated>
+      <description>{{ (.Params.answer | default .Description) | transform.XMLEscape | safeHTML }}</description>
+      {{ with $photo }}<media:content url="{{ . | absURL }}" medium="image"/>{{ end }}
+    </item>
+  {{ end }}
+</channel>
+</rss>

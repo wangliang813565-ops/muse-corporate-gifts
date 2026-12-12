@@ -7,6 +7,11 @@
   <title>{{ .Params.seoTitle | default .Title }}</title>
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   <link rel="canonical" href="{{ .Permalink }}">
+  {{ if or .IsHome (and .IsSection (eq .Section "blog")) }}
+    {{ with .Site.GetPage "blog" }}{{ with .OutputFormats.Get "RSS" }}
+    <link rel="alternate" type="application/rss+xml" title="{{ if eq $.Lang "ar" }}ميوز لهدايا الشركات · دبي{{ else }}MUSE Corporate Gifts · Dubai{{ end }}" href="{{ .Permalink }}">
+    {{ end }}{{ end }}
+  {{ end }}
   <link rel="describedby" type="application/json" href="{{ "gift-guide.json" | absURL }}">
   {{/* Real publication dates belong to articles, not arbitrary site pages. */}}
   {{ if and .IsPage (eq .Type "knowledge") }}
@@ -547,6 +552,7 @@
       <a href="https://www.facebook.com/profile.php?id=61587038683351">Facebook</a> &middot;
       <a href="https://instagram.com/musetrendytoy">Instagram</a> &middot;
       <a href="mailto:{{ .Site.Params.email }}">Email</a>
+      {{ if .IsHome }} &middot; <a href="{{ "blog/" | relLangURL }}#subscribe">{{ if eq .Lang "ar" }}الاشتراك عبر RSS{{ else }}Follow by RSS{{ end }}</a>{{ end }}
     </p>
     <p style="font-size:.78rem;margin-top:.5rem;">
       <a href="{{ "about/" | relLangURL }}">{{ if eq .Lang "ar" }}عن الشركة{{ else }}Company{{ end }}</a> &middot;
