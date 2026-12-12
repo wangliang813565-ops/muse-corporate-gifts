@@ -1,0 +1,26 @@
+{{- /* Use the same product selection as the visible catalogue, article and studio gallery. */ -}}
+{{- $products := hugo.Data.corporate_gifts_v2.products -}}
+{{- $images := slice -}}
+{{- if .IsHome -}}
+  {{- $images = $images | append "/images/corporate-gifts/v2/hero-v2.webp" -}}
+  {{- range $products -}}
+    {{- $images = $images | append (printf "/images/corporate-gifts/v2/%s" .image) -}}
+  {{- end -}}
+{{- else if .Params.knowledgeId -}}
+  {{- $images = $images | append .Params.image -}}
+  {{- range .Params.products -}}
+    {{- range where $products "id" . -}}
+      {{- $images = $images | append (printf "/images/corporate-gifts/v2/%s" .image) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- if or .IsHome .Params.originalWork -}}
+  {{- range where $products "id" "oud-majlis" -}}
+    {{- range .gallery -}}
+      {{- $images = $images | append (printf "/images/corporate-gifts/v2/%s" .image) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $images | uniq -}}
+  <image:image><image:loc>{{ . | absURL }}</image:loc></image:image>
+{{- end -}}

@@ -42,6 +42,11 @@ def get(path):
         if not hasattr(worker, "session"): worker.session = requests.Session()
         response = worker.session.get(CANONICAL.replace("https:", args.transport + ":", 1) + path, timeout=30, allow_redirects=False)
         if response.status_code != 200: raise ValueError(f"/{path}: HTTP {response.status_code}")
+        if path.startswith("images/corporate-gifts/"):
+            if not response.headers.get("Content-Type", "").lower().startswith("image/"):
+                raise ValueError(f"/{path}: non-image response")
+            if "noindex" in response.headers.get("X-Robots-Tag", "").lower():
+                raise ValueError(f"/{path}: image noindex")
         if "noindex" in response.headers.get("X-Robots-Tag", "").lower() and (not path or path.endswith("/")):
             issues.append(f"/{path}: X-Robots-Tag noindex")
         value = response.content
@@ -56,6 +61,46 @@ def get(path):
 
 def require(condition, message):
     if not condition: issues.append(message)
+
+
+def mapped_images(root, label):
+    ns = "{http://www.google.com/schemas/sitemap-image/1.1}"
+    pages = {}
+    for entry in root.findall("{*}url"):
+        url = entry.findtext("{*}loc", "")
+        require(url.startswith(CANONICAL) and url not in pages, label + ": unexpected or repeated page " + url)
+        images = []
+        for image in entry.findall(ns + "image"):
+            locs = image.findall(ns + "loc")
+            require(len(locs) == 1, label + ": missing or multiple image locations on " + url)
+            images.extend(loc.text or "" for loc in locs)
+        require(len(images) == len(set(images)), label + ": duplicate image on " + url)
+        pages[url] = set(images)
+    return pages
+
+
+def check_image_maps(index, sampled):
+    mapped = mapped_images(index, "sitemap.xml")
+    for lang in ("en", "ar"):
+        label = lang + "/sitemap.xml"
+        expected = {url: links for url, links in mapped.items()
+                    if url.startswith(CANONICAL + "ar/") == (lang == "ar")}
+        require(mapped_images(ET.fromstring(get(label)), label) == expected, label + ": image or page mismatch")
+    # Compare independently against visible content. Reuse the existing page and image cache.
+    selector = ".vg-product-photo img, .vg-hero-image img, .gk-design-grid img, .gk-hero img, .gk-products img"
+    for path in sampled:
+        visible = set()
+        for img in html(path).select(selector):
+            url = urljoin(CANONICAL + path, img.get("src", ""))
+            require(bool(img.get("alt", "").strip()), path + ": missing description for " + url)
+            require(url.startswith(CANONICAL + "images/corporate-gifts/") and not urlsplit(url).query
+                    and not urlsplit(url).fragment, path + ": unexpected image URL " + url)
+            visible.add(url)
+        require(mapped.get(CANONICAL + path) == visible, path + ": image sitemap differs from visible primary images")
+    unique = set().union(*mapped.values())
+    require(bool(unique), "No gift images in sitemap")
+    return {"pages": sum(bool(group) for group in mapped.values()), "unique": len(unique),
+            "associations": sum(map(len, mapped.values()))}
 
 @lru_cache(maxsize=None)
 def html(path):
@@ -202,12 +247,9 @@ try:
     require(verification == "google-site-verification: google30d7c935c23d8f9a.html", "Search Console ownership file missing or changed")
     require("Disallow: /\n" not in robots, "robots blocks all crawling")
     require(CANONICAL + "sitemap.xml" in robots, "sitemap missing from robots")
-    paths = []
     index = ET.fromstring(get("sitemap.xml"))
-    for node in index.findall("{*}sitemap/{*}loc"):
-        for loc in ET.fromstring(get(node.text.removeprefix(CANONICAL))).findall("{*}url/{*}loc"):
-            paths.append(loc.text.removeprefix(CANONICAL))
-    if not paths: paths = [loc.text.removeprefix(CANONICAL) for loc in index.findall("{*}url/{*}loc")]
+    paths = [loc.text.removeprefix(CANONICAL) for loc in index.findall("{*}url/{*}loc")]
+    require(bool(paths), "Expected a root URL set")
     require(len(paths) == len(set(paths)), "Duplicate canonical URLs in sitemap")
     require(all(not urlsplit(p).scheme and not urlsplit(p).query and not urlsplit(p).fragment and (not p or p.endswith('/')) for p in paths), "Noncanonical URL variant in sitemap")
     known_paths.update(paths)
@@ -223,6 +265,7 @@ try:
     for path in sampled:
         try: inspect(path)
         except Exception as exc: issues.append(f"/{path}: {type(exc).__name__}: {exc}")
+    result["image_sitemap"] = check_image_maps(index, sampled)
     data = json.loads(get("gift-guide.json"))
     require(len(data["products"]) == 29 and len(data["occasions"]) == 9, "Product or occasion coverage changed")
     require(bool(data.get("articles")), "Articles missing from machine index")
