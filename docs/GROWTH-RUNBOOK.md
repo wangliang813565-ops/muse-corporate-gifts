@@ -21,7 +21,9 @@ The sole article source is data/gift_knowledge.json (articles array). English an
 
 ## GEO first: actual buyer decisions
 
-Run scripts/check_site.py --live once into output/YYYY-MM-DD-before.json using the actual project Python. It checks standard HTTPS, every sitemap HTML page up to 50, internal links and anchors, languages, direct answers, matching visible/schema FAQ, entity data, images, feeds and machine text. With more than 50 pages it checks stable entry points, recent articles and a daily rotating sample, recording the full site count and actual sampled paths; don't report that sample as a full audit. Local build validation covers all pages. Respect robots and limit fetches to at most five concurrent requests and 30 seconds each.
+Respect robots, keep requests to the verified public host, use no more than five concurrent requests and a 30-second timeout per request. Prioritise machine-readable buyer facts and public evidence on every page, then verify the human reading and enquiry flow. Use the same visible content for both.
+
+Run scripts/check_site.py --live once into output/YYYY-MM-DD-before.json using the actual project Python. Check every sitemap page, stable URLs, fragments, product and guide evidence, privacy links, language pairs, visible FAQ and schema, assets, feeds and machine text. Use the full_html_audit and passed flags together. Inspect the returned path and error for each finding. Pages are parsed once per run. Live asset and page reads use up to four concurrent connections. Keep the prior HTTPS and canonical checks. Source checks should use a clean build of the same version.
 
 Use the question map and the latest report. Read actual buyer answers, not only scores or tags. Review one rotating decision cluster in depth: occasion/recipient fit; named product choices; brand packaging versus original manufacturing; samples/material/finish approvals; date-based planning; recipient handover. Fix factual or broken-link problems affecting the new work before publishing. Do not change crawler-training preferences, DNS or unrelated services as routine maintenance.
 

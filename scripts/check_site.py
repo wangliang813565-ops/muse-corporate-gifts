@@ -4,6 +4,9 @@ import concurrent.futures
 import json
 import re
 import sys
+from functools import lru_cache
+from time import perf_counter
+from threading import local
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, unquote, parse_qs
@@ -20,7 +23,9 @@ parser.add_argument("--live", action="store_true")
 parser.add_argument("--transport", choices=("https", "http"), default="https", help="Explicit HTTP readback is not HTTPS acceptance")
 parser.add_argument("--output", type=Path, default=ROOT / "output" / "latest-audit.json")
 args = parser.parse_args()
-assert args.build or args.live
+if bool(args.build) == args.live: parser.error("Select exactly one of --build and --live")
+started = perf_counter()
+worker = local()
 issues = []
 checks = []
 cache = {}
@@ -31,13 +36,16 @@ def get(path):
     path = path.lstrip("/")
     if path in cache: return cache[path]
     if args.live:
-        response = requests.get(CANONICAL.replace("https:", args.transport + ":", 1) + path, timeout=30)
-        assert response.status_code == 200, f"{path}: HTTP {response.status_code}"
+        if not hasattr(worker, "session"): worker.session = requests.Session()
+        response = worker.session.get(CANONICAL.replace("https:", args.transport + ":", 1) + path, timeout=30, allow_redirects=False)
+        if response.status_code != 200: raise ValueError(f"/{path}: HTTP {response.status_code}")
+        if "noindex" in response.headers.get("X-Robots-Tag", "").lower() and (not path or path.endswith("/")):
+            issues.append(f"/{path}: X-Robots-Tag noindex")
         value = response.content
     else:
         file = args.build / unquote(path)
         if not path or path.endswith("/"): file = file / "index.html"
-        assert file.is_file(), f"Missing {path}"
+        if not file.resolve().is_relative_to(args.build.resolve()) or not file.is_file(): raise ValueError(f"Missing /{path}")
         value = file.read_bytes()
     cache[path] = value
     return value
@@ -46,10 +54,26 @@ def get(path):
 def require(condition, message):
     if not condition: issues.append(message)
 
+@lru_cache(maxsize=None)
+def html(path):
+    return BeautifulSoup(get(path).decode("utf-8"), "html.parser")
+
+@lru_cache(maxsize=None)
+def anchors(path):
+    return {node["id"] for node in html(path).find_all(id=True)}
+
+def prefetch(pool, paths):
+    # Validate serially and in sitemap order. Only distinct same-site reads overlap.
+    futures = {p: pool.submit(get, p) for p in sorted(set(paths) - cache.keys())}
+    for p, future in futures.items():
+        try: future.result()
+        except Exception as exc: raise RuntimeError(f"/{p}: {exc}") from exc
 
 def inspect(path):
     raw = get(path).decode("utf-8")
-    soup = BeautifulSoup(raw, "html.parser")
+    soup = html(path)
+    require(not any('noindex' in m.get('content','').lower() for m in soup.select('meta[name=robots],meta[name=googlebot]')), '/'+path+': meta noindex')
+    require(bool(soup.select_one('link[rel=describedby][href="https://gifts.aimuse.ae/gift-guide.json"]')), '/'+path+': missing machine catalogue link')
     favicon = soup.select_one('link[rel="icon"]')
     require(favicon and favicon.get('href') == '/favicon.ico', path + ': stable root favicon')
     require(len(soup.select("h1")) == 1, path + ": one H1 required")
@@ -59,7 +83,6 @@ def inspect(path):
     for key in ("og:title", "og:description", "og:image", "og:locale", "og:url"):
         require(len(soup.select(f'meta[property="{key}"]')) == 1, path + ": duplicate/missing " + key)
     require(len(soup.select('meta[name="twitter:card"]')) == 1, path + ": twitter card")
-    require(not soup.select('meta[name="robots"][content*="noindex"]'), path + ": noindex")
     links = {l.get("hreflang"): l["href"] for l in soup.select('link[rel="alternate"][hreflang]')}
     enpath = path.removeprefix("ar/")
     require(links == {"en": CANONICAL + enpath, "ar": CANONICAL + "ar/" + enpath, "x-default": CANONICAL + enpath}, path + ": translation mapping")
@@ -129,14 +152,17 @@ def inspect(path):
         target = urlsplit(urljoin(CANONICAL + path, href))
         if target.netloc != "gifts.aimuse.ae": continue
         resource = target.path.lstrip("/")
-        if not resource.endswith("/") and resource: continue
+        if not resource.endswith("/") and resource:
+            if "." not in resource.rsplit("/",1)[-1]:
+                require(False, f"/{path}: noncanonical internal link {href}")
+            else: get(resource)
+            continue
         require(resource in known_paths, path + ": linked page absent from sitemap " + href)
-        if target.fragment:
-            linked = BeautifulSoup(get(resource), "html.parser")
-            require(bool(linked.find(id=unquote(target.fragment))), path + ": broken anchor " + href)
+        if target.fragment and resource in known_paths:
+            require(unquote(target.fragment) in anchors(resource), "/"+path + ": broken anchor " + href)
     for img in soup.select("img[src]"):
         require(img.has_attr("alt"), path + ": missing image alt")
-        target = urlsplit(urljoin(CANONICAL, img["src"]))
+        target = urlsplit(urljoin(CANONICAL + path, img["src"]))
         if target.netloc == "gifts.aimuse.ae": get(target.path)
     checks.append({"path": path, "title": soup.title.get_text(), "schema_types": [g.get("@type") for g in graphs], "bytes": len(raw.encode()), "answer_present": bool(soup.select_one(".gk-answer"))})
 
@@ -163,22 +189,17 @@ try:
     require(all(not urlsplit(p).scheme and not urlsplit(p).query and not urlsplit(p).fragment and (not p or p.endswith('/')) for p in paths), "Noncanonical URL variant in sitemap")
     known_paths.update(paths)
     sampled = list(paths)
-    if args.live and len(paths) > 50:
-        # Keep stable entry points, then newest articles, then a daily rotating sample.
-        content = json.loads(get("gift-guide.json"))
-        priority = ["", "ar/", "about/", "ar/about/", "privacy/", "ar/privacy/", "blog/", "ar/blog/", "guides/", "ar/guides/"]
-        ordered = sorted(content["articles"], key=lambda a: a.get("date") or "", reverse=True)
-        for article in ordered[:10]:
-            priority += [v["url"].removeprefix(CANONICAL) for v in article["translations"].values()]
-        priority = list(dict.fromkeys(p for p in priority if p in known_paths))
-        rest = [p for p in paths if p not in priority]
-        start = datetime.now(timezone.utc).date().toordinal() % len(rest)
-        rest = rest[start:] + rest[:start]
-        sampled = (priority + rest)[:50]
     result["sitemap_pages"] = len(paths)
     result["sampled_paths"] = sampled
     result["full_html_audit"] = len(sampled) == len(paths)
-    for path in sampled: inspect(path)
+    if args.live:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            prefetch(pool, sampled)
+            images = {urlsplit(urljoin(CANONICAL + p, img["src"])) for p in sampled for img in html(p).select("img[src]")}
+            prefetch(pool, [t.path.lstrip("/") for t in images if t.netloc=="gifts.aimuse.ae"])
+    for path in sampled:
+        try: inspect(path)
+        except Exception as exc: issues.append(f"/{path}: {type(exc).__name__}: {exc}")
     data = json.loads(get("gift-guide.json"))
     require(len(data["products"]) == 29 and len(data["occasions"]) == 9, "Product or occasion coverage changed")
     require(bool(data.get("articles")), "Articles missing from machine index")
@@ -189,7 +210,7 @@ try:
         require(hub_path in known_paths and hub["url"] in short, lang + ': guide hub discovery')
         require(hub["answer"] in full, lang + ': guide hub machine answer')
         if hub_path in sampled:
-            hub_page = BeautifulSoup(get(hub_path), 'html.parser')
+            hub_page = html(hub_path)
             require(hub["answer"] in hub_page.get_text(), lang + ': guide hub visible answer')
             for route in hub["routes"]:
                 article = next(a for a in data["articles"] if a["id"] == route["id"])
@@ -204,7 +225,7 @@ try:
             article_path = v["url"].removeprefix(CANONICAL)
             require(article_path in known_paths, a["id"] + ": article missing from sitemap")
             if article_path in sampled:
-                page = BeautifulSoup(get(article_path), "html.parser")
+                page = html(article_path)
                 answer = page.select_one(".gk-answer")
                 require(answer and answer.get_text(strip=True) == v["answer"], a["id"] + ": live answer mismatch")
     source_products = json.loads((ROOT / "data/corporate_gifts_v2.json").read_text(encoding="utf-8"))["products"]
@@ -217,8 +238,11 @@ try:
 except Exception as exc:
     issues.append(f"{type(exc).__name__}: {exc}")
     result["https_verified"] = False
-result.update({"checks": checks, "pages_checked": len(checks), "issues": issues, "passed": not issues})
+result["full_html_audit"] = bool(known_paths) and len(checks) == len(known_paths)
+result.update({"checks": checks, "pages_checked": len(checks), "issues": issues, "passed": not issues,
+               "seconds": round(perf_counter()-started,3), "html_parsed": html.cache_info().misses,
+               "unique_resources": len(cache), "anchor_lookups": anchors.cache_info().hits + anchors.cache_info().misses})
 args.output.parent.mkdir(parents=True, exist_ok=True)
 args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-print(json.dumps({"passed": result["passed"], "pages_checked": len(checks), "issues": issues, "report": str(args.output)}, ensure_ascii=False))
+print(json.dumps({**{k:result.get(k) for k in ("passed","mode","pages_checked","sitemap_pages","full_html_audit","anchor_lookups","html_parsed","seconds","issues")}, "report":str(args.output)}, ensure_ascii=False))
 sys.exit(0 if not issues else 1)
