@@ -21,6 +21,7 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
+{{- range .Params.designs -}}{{- $images = $images | append (urls.Parse .image).Path -}}{{- end -}}
 {{- range $images | uniq -}}
   <image:image><image:loc>{{ . | absURL }}</image:loc></image:image>
 {{- end -}}

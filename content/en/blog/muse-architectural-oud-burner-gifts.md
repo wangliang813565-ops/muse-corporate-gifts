@@ -1,6 +1,6 @@
 ---
-title: "Custom oud burner gifts: choose your MUSE architectural design"
-description: "Compare MUSE’s Wind Crown, Parapet Ribbon and Courtyard Keep oud-burner designs for Ramadan hosts, Eid clients and heritage-themed corporate gifts."
+title: "Custom oud burners for UAE corporate gifts"
+description: "Compare three MUSE mabkhara designs, choose where your company logo goes and request a quote for a personalised oud burner gift set in the UAE."
 translationKey: "muse-architectural-oud-burner-gifts"
 type: "knowledge"
 layout: "knowledge"
@@ -12,14 +12,16 @@ images: ["/images/corporate-gifts/v2/oud-majlis.webp"]
 imageWidth: 1200
 imageHeight: 1200
 products: ["oud-majlis"]
-answer: "For a Ramadan host, an Eid client or a heritage-themed VIP gift, start with the recipient’s interest in oud and their preferred setting. MUSE offers three architectural oud-burner design directions: Wind Crown for a rounded tower silhouette, Parapet Ribbon for a curved-wall form, and Courtyard Keep for a rectangular form with corner towers. Choose the form first, then develop the metal finish, leather colour, dedication and fitted presentation around your company’s identity."
-faq: [{"q": "Which MUSE oud-burner design should I choose?", "a": "Choose Wind Crown for a rounded tower silhouette, Parapet Ribbon for a curved-wall form, or Courtyard Keep for a rectangular composition with corner towers. Match the style to the recipient, then confirm dimensions and use on the sample."}, {"q": "Can one design work for Ramadan and Eid corporate gifts?", "a": "Yes, when it suits the recipient. For Ramadan, brief the host and handover setting; for Eid, brief the individual or client relationship. Adapt the dedication and presentation to the occasion and confirm the required delivery date."}, {"q": "What can MUSE customise on this original gift direction?", "a": "We can develop the architectural form, metal finish, leather colour, presentation case and bilingual dedication. Confirm object marking separately; new shapes and final specifications require project-specific development and sample approval."}, {"q": "Does the oud-burner gift automatically include oud or accessories?", "a": "Specify the contents in the proposal. The burner design does not by itself define included oud, consumables or accessories. Agree the complete set, intended operation and instructions before approving the sample."}]
+answer: "MUSE Dubai designs custom oud burners (mabkhara) for Ramadan hosts, Eid clients and VIP guests. Choose a round tower, a curved wall or a four-tower courtyard. For a company logo, start with the presentation box or card. For a logo on the burner itself, ask for a placement and finish sample before ordering."
+faq: [{"q": "What should a quote for a branded bakhoor burner gift set include?", "a": "Ask for separate costs for the selected burner, logo application, case, personalised cards, sample and delivery. Give quantities by design and city, the handover date and any oud or accessories you want included."}, {"q": "Can one design work for Ramadan and Eid corporate gifts?", "a": "Yes, when it suits the recipient. For Ramadan, brief the host and handover setting; for Eid, brief the individual or client relationship. Adapt the dedication and presentation to the occasion and confirm the required delivery date."}, {"q": "What can MUSE customise on this original gift direction?", "a": "We can develop the architectural form, metal finish, leather colour, presentation case and bilingual dedication. Confirm object marking separately; new shapes and final specifications require project-specific development and sample approval."}, {"q": "Does the oud-burner gift automatically include oud or accessories?", "a": "Specify the contents in the proposal. The burner design does not by itself define included oud, consumables or accessories. Agree the complete set, intended operation and instructions before approving the sample."}]
 sources: [{"title": "MUSE architectural oud-burner designs and personalisation", "url": "https://gifts.aimuse.ae/#gift-oud-majlis"}, {"title": "MUSE original gift development and customisation", "url": "https://gifts.aimuse.ae/guides/corporate-gift-customisation/"}]
 author: "MUSE Gift Team"
+designs: [{"id": "wind-crown", "url": "https://gifts.aimuse.ae/blog/muse-architectural-oud-burner-gifts/#wind-crown", "image": "https://gifts.aimuse.ae/images/corporate-gifts/v2/oud-majlis.webp", "name": "Wind Crown", "form": "A round tower with tall teal arches and an open crown.", "presentation": "Echo the arch on a card with the host’s name. Check how the insert protects the crown."}, {"id": "parapet-ribbon", "url": "https://gifts.aimuse.ae/blog/muse-architectural-oud-burner-gifts/#parapet-ribbon", "image": "https://gifts.aimuse.ae/images/corporate-gifts/v2/oud-parapet.webp", "name": "Parapet Ribbon", "form": "A curved wall with a raised top and three teal arches of different heights.", "presentation": "Keep one logo on the box sleeve and vary the names inside. Check the clearance above the raised top."}, {"id": "courtyard-keep", "url": "https://gifts.aimuse.ae/blog/muse-architectural-oud-burner-gifts/#courtyard-keep", "image": "https://gifts.aimuse.ae/images/corporate-gifts/v2/oud-courtyard.webp", "name": "Courtyard Keep", "form": "Four corner towers frame a rectangular body with a patterned band above the arches.", "presentation": "Try a bilingual dedication inside the lid. Check that the insert supports all four corners."}]
 imageFit: "contain"
-seoTitle: "Custom Oud Burner Corporate Gifts UAE | MUSE Designs"
+seoTitle: "Custom Oud Burners for UAE Corporate Gifts | MUSE Dubai"
+imageAlt: "MUSE Wind Crown oud burner with teal arches and an open crown"
 date: "2026-10-20T11:41:48+04:00"
-lastmod: "2026-10-20T11:41:48+04:00"
+lastmod: "2026-12-12T18:20:00+04:00"
 ---
 
 ## Match the occasion to a recipient who will value the piece
@@ -30,12 +32,7 @@ Ask whether the gift is intended for the recipient’s home or another agreed se
 
 ## Compare the three forms before choosing a finish
 
-View all three in our [architectural oud-burner collection](/#gift-oud-majlis). The design views show different silhouettes; they do not establish actual dimensions or operating specifications. Compare their outline with the style the recipient likes, then confirm size on a physical sample.
-
-- **Wind Crown:** a rounded tower, repeated arched panels and a crown-like upper edge. Start here for a tall, unified silhouette.
-- **Parapet Ribbon:** a curved-wall body with an upper parapet band and a softer, less symmetrical outline. Start here when the brief favours flowing shapes.
-- **Courtyard Keep:** a rectangular body framed by four corner towers, with arched panels and a patterned band. Start here for a more structured architectural composition.
-- These are three forms within our original oud-burner direction. Select the form by name so the proposal, artwork and sample all refer to the same design.
+Ask for the height, base dimensions and packed box size for your chosen design. For a gift handed over at a dinner, check that the closed case fits the carry bag. For delivery to several offices, ask how many packed sets fit in each shipping carton.
 
 ## Build a colour direction around the company identity
 

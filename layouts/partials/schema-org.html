@@ -29,6 +29,14 @@
     {{ end }}
     {{ $article = merge $article (dict "about" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $options) "itemListElement" $options)) }}
   {{ end }}
+  {{ with .Params.designs }}
+    {{ $choices := slice }}
+    {{ range $i, $d := . }}
+      {{ $design := dict "@type" "Thing" "name" .name "url" .url "image" .image "description" (printf "%s %s" .form .presentation) }}
+      {{ $choices = $choices | append (dict "@type" "ListItem" "position" (add $i 1) "item" $design) }}
+    {{ end }}
+    {{ $article = merge $article (dict "about" (dict "@type" "ItemList" "name" $.Title "numberOfItems" (len $choices) "itemListElement" $choices)) }}
+  {{ end }}
   {{ $page = merge $page (dict "mainEntity" (dict "@id" (printf "%s#article" .Permalink))) }}
   {{ $graph = slice $org $site $page $article $crumb }}
 {{ end }}

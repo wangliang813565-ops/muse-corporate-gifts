@@ -25,6 +25,25 @@ class ContentGuards(unittest.TestCase):
             image.parent.mkdir(parents=True, exist_ok=True)
             image.write_bytes(b"fixture")
 
+        self.catalogue = json.loads((self.root / "data/corporate_gifts_v2.json").read_bytes())
+        for product in self.catalogue["products"]:
+            for design in product.get("gallery", []):
+                image = self.root / "static/images/corporate-gifts/v2" / design["image"]
+                image.parent.mkdir(parents=True, exist_ok=True)
+                image.write_bytes(b"fixture")
+
+    def test_missing_design_image_stops_publication(self):
+        (self.root / "static/images/corporate-gifts/v2/oud-parapet.webp").unlink()
+        with self.assertRaisesRegex(ValueError, "missing image"):
+            builder.synchronise()
+
+    def test_duplicate_design_anchor_stops_publication(self):
+        designs = next(p["gallery"] for p in self.catalogue["products"] if p["id"] == "oud-majlis")
+        designs[1]["id"] = designs[0]["id"]
+        (self.root / "data/corporate_gifts_v2.json").write_text(json.dumps(self.catalogue), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "duplicate design"):
+            builder.synchronise()
+
     def tearDown(self):
         self.temp.cleanup()
 

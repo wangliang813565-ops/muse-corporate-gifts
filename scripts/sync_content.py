@@ -25,6 +25,26 @@ def url(lang, section, slug=""):
     return BASE + ("ar/" if lang == "ar" else "") + section + "/" + (slug + "/" if slug else "")
 
 
+def design_options(article, products, lang):
+    key = article.get("design_gallery")
+    if not key:
+        return []
+    if key not in article["products"] or article["kind"] != "blog":
+        raise ValueError("Unrelated design gallery")
+    gallery = products[key]["gallery"]
+    if len(gallery) < 2 or len({d["id"] for d in gallery}) != len(gallery):
+        raise ValueError("Incomplete or duplicate design gallery")
+    choices = []
+    for d in gallery:
+        image = "images/corporate-gifts/v2/" + d["image"]
+        if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", d["id"]) or not (ROOT / "static" / image).is_file():
+            raise ValueError("Invalid design anchor or missing image")
+        choices.append({"id": d["id"], "url": url(lang, "blog", article["slug"]) + "#" + d["id"],
+                        "image": BASE + image, "name": d["label"][lang], "form": d["form"][lang],
+                        "presentation": d["presentation"][lang]})
+    return choices
+
+
 def synchronise():
     knowledge = read("gift_knowledge.json")
     articles = knowledge["articles"]
@@ -83,6 +103,8 @@ def synchronise():
                       "images": [a["image"]], "imageWidth": a.get("imageWidth", 1536), "imageHeight": a.get("imageHeight", 1024),
                       "products": a["products"], "answer": c["answer"], "faq": c["faq"],
                       "sources": c.get("sources", []), "author": "MUSE Gift Team"}
+            if a.get("design_gallery"):
+                fields["designs"] = design_options(a, by_id, lang)
             if a.get("imageFit"):
                 assert a["imageFit"] in ("cover", "contain")
                 fields["imageFit"] = a["imageFit"]
@@ -134,6 +156,7 @@ def synchronise():
             raise ValueError(f"Invalid buyer reading for {guide}")
     structured["articles"] = [{"id": a["id"], "topic_key": a["topic_key"], "kind": a["kind"],
         "date": a.get("date"), "updated_at": a.get("updated_at"), "products": a["products"], "translations": {l: {"url": url(l, "blog" if a["kind"] == "blog" else "guides", a["slug"]),
+        **({"designs": design_options(a, by_id, l)} if a.get("design_gallery") else {}),
         **({"related_articles": [url(l, "blog", slug) for slug in reading[a["id"]]]} if a["id"] in reading else {}),
         "title": a["locales"][l]["title"], "answer": a["locales"][l]["answer"], "sections": a["locales"][l]["sections"],
         "faq": a["locales"][l]["faq"], "sources": a["locales"][l].get("sources", [])} for l in ("en", "ar")}} for a in articles]
@@ -161,6 +184,8 @@ def synchronise():
             c = a["locales"][l]; link = url(l, "blog" if a["kind"] == "blog" else "guides", a["slug"])
             short.append(f'- [{c["title"]}]({link})')
             full += ["", "## " + c["title"], link, c["answer"]]
+            for d in design_options(a, by_id, l):
+                full += ["", "### " + d["name"], d["url"], d["form"], d["presentation"], d["image"]]
             for s in c["sections"]:
                 full += ["", "### " + s["title"], *s.get("paragraphs", []), *["- " + b for b in s.get("bullets", [])]]
             if a["id"] == review["guide"]:

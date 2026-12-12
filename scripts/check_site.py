@@ -182,6 +182,31 @@ def inspect(path):
         article = next(g for g in graphs if g.get("@type") == "BlogPosting")
         require(article.get("datePublished") and article.get("dateModified"), path + ": article dates")
         require(len(soup.select(".gk-body h2")) >= 3, path + ": useful article sections")
+    if enpath == "blog/muse-architectural-oud-burner-gifts/":
+        gallery = next(p["gallery"] for p in json.loads((ROOT / "data/corporate_gifts_v2.json").read_bytes())["products"] if p["id"] == "oud-majlis")
+        options = article.get("about", {}).get("itemListElement", [])
+        cards = soup.select(".gk-oud figure")
+        require(len(gallery) == len(cards) == len(options) >= 3, path + ": design count")
+        for ref, card, option in zip(gallery, cards, options):
+            name = ref["label"][lang]
+            link = CANONICAL + path + "#" + ref["id"]
+            image = "/images/corporate-gifts/v2/" + ref["image"]
+            desc = ref["form"][lang] + " " + ref["presentation"][lang]
+            require(card.get("id") == ref["id"] and card.h3.get_text(strip=True) == name and
+                    card.img["src"] == image and name in card.img["alt"] and card.p.get_text(" ", strip=True) == desc,
+                    link + ": visible design mismatch")
+            item = option.get("item", {})
+            require((item.get("name"), item.get("description"), item.get("url"), item.get("image")) ==
+                    (name, desc, link, urljoin(CANONICAL, image)), link + ": design markup")
+            target = urlsplit(card.select_one("a.gk-oud-quote")["href"])
+            query = parse_qs(target.query)
+            require((target.scheme, target.netloc, target.path, target.fragment) == ("https", "wa.me", "/971525682660", "")
+                    and set(query) == {"text"} and len(query["text"]) == 1 and name in query["text"][0].splitlines()[0]
+                    and query["text"][0].endswith("\n" + link), link + ": wrong WhatsApp design")
+            for prefix in ("", "about/"):
+                origin = html(("ar/" if lang == "ar" else "") + prefix)
+                node = origin.select_one(f'.gk-design-grid a[href="/{path}#{ref["id"]}"] img')
+                require(node and node["src"] == image, link + ": wrong gallery route from " + prefix)
     if soup.select_one(".gk-article"):
         require(bool(soup.select_one(".gk-answer")), path + ": direct buyer answer")
         author_link = soup.select_one('.gk-byline a[href]')

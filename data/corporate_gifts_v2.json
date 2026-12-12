@@ -736,6 +736,15 @@
           "label": {
             "en": "Wind Crown",
             "ar": "تاج البرج"
+          },
+          "id": "wind-crown",
+          "form": {
+            "en": "A round tower with tall teal arches and an open crown.",
+            "ar": "برج دائري بأقواس فيروزية طويلة وتاج مفتوح."
+          },
+          "presentation": {
+            "en": "Echo the arch on a card with the host’s name. Check how the insert protects the crown.",
+            "ar": "كرّر شكل القوس على بطاقة تحمل اسم المضيف واطلب رؤية طريقة حماية التاج داخل العلبة."
           }
         },
         {
@@ -743,6 +752,15 @@
           "label": {
             "en": "Parapet Ribbon",
             "ar": "شريط السور"
+          },
+          "id": "parapet-ribbon",
+          "form": {
+            "en": "A curved wall with a raised top and three teal arches of different heights.",
+            "ar": "سور منحني بغطاء مرتفع وثلاثة أقواس فيروزية متفاوتة الارتفاع."
+          },
+          "presentation": {
+            "en": "Keep one logo on the box sleeve and vary the names inside. Check the clearance above the raised top.",
+            "ar": "وحّد الشعار على غلاف العلبة وخصّص الأسماء في الداخل. راجع المسافة بين أعلى المبخرة وغطاء العلبة."
           }
         },
         {
@@ -750,6 +768,15 @@
           "label": {
             "en": "Courtyard Keep",
             "ar": "قلعة الفناء"
+          },
+          "id": "courtyard-keep",
+          "form": {
+            "en": "Four corner towers frame a rectangular body with a patterned band above the arches.",
+            "ar": "أربعة أبراج تحيط بهيكل مستطيل يعلو أقواسه شريط مزخرف."
+          },
+          "presentation": {
+            "en": "Try a bilingual dedication inside the lid. Check that the insert supports all four corners.",
+            "ar": "جرّب إهداءً بالعربية والإنجليزية داخل الغطاء وتحقّق من ثبات الزوايا الأربع في بطانة العلبة."
           }
         }
       ],
