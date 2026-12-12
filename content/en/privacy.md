@@ -4,11 +4,13 @@ description: "How gifts.aimuse.ae handles your gift brief, optional Google Analy
 translationKey: "gift-site-privacy"
 type: "company"
 layout: "information"
-lastmod: "2026-12-05T15:00:00+04:00"
+lastmod: "2026-12-12T14:30:00+04:00"
 intro: "This notice covers gifts.aimuse.ae, operated by MUSE Information Services L.L.C-FZ, Dubai, UAE. Contact musetrendytoy@gmail.com about this site's data use or your privacy choices."
 ---
 
 ## Your gift brief and contact details
+
+When you copy a shortlist link, anyone you share it with can see the selected catalogue products. The link contains only public product codes. It excludes your form entries, contact details and notes.
 
 Choosing products and preparing a project brief happens in your browser. Your shortlist is stored for the browser session. The form lets you review the brief before opening WhatsApp; it does not submit it to a website form database.
 
@@ -17,6 +19,8 @@ When you choose to open WhatsApp with the prepared brief, that text passes to Wh
 For the initial enquiry, send the project requirements rather than recipient lists, identity documents or payment details. We discuss any information needed for personalisation or delivery as part of your project.
 
 ## Optional visit analytics
+
+With analytics enabled, we count successful copies of shortlist links and views of shared lists. These events exclude the products selected and the link itself. For recognised campaign links we use fixed source, channel and campaign labels to distinguish referrals, social traffic and paid visits.
 
 Google Analytics loads when you choose **Analytics only** or **Analytics & ad measurement**. You can decline and continue using the gift catalogue, shortlist and contact links.
 

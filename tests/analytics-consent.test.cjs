@@ -13,6 +13,7 @@ function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={})
   const context={URL,Date,JSON,encodeURIComponent,navigator:{},location:{hostname:host,origin:'https://'+host,pathname:'/ar/',search:'?email=private@example.com',hash:'#sensitive',reload(){context.reloaded=true;}},localStorage:{getItem(k){if(storageBlocked)throw Error('disabled');return stored.get(k)||null;},setItem(k,v){if(storageBlocked)throw Error('disabled');stored.set(k,v);}},document:{referrer:'https://example.com/private?email=person@example.com',getElementById(){return panel;},querySelector(){return settings;},createElement(){return {};},head:{appendChild(s){scripts.push(s);}}}};
   Object.defineProperty(context.document,'cookie',{get(){return '_ga=example; _ga_TEST1234=example; unrelated=keep';},set(v){cookieWrites.push(v);}});
   context.URLSearchParams=URLSearchParams;
+  context.document.querySelector=selector=>selector==='[data-analytics-settings]' ? settings : null;
   context.document.documentElement={dataset:{},lang:'en'};
   context.document.dispatchEvent=()=>{};
   context.CustomEvent=class{constructor(type){this.type=type;}};
@@ -57,6 +58,37 @@ function click(b,{placement='.vg-whatsapp-float',href='https://wa.me/97152568266
   b.documentEvents[type]({type,button,defaultPrevented,target:{closest(){return anchor?link:null;}}});
 }
 function whatsappEvents(b) {return (b.context.dataLayer||[]).map(a=>Array.from(a)).filter(a=>a[0]==='event' && a[1]==='whatsapp_click');}
+test('share events count actual copies and validated views only after consent, with no picks or private strings',()=>{
+  const b=browser();
+  b.context.document.querySelector=selector=>selector.includes('data-shared-pick') ? {} : null;
+  b.context.location.hash='#picks=anker-powerbank,anker-desktop';
+  b.documentEvents['gift-shortlist-viewed']();
+  b.documentEvents['gift-shortlist-copied']();
+  assert.equal(b.context.dataLayer,undefined);
+  b.buttons[0].click();
+  b.documentEvents['gift-shortlist-viewed']();
+  b.documentEvents['gift-shortlist-copied']();
+  b.buttons[1].click();
+  b.documentEvents['gift-shortlist-copied']();
+  const events=Array.from(b.context.dataLayer,a=>Array.from(a)).filter(a=>a[0]==='event');
+  assert.deepEqual(events.map(e=>e[1]),['gift_shortlist_view','gift_shortlist_copy']);
+  assert.doesNotMatch(JSON.stringify(events),/picks|anker|PRIVATE|private@/);
+});
+test('only complete unambiguous public campaign labels reach the consented config',()=>{
+  for (const [source,medium,name] of [['linkedin','social','tech_approval'],['instagram','social','gift_selection'],['youtube','video','tech_approval'],['partner','referral','gift_brief'],['chatgpt','paid','gcc_cafe_cups']]) {
+    const b=browser();
+    b.context.location.search='?utm_source='+source+'&utm_medium='+medium+'&utm_campaign='+name+'&note=sensitive';
+    b.buttons[0].click();
+    const cfg=b.context.dataLayer.find(e=>e[0]==='config')[2];
+    assert.deepEqual([cfg.campaign_source,cfg.campaign_medium,cfg.campaign_name],[source,medium,name]);
+    assert.equal(b.context.document.documentElement.dataset.enquiryReference,undefined);
+    assert.doesNotMatch(JSON.stringify(cfg),/sensitive|utm_|note=/);
+  }
+  for (const query of ['?utm_source=linkedin&utm_medium=social&utm_campaign=tech_approval&utm_medium=paid','?utm_source=chatgpt&utm_medium=social&utm_campaign=gcc_cafe_cups','?utm_source=person@example.com&utm_medium=video&utm_campaign=tech_approval']) {
+    const b=browser(); b.context.location.search=query; b.buttons[0].click();
+    assert.equal(b.context.dataLayer.find(e=>e[0]==='config')[2].campaign_source,undefined);
+  }
+});
 test('WhatsApp clicks require opt-in and stop immediately on withdrawal',()=>{
   const b=browser();click(b);assert.equal(whatsappEvents(b).length,0);
   b.buttons[0].click();click(b);assert.equal(whatsappEvents(b).length,1);

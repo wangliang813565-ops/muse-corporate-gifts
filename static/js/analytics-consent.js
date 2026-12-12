@@ -10,6 +10,40 @@
   var loaded = false;
   var adsEnabled = false;
   var pixelInitialized = false;
+  var sharedViewReported = false;
+  // Static public labels only. Do not forward query strings or user-supplied values.
+  function campaignLabels() {
+    var query = new URLSearchParams(location.search);
+    var fields = ['utm_source', 'utm_medium', 'utm_campaign'];
+    var allowed = [
+      ['linkedin', 'social', 'tech_approval'],
+      ['instagram', 'social', 'gift_selection'],
+      ['youtube', 'video', 'tech_approval'],
+      ['partner', 'referral', 'gift_brief'],
+      ['chatgpt', 'paid', 'corporate_employee_gifts'],
+      ['chatgpt', 'paid', 'gcc_cafe_cups'],
+      ['chatgpt', 'paid', 'gcc_china_sourcing']
+    ];
+    var row = allowed.find(function (values) {
+      return fields.every(function (field, i) {
+        return query.getAll(field).length === 1 && query.get(field) === values[i];
+      });
+    });
+    return row ? {campaign_source:row[0], campaign_medium:row[1], campaign_name:row[2]} : {};
+  }
+  function shortlistEvent(name) {
+    if (!loaded || window['ga-disable-' + id]) return;
+    try {
+      window.gtag('event', name, {send_to:id, page_location:location.origin + location.pathname});
+    } catch (_) { /* A missing tag must not affect sharing. */ }
+  }
+  function sharedView() {
+    if (!loaded || sharedViewReported || !document.querySelector('[data-shared-items] [data-shared-pick]')) return;
+    sharedViewReported = true;
+    shortlistEvent('gift_shortlist_view');
+  }
+  document.addEventListener('gift-shortlist-viewed', sharedView);
+  document.addEventListener('gift-shortlist-copied', function () { shortlistEvent('gift_shortlist_copy'); });
   var settings = document.querySelector('[data-analytics-settings]');
   function readChoice() {
     try {
@@ -36,7 +70,7 @@
     window.gtag('js', new Date());
     var referrer = '';
     try { referrer = document.referrer ? new URL(document.referrer).origin + '/' : ''; } catch (_) {}
-    window.gtag('config', id, {
+    window.gtag('config', id, Object.assign({
       page_location: location.origin + location.pathname,
       page_referrer: referrer,
       allow_google_signals: false,
@@ -44,7 +78,8 @@
       cookie_domain: 'gifts.aimuse.ae',
       cookie_expires: 15552000,
       cookie_update: false
-    });
+    }, campaignLabels()));
+    sharedView();
     var script = document.createElement('script');
     script.async = true;
     script.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
@@ -79,7 +114,7 @@
     var incoming = query.get('utm_campaign');
     var source = '';
     var sourceKey = 'muse-gifts-enquiry-campaign';
-    if (allow && query.get('utm_source') === 'chatgpt' && query.get('utm_medium') === 'paid' && Object.hasOwn(campaigns, incoming)) {
+    if (allow && campaignLabels().campaign_medium === 'paid' && Object.hasOwn(campaigns, incoming)) {
       source = campaigns[incoming];
       try { sessionStorage.setItem(sourceKey, source); } catch (_) {}
     } else {

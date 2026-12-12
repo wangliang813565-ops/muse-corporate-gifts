@@ -15,6 +15,20 @@
   const filters = [...studio.querySelectorAll('[data-filter]')];
   const addButtons = [...studio.querySelectorAll('[data-product-id]')];
   const selected = new Map();
+  const sharedBoard = studio.querySelector('[data-shared-board]');
+  const sharedItems = studio.querySelector('[data-shared-items]');
+  const shareTools = studio.querySelector('[data-share-tools]');
+  const linkField = studio.querySelector('[data-share-url]');
+  const shareStatus = studio.querySelector('[data-share-status]');
+  const languageSwitch = document.querySelector('#site-navigation a[lang]');
+  const switchHome = languageSwitch?.href;
+  // On narrow screens keep the floating contact button on the thumbnail side.
+  if ('IntersectionObserver' in window && lang === 'en') {
+    const observer = new IntersectionObserver(entries => {
+      document.body.classList.toggle('viewing-shared-gifts', entries[0].isIntersecting);
+    });
+    observer.observe(sharedItems);
+  }
   const search = document.getElementById('gift-search');
   const recipient = document.getElementById('gift-recipient');
   const categorySelect = document.getElementById('gift-category');
@@ -113,6 +127,16 @@
   }
   function updateSelection() {
     listItems.replaceChildren();
+    shareTools.hidden = !selected.size;
+    linkField.value = '';
+    linkField.hidden = true;
+    shareStatus.textContent = '';
+    for (const button of sharedItems.querySelectorAll('[data-shared-pick]')) {
+      const active = selected.has(button.dataset.sharedPick);
+      button.textContent = active ? ui.remove : ui.add;
+      button.setAttribute('aria-pressed', String(active));
+      button.setAttribute('aria-label', button.textContent + ' · ' + title(products.get(button.dataset.sharedPick)));
+    }
     listBar.hidden = selected.size === 0;
     document.body.classList.toggle('has-gift-selection', selected.size > 0);
     studio.querySelector('[data-selected-count]').textContent = String(selected.size);
@@ -232,5 +256,79 @@
     if (target?.tagName === 'DETAILS') target.open = true;
   }
   window.addEventListener('hashchange', revealOccasionAnchor);
-  updateSelection(); applyFilters(); revealOccasionAnchor();
+  // Build a new address from catalogue keys only. Never reuse the current URL or the brief.
+  const shareHash = ids => '#picks=' + ids.join(',');
+  function comparisonText(url) {
+    const ar = lang === 'ar';
+    const items = [...selected.values()].map(p => [
+      title(p), p.scene[lang], p.selection[lang],
+      p.personalise?.[lang] || (p.custom ? ui.originalCustom : ui.brandCustom),
+      p.notice?.[lang], studio.dataset.source + '#gift-' + p.id
+    ].filter(Boolean).join('\n'));
+    return [ar ? 'ميوز | مقارنة هدايا الشركات في الإمارات' : 'MUSE | Corporate gift comparison for the UAE',
+      ...items, url].join('\n\n');
+  }
+  async function copySelection(compare) {
+    if (!selected.size) return;
+    const url = location.origin + (lang === 'ar' ? '/ar/' : '/') + shareHash([...selected.keys()]);
+    const text = compare ? comparisonText(url) : url;
+    linkField.hidden = true;
+    linkField.value = text;
+    try {
+      await navigator.clipboard.writeText(text);
+      document.dispatchEvent(new CustomEvent('gift-shortlist-copied'));
+      if (linkField.value === text) shareStatus.textContent = lang === 'ar' ? 'تم النسخ. يمكنك الآن المشاركة مع فريقك.' : 'Copied. Ready to share with your team.';
+    } catch (_) {
+      if (linkField.value !== text) return;
+      linkField.hidden = false;
+      linkField.focus();
+      linkField.select();
+      shareStatus.textContent = lang === 'ar' ? 'انسخ النص المحدّد لمشاركته مع فريقك.' : 'Copy the selected text to share it with your team.';
+    }
+  }
+  studio.querySelector('[data-copy-list]').addEventListener('click', () => copySelection(false));
+  studio.querySelector('[data-copy-comparison]').addEventListener('click', () => copySelection(true));
+  function showSharedGifts() {
+    const hash = location.hash;
+    if (!hash.startsWith('#picks=')) return;
+    const raw = hash.slice(7);
+    const ids = raw.length <= 1200 && /^[a-z0-9-]+(?:,[a-z0-9-]+)*$/.test(raw)
+      ? [...new Set(raw.split(','))] : [];
+    const known = ids.filter(id => products.has(id));
+    studio.insertBefore(sharedBoard, studio.querySelector('.vg-hero'));
+    sharedItems.replaceChildren();
+    sharedBoard.hidden = false;
+    studio.querySelector('[data-shared-intro]').hidden = !known.length;
+    studio.querySelector('[data-shared-missing]').hidden = known.length > 0 && known.length === ids.length;
+    if (languageSwitch) languageSwitch.href = switchHome + (known.length ? shareHash(known) : '');
+    for (const id of known) {
+      const p = products.get(id);
+      const row = document.createElement('article');
+      const img = document.createElement('img');
+      img.src = productImage(p).replace(/\.webp$/, '-card.webp');
+      img.alt = ''; img.width = 92; img.height = 92;
+      const body = document.createElement('div');
+      const heading = document.createElement('h3');
+      const view = document.createElement('button');
+      view.type = 'button'; view.textContent = title(p);
+      view.addEventListener('click', () => openDetail(id, view));
+      heading.append(view);
+      const note = document.createElement('p');
+      note.textContent = p.selection?.[lang] || p.scene[lang];
+      const pick = document.createElement('button');
+      pick.type = 'button'; pick.className = 'vg-shared-action'; pick.dataset.sharedPick = id;
+      pick.addEventListener('click', () => toggleProduct(id));
+      body.append(heading, note, pick);
+      row.append(img, body); sharedItems.append(row);
+    }
+    updateSelection();
+    if (known.length) document.dispatchEvent(new CustomEvent('gift-shortlist-viewed'));
+  }
+  window.addEventListener('hashchange', () => {
+    if (location.hash.startsWith('#picks=')) {
+      showSharedGifts();
+      document.getElementById('shared-heading').focus();
+    }
+  });
+  updateSelection(); applyFilters(); revealOccasionAnchor(); showSharedGifts();
 })();

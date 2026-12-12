@@ -18,6 +18,8 @@
   {{ $article := dict "@type" "Article" "@id" (printf "%s#article" .Permalink) "headline" .Title "description" .Description "url" .Permalink "inLanguage" .Lang "mainEntityOfPage" (dict "@id" (printf "%s#webpage" .Permalink)) "author" (dict "@id" $orgID) "publisher" (dict "@id" $orgID) "image" (absURL .Params.image) "articleBody" (printf "%s %s" .Params.answer .Plain) }}
   {{ if eq .Section "blog" }}{{ $article = merge $article (dict "@type" "BlogPosting" "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ else if not .Date.IsZero }}{{ $article = merge $article (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ $crumb := dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "MUSE" "item" .Site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" .Parent.Title "item" .Parent.Permalink) (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)) }}
-  {{ $graph = $graph | append $article | append $crumb }}
+  {{ $article = merge $article (dict "abstract" .Params.answer) }}
+  {{ $page = merge $page (dict "mainEntity" (dict "@id" (printf "%s#article" .Permalink))) }}
+  {{ $graph = slice $org $site $page $article $crumb }}
 {{ end }}
 <script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
