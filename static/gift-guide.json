@@ -1209,6 +1209,16 @@
   "faqs": [
     {
       "q": {
+        "en": "How do we compare the cost of two corporate gift sets?",
+        "ar": "كيف نقارن تكلفة مجموعتين من هدايا الشركات؟"
+      },
+      "a": {
+        "en": "Request both options for the same quantity, handover date and delivery locations. Ask for the price per packed gift, then check whether it includes the box, insert, bilingual card and branding. List sample costs and delivery separately if they are outside the unit price. For a mixed order, give the quantity for each version.",
+        "ar": "اطلب عرضين للكمية نفسها وموعد التسليم نفسه ومواقع التسليم ذاتها. قارن سعر الهدية الواحدة بعد التغليف، وتحقق مما إذا كان يشمل العلبة والحشوة والبطاقة باللغتين وإضافة الشعار. اطلب بيان تكلفة العينة والتوصيل بشكل منفصل إذا لم يشملهما سعر الوحدة. وإذا تعددت الخيارات، فحدّد كمية كل خيار."
+      }
+    },
+    {
+      "q": {
         "en": "What corporate gifts does MUSE offer in the UAE?",
         "ar": "ما هدايا الشركات التي تقدمها ميوز في الإمارات؟"
       },
@@ -1769,7 +1779,7 @@
       "topic_key": "technology-gift-procurement",
       "kind": "guide",
       "date": "2026-10-16",
-      "updated_at": "2026-10-22T08:21:36+04:00",
+      "updated_at": "2026-12-12T13:36:43+04:00",
       "products": [
         "laifen-wave",
         "laifen-p3",
@@ -1783,7 +1793,7 @@
         "en": {
           "url": "https://gifts.aimuse.ae/guides/premium-technology-gifts/",
           "title": "Premium technology corporate gifts: choose by use, not the specification list",
-          "answer": "A premium technology gift should make sense in the recipient's life. Compare personal care, audio, desk power, creator tools and playful objects by how they will be used. Confirm the exact model, regional package, device compatibility, included accessories and after-sales terms before approving quantities. Put the corporate identity on a considered presentation unless product decoration has been confirmed.",
+          "answer": "For a team that works at desks, shortlist a mains charger after checking laptop and phone connections. For field staff, compare a power bank against the devices they carry. For recipients who film on a phone, check the handset and case before choosing a gimbal. Ask for the exact UAE bundle, accessories and support terms for each option before approving quantities.",
           "sections": [
             {
               "title": "Personal care: a thoughtful option for the right person",
@@ -1810,7 +1820,7 @@
             {
               "title": "Desk and travel power: match the devices first",
               "paragraphs": [
-                "Anker desktop charging and portable power solve different problems. A desktop unit belongs in a working setup; a power bank is an option for someone who regularly works away from an outlet. Start with the recipient's laptop, phone and cables rather than choosing the highest headline wattage.",
+                "Two Anker Prime gifts carry a 250W label. The [desktop charger](/#gift-anker-desktop) needs a power outlet. The [27,650 mAh power bank](/#gift-anker-powerbank) suits staff working away from one. To compare them, list the devices a recipient charges at the same time and ask for the output available to each device in that combination.",
                 "Agree the ports, cable requirements, supplied power connection and the devices to be supported. If the recipient will fly with a battery product, check the current airline rules for the exact item and journey before selecting it. Include the product's required handling information in the presentation."
               ],
               "bullets": [
@@ -1852,6 +1862,10 @@
           ],
           "faq": [
             {
+              "q": "How do we approve a charging gift for staff with different laptops?",
+              "a": "Group the laptops by connector and charging requirements. For each group, try the proposed charger and cable with a representative laptop while a phone is connected. Record the working combination, included cables and quantity for that group in the order."
+            },
+            {
               "q": "Which is better for a mixed team: personal-care technology or audio?",
               "a": "Use recipient preferences to decide. Personal care is more specific to the person's routine; audio also needs wearing and compatibility checks. Offering a choice or an equivalent desk gift can be more suitable when preferences are unknown."
             },
@@ -1890,7 +1904,7 @@
         "ar": {
           "url": "https://gifts.aimuse.ae/ar/guides/premium-technology-gifts/",
           "title": "الهدايا التقنية الراقية للشركات: اختر حسب الاستخدام",
-          "answer": "تبدأ قيمة الهدية التقنية من ملاءمتها لحياة صاحبها. قارن العناية الشخصية والصوتيات وطاقة المكتب وأدوات التصوير والقطع الممتعة بحسب الاستخدام. أكّد الطراز الدقيق والنسخة الإقليمية والتوافق والملحقات وخدمات ما بعد البيع قبل اعتماد الكميات. ابدأ بإظهار هوية شركتك في التغليف، وأكّد تخصيص المنتج نفسه بصورة مستقلة.",
+          "answer": "لفريق يعمل في المكتب، ابدأ بشاحن يُوصَل بالكهرباء بعد مراجعة منافذ الحاسوب والهاتف. وللفريق الميداني، قارن الباور بنك باحتياجات الأجهزة التي يحملها أفراده. ولمن يصوّر بهاتفه، تحقّق من ملاءمة الهاتف وغطائه للمثبّت. اطلب تفاصيل النسخة المعروضة في الإمارات وملحقاتها وشروط الدعم لكل خيار قبل اعتماد الكميات.",
           "sections": [
             {
               "title": "العناية الشخصية: اختيار مدروس للشخص المناسب",
@@ -1917,7 +1931,7 @@
             {
               "title": "الشحن للمكتب والسفر: ابدأ بالأجهزة",
               "paragraphs": [
-                "يعالج شاحن Anker المكتبي والباور بنك احتياجين مختلفين. يناسب الأول مساحة عمل ثابتة؛ ويمكن اختيار الثاني لمن يعمل كثيراً بعيداً عن المقابس. ابدأ بالحاسوب والهاتف والكابلات المستخدمة، قبل اختيار الرقم الأعلى للقدرة.",
+                "يحمل منتجان من Anker Prime تصنيف ٢٥٠ واط. يحتاج [الشاحن المكتبي](/ar/#gift-anker-desktop) إلى مقبس كهرباء، بينما يناسب [الباور بنك بسعة ٢٧٬٦٥٠ ملّي أمبير ساعة](/ar/#gift-anker-powerbank) من يعمل بعيداً عن المقابس. للمقارنة، حدّد الأجهزة التي يشحنها المستلم في الوقت نفسه، ثم اسأل عن القدرة المتاحة لكل جهاز عند توصيلها معاً.",
                 "اتفق على المنافذ والكابلات وتوصيلة الكهرباء والأجهزة المطلوب دعمها. إذا كان المتلقي سيسافر جواً بمنتج يحتوي على بطارية، فراجع قواعد شركة الطيران الحالية للقطعة والرحلة المحددتين قبل الاختيار. احتفظ بتعليمات التعامل المطلوبة ضمن التقديم."
               ],
               "bullets": [
@@ -1958,6 +1972,10 @@
             }
           ],
           "faq": [
+            {
+              "q": "كيف نعتمد شاحناً هديةً لموظفين يستخدمون حواسيب محمولة مختلفة؟",
+              "a": "قسّم الحواسيب بحسب المنافذ ومتطلبات الشحن. جرّب الشاحن والكابل المقترحين على حاسوب يمثّل كل فئة مع توصيل هاتف في الوقت نفسه. دوّن في الطلب الطراز والكابل اللذين نجحا في التجربة، والكابلات المرفقة والكمية المطلوبة لكل فئة."
+            },
             {
               "q": "أيهما أنسب لفريق متنوع: تقنية العناية الشخصية أم الصوتيات؟",
               "a": "حدّد ذلك بحسب تفضيلات المستلمين. ترتبط العناية الشخصية بروتين الفرد، وتحتاج الصوتيات أيضاً إلى تأكيد الملاءمة والتوافق. قد يكون توفير اختيار أو بديل مكتبي متكافئ أنسب عند غياب المعلومات."

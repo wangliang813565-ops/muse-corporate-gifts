@@ -260,6 +260,16 @@
   "faqs": [
     {
       "q": {
+        "en": "How do we compare the cost of two corporate gift sets?",
+        "ar": "كيف نقارن تكلفة مجموعتين من هدايا الشركات؟"
+      },
+      "a": {
+        "en": "Request both options for the same quantity, handover date and delivery locations. Ask for the price per packed gift, then check whether it includes the box, insert, bilingual card and branding. List sample costs and delivery separately if they are outside the unit price. For a mixed order, give the quantity for each version.",
+        "ar": "اطلب عرضين للكمية نفسها وموعد التسليم نفسه ومواقع التسليم ذاتها. قارن سعر الهدية الواحدة بعد التغليف، وتحقق مما إذا كان يشمل العلبة والحشوة والبطاقة باللغتين وإضافة الشعار. اطلب بيان تكلفة العينة والتوصيل بشكل منفصل إذا لم يشملهما سعر الوحدة. وإذا تعددت الخيارات، فحدّد كمية كل خيار."
+      }
+    },
+    {
+      "q": {
         "en": "What corporate gifts does MUSE offer in the UAE?",
         "ar": "ما هدايا الشركات التي تقدمها ميوز في الإمارات؟"
       },

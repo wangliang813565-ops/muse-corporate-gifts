@@ -1,0 +1,5 @@
+{{- $intro := "Hello MUSE, please quote for these corporate gifts." -}}
+{{- if eq .Lang "ar" }}{{ $intro = "مرحباً ميوز، أودّ طلب عرض سعر لهدايا الشركات." }}{{ end -}}
+{{- $fields := "Gift or occasion:\nQuantity:\nDelivery city and date:" -}}
+{{- if eq .Lang "ar" }}{{ $fields = "الهدية أو المناسبة:\nالكمية:\nمدينة التسليم وموعده:" }}{{ end -}}
+{{- return (printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (printf "%s\n%s\n%s" $intro $fields .Permalink | urlquery)) -}}

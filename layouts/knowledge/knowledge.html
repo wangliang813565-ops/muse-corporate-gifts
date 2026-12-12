@@ -17,9 +17,9 @@
   {{ end }}{{ end }}</div></section>
   <section class="gk-faq"><h2>{{ if eq $lang "ar" }}أسئلة الشراء{{ else }}Buyer questions{{ end }}</h2>{{ range .Params.faq }}<details open><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}</section>
   {{ with .Params.sources }}<section class="gk-sources"><h2>{{ if eq $lang "ar" }}مراجع مفيدة{{ else }}Useful references{{ end }}</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul></section>{{ end }}
-  <aside class="gk-contact"><h2>{{ if eq $lang "ar" }}لنعمل على هديتك التالية{{ else }}Let’s shape your next gift.{{ end }}</h2><p>{{ if eq $lang "ar" }}أرسل المناسبة والمستلمين والكمية وتاريخ التسليم، مع اختيارك من الهدايا.{{ else }}Send us your occasion, recipients, quantity, required date and the gifts you have in mind.{{ end }}</p><a href="{{ $home }}#gift-brief">{{ if eq $lang "ar" }}جهّز موجز المشروع{{ else }}Create your gift brief{{ end }} ↗</a><a class="gk-chat" href="https://wa.me/{{ .Site.Params.whatsapp }}?text={{ printf "Hello MUSE, I am planning a corporate gift project. I read: %s" .Permalink | urlquery }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></aside>
+  <aside class="gk-contact"><h2>{{ if eq $lang "ar" }}لنعمل على هديتك التالية{{ else }}Let’s shape your next gift.{{ end }}</h2><p>{{ if eq $lang "ar" }}أرسل المناسبة والمستلمين والكمية وتاريخ التسليم، مع اختيارك من الهدايا.{{ else }}Send us your occasion, recipients, quantity, required date and the gifts you have in mind.{{ end }}</p><a href="{{ $home }}#gift-brief">{{ if eq $lang "ar" }}جهّز موجز المشروع{{ else }}Create your gift brief{{ end }} ↗</a><a class="gk-chat" href="{{ partial "gift-whatsapp.html" . }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></aside>
   {{ partial "gift-related.html" . }}
 </article>
 {{ $faq := slice }}{{ range .Params.faq }}{{ $faq = $faq | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}{{ end }}
-<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $faq | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "@id" (printf "%s#webpage" .Permalink) "mainEntity" $faq | jsonify | safeJS }}</script>
 {{ end }}

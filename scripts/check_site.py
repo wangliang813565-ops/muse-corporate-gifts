@@ -6,7 +6,7 @@ import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit, unquote
+from urllib.parse import urljoin, urlsplit, unquote, parse_qs
 from xml.etree import ElementTree as ET
 
 import requests
@@ -111,7 +111,10 @@ def inspect(path):
         entries = soup.select('.gk-guide-route a[href]') if path.endswith('guides/') else soup.select('.gk-index .gk-card a[href]')
         require(bool(entries), path + ": empty buying routes or article list")
     floating = soup.select_one("a.vg-whatsapp-float")
-    require(floating and floating["href"] == "https://wa.me/971525682660", path + ": WhatsApp")
+    target = urlsplit(floating["href"] if floating else "")
+    draft = parse_qs(target.query)
+    require((target.scheme, target.netloc, target.path, target.fragment) == ("https", "wa.me", "/971525682660", ""), path + ": WhatsApp destination")
+    require(set(draft) == {"text"} and len(draft["text"]) == 1 and draft["text"][0].startswith("مرحباً" if lang == "ar" else "Hello MUSE") and draft["text"][0].endswith("\n" + CANONICAL + path), path + ": WhatsApp draft and canonical source")
     privacy_path = '/' + ('ar/' if lang == 'ar' else '') + 'privacy/'
     require(soup.select_one(f'footer a[href="{privacy_path}"]'), path + ': site-specific privacy link')
     if path in ('about/', 'ar/about/'):

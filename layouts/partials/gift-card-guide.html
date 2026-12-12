@@ -1,0 +1,16 @@
+{{- $p := .product -}}
+{{- $lang := .lang -}}
+{{- $ui := index hugo.Data.corporate_gifts_v2.ui $lang -}}
+<details class="vg-product-guide">
+  <summary>{{ $ui.selectionTitle }}</summary>
+  <p>{{ index $p.selection $lang }}</p>
+  {{ with index $p.personalise $lang }}<p>{{ . }}</p>{{ else }}<p>{{ cond $p.custom $ui.originalCustom $ui.brandCustom }}</p>{{ end }}
+  {{ with index $p.notice $lang }}<p>{{ . }}</p>{{ end }}
+  {{ if $p.custom }}
+    <a href="{{ "guides/corporate-gift-customisation/" | relLangURL }}">{{ if eq $lang "ar" }}راجع خيارات التخصيص والعينة{{ else }}Check branding and sample options{{ end }} ↗</a>
+  {{ else if in (slice "audio" "personal" "travel") $p.category }}
+    <a href="{{ "guides/premium-technology-gifts/" | relLangURL }}">{{ if eq $lang "ar" }}قارن الهدايا التقنية{{ else }}Compare technology gifts{{ end }} ↗</a>
+  {{ else }}
+    <a href="{{ "guides/corporate-gift-selection/" | relLangURL }}">{{ $ui.selectionGuide }} ↗</a>
+  {{ end }}
+</details>
