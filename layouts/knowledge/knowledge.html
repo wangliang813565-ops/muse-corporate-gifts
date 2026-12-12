@@ -1,4 +1,10 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId "corporate-gift-sets-dubai" }}
+  {{ $css := resources.FromString "css/gift-sets.css" (readFile "static/css/gift-sets.css") | fingerprint }}
+  {{ $js := resources.FromString "js/gift-sets.js" (readFile "static/js/gift-sets.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}
 {{ $teamScript := resources.FromString "js/gift-team.js" (readFile "static/js/gift-team.js") | fingerprint }}
 {{ $teamStyle := resources.FromString "css/gift-team.css" (readFile "static/css/gift-team.css") | fingerprint }}
 <link rel="stylesheet" href="{{ $teamStyle.RelPermalink }}">
@@ -72,7 +78,9 @@
   </header>
   {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-moq.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}{{ partial "gift-welcome.html" . }}{{ end }}
-  {{ if .Params.designs }}
+  {{ if eq .Params.knowledgeId "corporate-gift-sets-dubai" }}
+    {{ partial "gift-sets.html" . }}
+  {{ else if .Params.designs }}
     {{ partial "gift-oud.html" . }}
   {{ else }}
   <figure class="gk-hero{{ if eq .Params.imageFit "contain" }} gk-hero--contain{{ end }}"><img src="{{ .Params.image }}" alt="{{ .Params.imageAlt | default .Description }}" width="{{ .Params.imageWidth | default 1536 }}" height="{{ .Params.imageHeight | default 1024 }}" fetchpriority="high"></figure>
@@ -80,6 +88,9 @@
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
   {{ if ne .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-team.html" . }}{{ end }}
+  {{ if in (slice "corporate-gift-selection" "corporate-gift-customisation" "vip-corporate-gifts-dubai" "premium-technology-gifts" "coffee-gifts-picopresso-timemore-qahwa") .Params.knowledgeId }}
+    <p><a class="gk-read" href="{{ "guides/corporate-gift-sets-dubai/" | relLangURL }}#sets">{{ if eq $lang "ar" }}اجمع أطقم المكتب والسفر والضيافة في قائمة تعبئة واحدة{{ else }}Combine desk, travel and host sets in one packing list{{ end }} ↗</a></p>
+  {{ end }}
   {{ if eq .Params.knowledgeId hugo.Data.gift_greetings.guide }}{{ partial "gift-greetings.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "vip-corporate-gifts-dubai" }}{{ partial "gift-handover.html" . }}
   {{ else if in (slice "coffee-gifts-picopresso-timemore-qahwa" "arabic-english-name-personalisation-gifts" "corporate-gift-selection" "ramadan-eid-corporate-gifts" "muse-architectural-oud-burner-gifts") .Params.knowledgeId }}

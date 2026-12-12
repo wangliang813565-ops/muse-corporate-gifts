@@ -1,0 +1,44 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $groups := slice
+  (dict "name" (cond $ar "طقم المكتب" "Desk set") "items" (slice "leather-folio" "anker-desktop") "qty" 60)
+  (dict "name" (cond $ar "طقم السفر" "Travel set") "items" (slice "leather-folio" "leather-weekender") "qty" 30)
+  (dict "name" (cond $ar "طقم الضيافة" "Host set") "items" (slice "ceramic-qahwa" "woven-hospitality") "qty" 10)
+}}
+{{ $catalog := hugo.Data.corporate_gifts_v2.products }}
+<section id="sets" aria-labelledby="set-heading" data-source="{{ .Permalink }}" data-contact="https://wa.me/{{ .Site.Params.whatsapp }}">
+  <h2 id="set-heading">{{ if $ar }}احسب كميات طلبك{{ else }}Plan your order{{ end }}</h2>
+  <p id="set-help">{{ if $ar }}هذه أمثلة لطلب عرض سعر. عدّل الأعداد وأدخل صفراً لاستبعاد أي طقم. يشمل الحساب قطعة من كل منتج ظاهر وبطاقة باللغتين لكل طقم.{{ else }}Use these sample combinations to request a quote. Change the quantities or enter zero to skip a set. Each set includes one of each item shown and one bilingual card.{{ end }}</p>
+  <div class="set-grid">
+    {{ range $i, $group := $groups }}
+      <div class="set-option">
+        <h3 id="set-{{ $i }}">{{ .name }}</h3>
+        <div class="set-items">
+          {{ range .items }}{{ $p := index (where $catalog "id" .) 0 }}
+            <a href="{{ $.Site.Home.RelPermalink }}#gift-{{ . }}"><img src="/images/corporate-gifts/v2/{{ $p.image }}" width="1200" height="1200" alt=""><span>{{ if eq $p.brand "ANKER" }}Anker {{ end }}{{ index $p.title $.Lang }}</span></a>
+          {{ end }}
+        </div>
+        <label><span id="set-count-{{ $i }}">{{ if $ar }}العدد{{ else }}Quantity{{ end }}</span>
+        <input type="text" inputmode="numeric" autocomplete="off" aria-labelledby="set-{{ $i }} set-count-{{ $i }}" aria-describedby="set-help set-error" data-items="{{ delimit .items " " }}" value="{{ .qty }}" disabled></label>
+      </div>
+    {{ end }}
+  </div>
+  <p id="set-error" role="alert"></p>
+  <div id="set-result">
+    <dl aria-live="polite" aria-atomic="true">
+      {{ $total := 0 }}{{ range $groups }}{{ $total = add $total .qty }}{{ end }}
+      <div class="set-total"><dt>{{ if $ar }}مجموع الأطقم{{ else }}Total gift sets{{ end }}</dt><dd>{{ $total }}</dd></div>
+      {{ range .Params.products }}
+        {{ $id := . }}{{ $p := index (where $catalog "id" $id) 0 }}{{ $qty := 0 }}
+        {{ range $groups }}{{ if in .items $id }}{{ $qty = add $qty .qty }}{{ end }}{{ end }}
+        <div data-piece="{{ $id }}"><dt>{{ if eq $p.brand "ANKER" }}Anker {{ end }}{{ index $p.title $.Lang }}</dt><dd>{{ $qty }}</dd></div>
+      {{ end }}
+      <div data-piece="cards"><dt>{{ if $ar }}بطاقة بالعربية والإنجليزية{{ else }}Arabic–English card{{ end }}</dt><dd>{{ $total }}</dd></div>
+    </dl>
+    <div class="set-actions">
+      <button type="button" hidden>{{ if $ar }}نزّل قائمة التعبئة (CSV){{ else }}Download packing list (CSV){{ end }}</button>
+      <a data-send-link target="_blank" rel="noopener noreferrer" hidden>{{ if $ar }}راجع طلب عرض السعر في واتساب{{ else }}Review quote request in WhatsApp{{ end }} ↗</a>
+    </div>
+  </div>
+  <noscript>{{ if $ar }}لحساب الكميات يدوياً، اجمع عدد أطقم المكتب والسفر لمعرفة عدد الحافظات.{{ else }}To calculate by hand, add desk and travel quantities for the folios.{{ end }}</noscript>
+  <p><a class="gk-read" href="{{ "guides/corporate-gift-moq-calculator-uae/" | relLangURL }}#quantities">{{ if $ar }}تحقّق من الحد الأدنى للطلب لكل قطعة{{ else }}Check minimum order quantities by item{{ end }} ↗</a></p>
+</section>
