@@ -1,0 +1,29 @@
+.gb{scroll-margin-top:6rem;max-width:880px;margin:1.6rem auto 3rem;background:#fcf8f1;border:1px solid #d9c8b7;padding:clamp(.75rem,3vw,2.25rem);color:#36261f;line-height:1.5}
+.gb [hidden]{display:none!important}
+.gb-top,.gb-tools,.gb-tools label,.gb-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
+.gb-top{justify-content:space-between}
+.gb h2{font:400 clamp(1.5rem,3vw,2.25rem)/1.3 Georgia,serif}
+[dir=rtl] .gb h2{font-family:inherit}
+.gb p,.gb-tools{margin-block:.85rem}
+.gb a,.gb button{color:#6d3038;font:inherit;text-underline-offset:4px}
+.gb button,.gb-actions a{min-height:44px;display:inline-flex;justify-content:center;align-items:center;padding:.55rem .85rem;border:1px solid #aa8773;background:#fffdfa;border-radius:3px;cursor:pointer;text-decoration:none}
+.gb [data-export],.gb button:hover,.gb-actions a:hover{color:white;background:#692f39;border-color:#692f39}
+.gb button:disabled{opacity:.58;cursor:default}
+.gb input{font:400 1rem/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;background:white;border:1px solid #ae9786;min-height:44px;width:100%;min-width:0;border-radius:3px;box-sizing:border-box;padding:.42rem .6rem;color:#291e18;text-align:end}
+.gb input[data-people],.gb input[data-spares]{width:7rem}
+.gb input[data-fallback]{text-align:start}
+.gb [aria-invalid=true]{border:2px solid #992209;background:#fff0e9}
+.gb :focus-visible{outline:3px solid #995f17;outline-offset:2px}
+.gb table{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.gb tr{border-bottom:1px solid #dfd3c6}
+.gb th,.gb td{padding:.4rem .5rem;text-align:center;font-weight:500;overflow-wrap:anywhere;vertical-align:middle}
+.gb th:first-child{text-align:start;width:41%}
+.gb thead{background:#45252a;color:white}
+.gb thead th{padding-block:.8rem}
+.gb tfoot{background:#f1e7d9}
+.gb tfoot tr:nth-child(1){background:#e2eee5;color:#174031}
+.gb tfoot tr:nth-child(1)>*{font-weight:700}
+.gb .gb-diff{font-weight:600;color:#592b32}
+.gb .gb-note,.gb [data-demo]{font-size:.94rem}
+@media(min-width:761px){.gb-tools{display:grid;grid-template-columns:1fr 1fr}.gb-tools label{justify-content:space-between}.gb-tools button{width:100%}}
+@media(max-width:760px){.gb th,.gb td{font-size:.88rem;padding:.38rem .17rem}.gb th:first-child{width:37%}.gb input{padding:.3rem}.gb-actions>*{width:100%}.gb-tools button{font-size:.9rem;flex:1 1 auto}.gb-tools label{width:100%;justify-content:space-between}body.gb-in-view .vg-whatsapp-float{display:none!important}}

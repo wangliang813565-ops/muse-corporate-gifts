@@ -1,0 +1,49 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $fees := slice "Minimum order (pieces)" "Required multiple (pieces)" }}
+{{ $results := slice "Pieces to order" "Extra above plan" "All spares" }}
+{{ $quotes := slice "Quote A" "Quote B" }}
+{{ if $ar }}
+  {{ $fees = slice "الحد الأدنى بالقطع" "مضاعف الطلب بالقطع" }}
+  {{ $results = slice "عدد القطع المطلوبة" "الزائد عن الخطة" "إجمالي الاحتياطي" }}
+  {{ $quotes = slice "العرض أ" "العرض ب" }}
+{{ end }}
+<section id="quantities" class="gb" tabindex="-1" aria-labelledby="gb-title" data-blank="{{ .Permalink }}#quantities">
+  <div class="gb-top">
+    <h2 id="gb-title">{{ if $ar }}مقارنة كميات الطلب{{ else }}Compare order quantities{{ end }}</h2>
+    <a href="{{ (index .Translations 0).RelPermalink }}#quantities" lang="{{ (index .Translations 0).Lang }}">{{ if $ar }}English{{ else }}العربية{{ end }}</a>
+  </div>
+  <p id="gb-help">{{ if $ar }}خصّص هدية لكل شخص. أدخل 0 إذا لم تخطّط لقطع احتياطية. إذا كان الطلب بكراتين كاملة، أدخل عدد القطع في الكرتون كمضاعف للطلب. أدخل 1 عند الشراء بالقطعة.{{ else }}Allow one gift per person. Use 0 for no planned spares. If you must buy full cartons, use the pieces per carton as the required multiple. Use 1 for orders by the piece.{{ end }}</p>
+  <noscript><p>{{ if $ar }}للحساب يدوياً اتبع المثال أدناه. تتطلّب المقارنة التفاعلية تشغيل جافاسكريبت.{{ else }}Use the worked example below to compare by hand or enable JavaScript for live totals.{{ end }}</p></noscript>
+  <div data-calculator hidden>
+    <div class="gb-tools">
+      <label><span data-people-label>{{ if $ar }}عدد المستلمين{{ else }}Recipients{{ end }}</span> <input data-people inputmode="numeric" dir="ltr" autocomplete="off"></label>
+      <label><span data-spares-label>{{ if $ar }}الاحتياطي المخطّط{{ else }}Planned spares{{ end }}</span> <input data-spares inputmode="numeric" dir="ltr" autocomplete="off"></label>
+      <button type="button" data-example>{{ if $ar }}جرّب مثال 80 شخصاً{{ else }}Try the 80-person example{{ end }}</button>
+      <button type="button" data-clear>{{ if $ar }}مسح الأرقام{{ else }}Clear figures{{ end }}</button>
+    </div>
+    <p data-demo hidden>{{ if $ar }}مثال حسابي بأرقام افتراضية. امسح الأرقام لإدخال عروضك.{{ else }}Example figures only. Clear the example to enter your quotes.{{ end }}</p>
+    <table aria-describedby="gb-help">
+      <thead><tr><th scope="col">{{ if $ar }}الكمية{{ else }}Quantity{{ end }}</th>{{ range $k,$q := $quotes }}<th scope="col" id="gb-q{{ $k }}">{{ $q }}</th>{{ end }}</tr></thead>
+      <tbody>
+      {{ range $i,$f := $fees }}
+        <tr><th scope="row" id="gb-f{{ $i }}">{{ $f }}</th>{{ range $k,$q := $quotes }}<td><input data-quote="{{ $k }}" inputmode="numeric" dir="ltr" aria-labelledby="gb-q{{ $k }} gb-f{{ $i }}" autocomplete="off"></td>{{ end }}</tr>
+      {{ end }}
+      </tbody>
+      <tfoot>
+      {{ range $i,$label := $results }}
+        <tr><th scope="row">{{ $label }}</th>{{ range $k,$q := $quotes }}<td data-result="{{ $k }}" dir="ltr">—</td>{{ end }}</tr>
+      {{ end }}
+      </tfoot>
+    </table>
+    <p class="gb-diff" role="status" data-diff></p>
+    <p class="gb-note">{{ if $ar }}يفترض حساب التخفيض أن تكلفة التجهيز والتوصيل وبقية الرسوم الثابتة متساوية وأن المواصفات متطابقة.{{ else }}The break-even comparison assumes identical gift specifications and equal fixed fees, including setup and delivery.{{ end }}</p>
+    <div class="gb-actions">
+      <button type="button" data-export disabled>{{ if $ar }}تنزيل المقارنة CSV{{ else }}Download comparison CSV{{ end }}</button>
+      <button type="button" data-copy-blank>{{ if $ar }}نسخ رابط حاسبة فارغة{{ else }}Copy blank calculator link{{ end }}</button>
+      <a href="{{ partial "gift-whatsapp.html" . }}" rel="noopener noreferrer" target="_blank" class="gk-chat">{{ if $ar }}اطلب عرضاً من ميوز{{ else }}Request a MUSE quote{{ end }} ↗</a>
+    </div>
+    <span role="status" data-copy-status></span>
+    <input data-fallback hidden readonly dir="ltr" aria-label="{{ if $ar }}رابط الحاسبة الفارغة{{ else }}Blank calculator link{{ end }}">
+    <p class="gb-note">{{ if $ar }}تُحسب الأرقام على جهازك. يحتفظ ملف CSV بالأرقام، ويفتح الرابط حاسبة فارغة. لا تُضاف الكميات إلى رسالة واتساب.{{ else }}Calculations run on your device. The CSV contains your figures. The link opens a blank calculator and the WhatsApp draft excludes quantities.{{ end }}</p>
+  </div>
+</section>

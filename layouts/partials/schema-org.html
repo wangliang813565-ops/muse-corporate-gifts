@@ -29,6 +29,10 @@
     {{ end }}
     {{ $article = merge $article (dict "about" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $options) "itemListElement" $options)) }}
   {{ end }}
+  {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}
+    {{ $tool := printf "%s#quantities" .Permalink }}
+    {{ $article = merge $article (dict "hasPart" (dict "@type" "WebApplication" "@id" $tool "url" $tool "name" .Title "inLanguage" .Lang "applicationCategory" "BusinessApplication" "operatingSystem" "Web" "description" .Description "isAccessibleForFree" true)) }}
+  {{ end }}
   {{ $book := hugo.Data.gift_greetings }}
   {{ if eq .Params.knowledgeId $book.guide }}
     {{ $cards := slice }}

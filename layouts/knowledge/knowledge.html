@@ -1,4 +1,10 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}
+  {{ $style := resources.FromString "css/gift-moq.css" (readFile "static/css/gift-moq.css") | fingerprint }}
+  {{ $script := resources.FromString "js/gift-moq.js" (readFile "static/js/gift-moq.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+  <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
 {{ if eq .Params.knowledgeId hugo.Data.gift_greetings.guide }}
   {{ $css := resources.FromString "css/gift-greetings.css" (readFile "static/css/gift-greetings.css") | fingerprint }}
   {{ $js := resources.FromString "js/gift-greetings.js" (readFile "static/js/gift-greetings.js") | fingerprint }}
@@ -46,7 +52,12 @@
     {{ $target := cond (eq .Params.knowledgeId $review.guide) "#sample-checklist" (printf "%s#sample-checklist" (relLangURL (printf "guides/%s/" $review.guide))) }}
     <a class="gk-read" href="{{ $target }}">{{ if eq $lang "ar" }}افتح قائمة فحص العيّنة القابلة للطباعة{{ else }}Open the printable sample checklist{{ end }} ↗</a>
   {{ end }}
+  {{ if in (slice "corporate-gift-moq-calculator-uae" "corporate-gift-selection" "corporate-gift-customisation" "employee-welcome-kits-dubai-uae" "arabic-english-name-personalisation-gifts") .Params.knowledgeId }}
+    {{ $quantities := cond (eq .Params.knowledgeId "corporate-gift-moq-calculator-uae") "#quantities" (printf "%s#quantities" (relLangURL "guides/corporate-gift-moq-calculator-uae/")) }}
+    <a class="gk-read" href="{{ $quantities }}">{{ if eq $lang "ar" }}احسب الكميات وقارن الحد الأدنى للطلب{{ else }}Compare order minimums and calculate spare gifts{{ end }} ↓</a>
+  {{ end }}
   </header>
+  {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-moq.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}{{ partial "gift-welcome.html" . }}{{ end }}
   {{ if .Params.designs }}
     {{ partial "gift-oud.html" . }}
