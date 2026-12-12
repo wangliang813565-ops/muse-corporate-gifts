@@ -1,0 +1,40 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $sheet := index hugo.Data.gift_knowledge.sample_review .Lang }}
+{{ $url := printf "%s#sample-checklist" .Permalink }}
+{{ $alt := (index .Translations 0).Permalink }}
+{{ $body := cond $ar "مرحباً ميوز، أودّ مناقشة عيّنة هديّة لشركتنا.\nالمنتج أو الطراز:\nالكمية:\nالتغليف والشعار:\nموعد التسليم والمدينة:" "Hello MUSE, I would like to discuss a corporate gift sample.\nProduct or model:\nQuantity:\nPackaging and branding:\nRequired date and city:" }}
+{{ $contact := printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (urlquery (printf "%s\n%s" $body $url)) }}
+<section class="sample" id="sample-checklist" aria-labelledby="sample-heading" data-url="{{ $url }}" tabindex="-1">
+  <div class="sample-mast"><span><img src="/images/brand/muse-logo-96.webp" width="32" height="32" alt=""> MUSE · {{ if $ar }}هدايا الشركات{{ else }}Corporate Gifts{{ end }}</span>
+    <a href="{{ $alt }}#sample-checklist" hreflang="{{ if $ar }}en{{ else }}ar{{ end }}" lang="{{ if $ar }}en{{ else }}ar{{ end }}">{{ if $ar }}English{{ else }}العربية{{ end }}</a>
+  </div>
+  <h2 id="sample-heading">{{ $sheet.title }}</h2>
+  <p class="sample-intro">{{ $sheet.intro }}</p>
+  <div class="sample-paper">{{ if $ar }}مرجع العيّنة{{ else }}Sample ID{{ end }} __________________　 {{ if $ar }}الإصدار{{ else }}Version{{ end }} __________　 {{ if $ar }}التاريخ{{ else }}Date{{ end }} ______________</div>
+  <div class="sample-meter" hidden>
+    <progress max="{{ len $sheet.items }}" value="0" aria-label="{{ if $ar }}بنود مستوفاة{{ else }}Checks passed{{ end }}"></progress>
+    <span role="status" data-summary></span>
+  </div>
+  <ol class="sample-list">
+    {{ range $i,$row := $sheet.items }}
+    <li><label><input type="checkbox" autocomplete="off"><span><strong>{{ index $row 0 }}</strong> <span data-detail>{{ index $row 1 }}</span></span></label></li>
+    {{ end }}
+  </ol>
+  <p class="sample-end">{{ $sheet.end }}</p>
+  <div class="sample-tools" hidden>
+    <button type="button" data-copy="items">{{ if $ar }}نسخ البنود المعلّقة{{ else }}Copy open items{{ end }}</button>
+    <button type="button" data-copy="link">{{ if $ar }}نسخ رابط قائمة فارغة{{ else }}Copy blank checklist link{{ end }}</button>
+    <button type="button" data-print>{{ if $ar }}طباعة{{ else }}Print{{ end }}</button>
+    <button type="button" data-clear>{{ if $ar }}مسح العلامات{{ else }}Clear ticks{{ end }}</button>
+  </div>
+  <p class="sample-feedback" role="status"></p>
+  <textarea hidden readonly rows="4" aria-label="{{ if $ar }}نص للنسخ{{ else }}Text to copy{{ end }}"></textarea>
+  <div class="sample-footer">
+    <p>{{ if $ar }}تبقى العلامات في هذه الصفحة. انسخ البنود المعلّقة أو اطبع القائمة قبل المغادرة.{{ else }}Ticks stay on this page. Copy open items or print your checklist before leaving.{{ end }}</p>
+    <a data-review-contact href="{{ $contact }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}ناقش عيّنتك مع ميوز عبر واتساب{{ else }}Discuss your sample on WhatsApp{{ end }} ↗</a>
+  </div>
+  <div class="sample-paper">{{ if $ar }}التعديلات والمسؤول والموعد{{ else }}Corrections, owner and due date{{ end }}<hr><hr><bdi>{{ $url }}</bdi></div>
+</section>
+{{ $items := slice }}
+{{ range $i,$row := $sheet.items }}{{ $items = $items | append (dict "@type" "ListItem" "position" (add 1 $i) "name" (index $row 0) "description" (index $row 1)) }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "ItemList" "@id" $url "url" $url "name" $sheet.title "description" $sheet.intro "numberOfItems" (len $items) "itemListElement" $items | jsonify | safeJS }}</script>

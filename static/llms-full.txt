@@ -126,6 +126,19 @@ Approve the exact product variant, applied branding and assembled package togeth
 - Pack the actual product and accessories in the proposed box. Check fit, protection, opening, contents and instructions; confirm that the recipient can identify what is included.
 - Keep the sample identifier, specification, dated approval, photos, agreed tolerances and unresolved points together. Reapprove substitutions of product, accessory, decoration or packaging before production.
 
+### Corporate gift sample checklist
+https://gifts.aimuse.ae/guides/corporate-gift-customisation/#sample-checklist
+Review one fully packed gift against the agreed specification. Tick each check that passes. If a component changes, repeat the affected checks on the new sample.
+- Product and contents — Match the exact model, regional version, finish and accessories to the order. Count every item in the box.
+- Logo and placement — Compare the decoration with the approved artwork at actual size. Check position, colour and edges on the finished surface.
+- Names and Arabic text — Match each name to the approved spelling, check Arabic letter joins and reading order, then pair the item with its card and sleeve.
+- Function after branding — Use the controls and connections on the finished item. Check that decoration leaves sensors, ports and vents clear where fitted.
+- Box and insert — Fit all items and instructions into the final insert. Close the lid and reopen it. Check for movement, pressure marks and scuffs.
+- Opening and presentation — Unpack the set as the recipient would. Check the greeting, item orientation and whether each piece lifts out easily.
+- Quantities and delivery — Reconcile counts by variant and destination. Match the outer carton labels and packing list to the receiving plan.
+- Version and changes — Record the sample reference, artwork version, dated photos and open issues. Name the person responsible for each correction.
+Keep the reviewed sample and record your team’s approval separately before releasing the order.
+
 ### Can our logo be engraved on every branded product?
 Decoration depends on the selected item and its permitted options. Begin with branded packaging; product engraving or another process is confirmed separately for that model.
 
@@ -199,6 +212,19 @@ https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/
 - دقّق إصدار التصميم الفعلي وموضع الشعار وأسماء المستلمين بالعربية والإنجليزية. افحص التشطيب ووضوح القراءة في ظروف مشاهدة عادية.
 - ضع المنتج والملحقات الفعلية داخل الصندوق المقترح. افحص الملاءمة والحماية والفتح والمحتويات والتعليمات، وتأكد من قدرة المستلم على معرفة ما تتضمنه المجموعة.
 - احتفظ بمعرّف العينة والمواصفات والاعتماد المؤرّخ والصور والتفاوتات المقبولة والنقاط المعلّقة معاً. أعد اعتماد أي بديل للمنتج أو الملحق أو الزخرفة أو التغليف قبل الإنتاج.
+
+### قائمة فحص عيّنة هدايا الشركات
+https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/#sample-checklist
+قارن هدية واحدة بتغليفها النهائي بالمواصفات المتفق عليها. ضع علامة على كل بند مستوفى. إذا تغيّر أحد المكوّنات، أعد فحص البنود المتأثرة على العيّنة الجديدة.
+- المنتج والمحتويات — طابق الطراز والإصدار المخصّص للسوق والتشطيب والملحقات مع الطلب. احصر جميع القطع داخل العلبة.
+- الشعار وموضعه — قارن الشعار على المنتج بالتصميم المعتمد بحجمه الفعلي. افحص الموضع واللون ودقّة الحواف على السطح النهائي.
+- الأسماء والنص العربي — طابق تهجئة كل اسم مع القائمة المعتمدة وراجع اتصال الحروف واتجاه القراءة. تأكّد من تطابق الاسم على الهدية والبطاقة والغلاف.
+- التشغيل بعد وضع الشعار — جرّب الأزرار والتوصيلات في المنتج النهائي. تأكّد من بقاء المستشعرات والمنافذ وفتحات التهوية مكشوفة إن وجدت.
+- العلبة والحامل الداخلي — ضع جميع القطع والتعليمات في الحامل النهائي. أغلق العلبة ثم افتحها وافحص ثبات القطع وأي آثار ضغط أو خدوش.
+- تجربة فتح الهدية — افتح الهدية كما سيفعل المستلم. راجع رسالة الإهداء واتجاه عرض القطع وسهولة إخراج كل قطعة.
+- الكميات والتسليم — طابق أعداد القطع لكل نوع ووجهة. راجع ملصقات الكراتين الخارجية وقائمة التعبئة وفق خطة الاستلام.
+- الإصدار والتعديلات — سجّل رقم العيّنة وإصدار التصميم والصور المؤرخة والبنود المعلّقة. حدّد المسؤول عن كل تعديل.
+احتفظ بالعيّنة التي فحصتها ووثّق موافقة فريقك بشكل مستقل قبل إصدار أمر الإنتاج.
 
 ### هل يمكن حفر شعارنا على كل منتج يحمل علامة معروفة؟
 يعتمد ذلك على القطعة المختارة وخياراتها المسموح بها. ابدأ بالتغليف بهوية الشركة، ثم أكّد الحفر أو أي معالجة أخرى للطراز المحدد على حدة.

@@ -1508,7 +1508,7 @@
       "topic_key": "customisation-routes",
       "kind": "guide",
       "date": "2026-10-16",
-      "updated_at": "2026-10-18T20:10:54+04:00",
+      "updated_at": "2026-12-12T15:59:04+04:00",
       "products": [
         "leather-folio",
         "oud-majlis",
@@ -1647,7 +1647,47 @@
               "title": "Laifen Wave product range",
               "url": "https://www.laifentech.com/products/laifen-wave-electric-toothbrush"
             }
-          ]
+          ],
+          "sample_review": {
+            "title": "Corporate gift sample checklist",
+            "intro": "Review one fully packed gift against the agreed specification. Tick each check that passes. If a component changes, repeat the affected checks on the new sample.",
+            "items": [
+              [
+                "Product and contents",
+                "Match the exact model, regional version, finish and accessories to the order. Count every item in the box."
+              ],
+              [
+                "Logo and placement",
+                "Compare the decoration with the approved artwork at actual size. Check position, colour and edges on the finished surface."
+              ],
+              [
+                "Names and Arabic text",
+                "Match each name to the approved spelling, check Arabic letter joins and reading order, then pair the item with its card and sleeve."
+              ],
+              [
+                "Function after branding",
+                "Use the controls and connections on the finished item. Check that decoration leaves sensors, ports and vents clear where fitted."
+              ],
+              [
+                "Box and insert",
+                "Fit all items and instructions into the final insert. Close the lid and reopen it. Check for movement, pressure marks and scuffs."
+              ],
+              [
+                "Opening and presentation",
+                "Unpack the set as the recipient would. Check the greeting, item orientation and whether each piece lifts out easily."
+              ],
+              [
+                "Quantities and delivery",
+                "Reconcile counts by variant and destination. Match the outer carton labels and packing list to the receiving plan."
+              ],
+              [
+                "Version and changes",
+                "Record the sample reference, artwork version, dated photos and open issues. Name the person responsible for each correction."
+              ]
+            ],
+            "end": "Keep the reviewed sample and record your team’s approval separately before releasing the order.",
+            "url": "https://gifts.aimuse.ae/guides/corporate-gift-customisation/#sample-checklist"
+          }
         },
         "ar": {
           "url": "https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/",
@@ -1780,7 +1820,47 @@
               "title": "مجموعة منتجات Laifen Wave",
               "url": "https://www.laifentech.com/products/laifen-wave-electric-toothbrush"
             }
-          ]
+          ],
+          "sample_review": {
+            "title": "قائمة فحص عيّنة هدايا الشركات",
+            "intro": "قارن هدية واحدة بتغليفها النهائي بالمواصفات المتفق عليها. ضع علامة على كل بند مستوفى. إذا تغيّر أحد المكوّنات، أعد فحص البنود المتأثرة على العيّنة الجديدة.",
+            "items": [
+              [
+                "المنتج والمحتويات",
+                "طابق الطراز والإصدار المخصّص للسوق والتشطيب والملحقات مع الطلب. احصر جميع القطع داخل العلبة."
+              ],
+              [
+                "الشعار وموضعه",
+                "قارن الشعار على المنتج بالتصميم المعتمد بحجمه الفعلي. افحص الموضع واللون ودقّة الحواف على السطح النهائي."
+              ],
+              [
+                "الأسماء والنص العربي",
+                "طابق تهجئة كل اسم مع القائمة المعتمدة وراجع اتصال الحروف واتجاه القراءة. تأكّد من تطابق الاسم على الهدية والبطاقة والغلاف."
+              ],
+              [
+                "التشغيل بعد وضع الشعار",
+                "جرّب الأزرار والتوصيلات في المنتج النهائي. تأكّد من بقاء المستشعرات والمنافذ وفتحات التهوية مكشوفة إن وجدت."
+              ],
+              [
+                "العلبة والحامل الداخلي",
+                "ضع جميع القطع والتعليمات في الحامل النهائي. أغلق العلبة ثم افتحها وافحص ثبات القطع وأي آثار ضغط أو خدوش."
+              ],
+              [
+                "تجربة فتح الهدية",
+                "افتح الهدية كما سيفعل المستلم. راجع رسالة الإهداء واتجاه عرض القطع وسهولة إخراج كل قطعة."
+              ],
+              [
+                "الكميات والتسليم",
+                "طابق أعداد القطع لكل نوع ووجهة. راجع ملصقات الكراتين الخارجية وقائمة التعبئة وفق خطة الاستلام."
+              ],
+              [
+                "الإصدار والتعديلات",
+                "سجّل رقم العيّنة وإصدار التصميم والصور المؤرخة والبنود المعلّقة. حدّد المسؤول عن كل تعديل."
+              ]
+            ],
+            "end": "احتفظ بالعيّنة التي فحصتها ووثّق موافقة فريقك بشكل مستقل قبل إصدار أمر الإنتاج.",
+            "url": "https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/#sample-checklist"
+          }
         }
       }
     },

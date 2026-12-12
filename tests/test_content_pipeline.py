@@ -31,6 +31,12 @@ class ContentGuards(unittest.TestCase):
     def save(self):
         (self.root / "data/gift_knowledge.json").write_text(json.dumps(self.data, ensure_ascii=False), encoding="utf-8")
 
+    def test_missing_arabic_sample_check_fails(self):
+        self.data["sample_review"]["ar"]["items"].pop()
+        self.save()
+        with self.assertRaisesRegex(ValueError, "Incomplete sample review"):
+            builder.synchronise()
+
     def test_product_and_occasion_indexes_are_rebuilt(self):
         (self.root / "static/gift-guide.json").write_text('{"products": [], "occasions": []}', encoding="utf-8")
         builder.synchronise()

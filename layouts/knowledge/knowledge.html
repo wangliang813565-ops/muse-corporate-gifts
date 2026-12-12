@@ -1,4 +1,11 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId hugo.Data.gift_knowledge.sample_review.guide }}
+  {{ $sheetCSS := resources.FromString "css/gift-review.css" (readFile "static/css/gift-review.css") | fingerprint }}
+  {{ $sheetJS := resources.FromString "js/gift-review.js" (readFile "static/js/gift-review.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $sheetCSS.RelPermalink }}">
+  <noscript><style>.vg-whatsapp-float{display:none!important}</style></noscript>
+  <script defer src="{{ $sheetJS.RelPermalink }}"></script>
+{{ end }}
 {{ $atelierStyle := resources.FromString "css/gift-atelier.css" (readFile "static/css/gift-atelier.css") | fingerprint }}
 <link rel="stylesheet" href="{{ $atelierStyle.RelPermalink }}">
 {{ $knowledgeStyle := resources.FromString "css/gift-knowledge.css" (readFile "static/css/gift-knowledge.css") | fingerprint }}
@@ -8,10 +15,17 @@
 {{ $lang := .Lang }}{{ $home := "/" | relLangURL }}
 <article class="gk-wrap gk-article">
   <nav class="gk-breadcrumb" aria-label="{{ if eq $lang "ar" }}مسار الصفحة{{ else }}Breadcrumb{{ end }}"><a href="{{ $home }}">MUSE</a><span>/</span><a href="{{ .Parent.RelPermalink }}">{{ .Parent.Title }}</a></nav>
-  <header class="gk-article-head"><p class="gk-kicker">MUSE / {{ if eq .Section "blog" }}{{ if eq $lang "ar" }}مجلة الهدايا{{ else }}The gift journal{{ end }}{{ else }}{{ if eq $lang "ar" }}دليل الشراء{{ else }}Buying guide{{ end }}{{ end }}</p><h1>{{ .Title }}</h1><p class="gk-byline"><a href="{{ "about/" | relLangURL }}#gift-team" rel="author">{{ if eq $lang "ar" }}ميوز · فريق هدايا الشركات في دبي{{ else }}MUSE · Corporate gift team, Dubai{{ end }}</a>{{ if and (eq .Section "guides") (not .Lastmod.IsZero) }} · {{ if eq $lang "ar" }}تم التحديث{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006/01/02" }}</time>{{ end }}{{ if eq .Section "blog" }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if eq $lang "ar" }}{{ .Date.Format "2006/01/02" }}{{ else }}{{ .Date.Format "02 January 2006" }}{{ end }}</time>{{ end }}</p><p class="gk-answer">{{ .Params.answer }}</p></header>
+  <header class="gk-article-head"><p class="gk-kicker">MUSE / {{ if eq .Section "blog" }}{{ if eq $lang "ar" }}مجلة الهدايا{{ else }}The gift journal{{ end }}{{ else }}{{ if eq $lang "ar" }}دليل الشراء{{ else }}Buying guide{{ end }}{{ end }}</p><h1>{{ .Title }}</h1><p class="gk-byline"><a href="{{ "about/" | relLangURL }}#gift-team" rel="author">{{ if eq $lang "ar" }}ميوز · فريق هدايا الشركات في دبي{{ else }}MUSE · Corporate gift team, Dubai{{ end }}</a>{{ if and (eq .Section "guides") (not .Lastmod.IsZero) }} · {{ if eq $lang "ar" }}تم التحديث{{ else }}Updated{{ end }} <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "2006/01/02" }}</time>{{ end }}{{ if eq .Section "blog" }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ if eq $lang "ar" }}{{ .Date.Format "2006/01/02" }}{{ else }}{{ .Date.Format "02 January 2006" }}{{ end }}</time>{{ end }}</p><p class="gk-answer">{{ .Params.answer }}</p>
+  {{ $review := hugo.Data.gift_knowledge.sample_review }}
+  {{ if in (slice $review.guide "premium-technology-gifts") .Params.knowledgeId }}
+    {{ $target := cond (eq .Params.knowledgeId $review.guide) "#sample-checklist" (printf "%s#sample-checklist" (relLangURL (printf "guides/%s/" $review.guide))) }}
+    <a class="gk-read" href="{{ $target }}">{{ if eq $lang "ar" }}افتح قائمة فحص العيّنة القابلة للطباعة{{ else }}Open the printable sample checklist{{ end }} ↗</a>
+  {{ end }}
+  </header>
   <figure class="gk-hero{{ if eq .Params.imageFit "contain" }} gk-hero--contain{{ end }}"><img src="{{ .Params.image }}" alt="{{ .Description }}" width="{{ .Params.imageWidth | default 1536 }}" height="{{ .Params.imageHeight | default 1024 }}" fetchpriority="high"></figure>
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
+  {{ if eq .Params.knowledgeId $review.guide }}{{ partial "gift-review.html" . }}{{ end }}
   <section class="gk-products"><h2>{{ if eq $lang "ar" }}هدايا ترتبط بهذه الفكرة{{ else }}Gifts for this direction{{ end }}</h2><div class="gk-product-grid">{{ range .Params.products }}{{ $pid := . }}{{ range where hugo.Data.corporate_gifts_v2.products "id" $pid }}
   <article><a href="{{ $home }}#gift-{{ .id }}"><img src="{{ printf "/images/corporate-gifts/v2/%s" .image }}" alt="{{ .brand }} — {{ index .title $lang }}" width="1200" height="1200" loading="lazy"><bdi>{{ .brand }}</bdi><h3>{{ index .title $lang }}</h3></a><p>{{ index .text $lang }}</p><p class="gk-scene">{{ index .scene $lang }}</p>{{ with index .selection $lang }}<p>{{ . }}</p>{{ end }}<p>{{ $ui := index hugo.Data.corporate_gifts_v2.ui $lang }}{{ with index .personalise $lang }}{{ . }}{{ else }}{{ if .custom }}{{ $ui.originalCustom }}{{ else }}{{ $ui.brandCustom }}{{ end }}{{ end }}</p>{{ with index .notice $lang }}<p>{{ . }}</p>{{ end }}</article>
   {{ end }}{{ end }}</div></section>

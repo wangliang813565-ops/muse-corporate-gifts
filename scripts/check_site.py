@@ -249,6 +249,24 @@ try:
             require(article_path in known_paths, a["id"] + ": article missing from sitemap")
             if article_path in sampled:
                 page = html(article_path)
+                if a["id"] == "corporate-gift-customisation":
+                    sheet = v["sample_review"]
+                    box = page.select_one("#sample-checklist")
+                    require(sheet["url"] == v["url"] + "#sample-checklist" == box["data-url"], "checklist location")
+                    require(sheet["url"] in full and sheet["url"] in short, "checklist discovery")
+                    require(box.h2.get_text(strip=True) == sheet["title"] and sheet["intro"] in box.get_text(), "checklist header")
+                    nodes = [json.loads(n.get_text()) for n in page.select('script[type="application/ld+json"]')]
+                    listed = next(n for n in nodes if n.get("@id") == sheet["url"] and n["@type"] == "ItemList")
+                    rows = box.select("li label")
+                    require(len(rows) == listed["numberOfItems"] == len(listed["itemListElement"]) == len(sheet["items"]), "checklist count")
+                    for i, (row, item, fields) in enumerate(zip(rows, listed["itemListElement"], sheet["items"]), 1):
+                        require(row.select_one("input[type=checkbox]") and item["position"] == i and
+                                [row.strong.get_text(strip=True), row.select_one("[data-detail]").get_text(strip=True)] ==
+                                [item["name"], item["description"]] == fields and fields[1] in full, article_path + ": checklist content")
+                    for selector, attr in (('script[src*="gift-review."]', 'src'),('link[href*="gift-review."]', 'href')):
+                        asset = urlsplit(urljoin(CANONICAL, page.select_one(selector)[attr]))
+                        digest = asset.path.split(".")[-2]
+                        require(asset.netloc == "gifts.aimuse.ae" and sha256(get(asset.path)).hexdigest() == digest, "checklist asset mismatch")
                 if a["kind"] == "guide":
                     related = [urljoin(CANONICAL, n["href"]) for n in page.select(".gk-related .gk-card > a[href]")]
                     require(len(set(related)) == 3 and related == v.get("related_articles"), article_path + ": guide reading mismatch")

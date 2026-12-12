@@ -1,0 +1,56 @@
+.sample{scroll-margin-top:6rem;margin:4rem auto;padding:clamp(1rem,4vw,3.4rem);max-width:1000px;background:#fffcf7;border:1px solid #d7c8b7;border-block-start:4px solid #733b42;color:#2b211e;line-height:1.55}
+.sample [hidden],.sample-feedback:empty{display:none!important}
+.sample-paper{display:none}
+.sample .sample-mast,.sample .sample-mast span,.sample-meter,.sample-tools,.sample-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sample .sample-mast,.sample-footer{justify-content:space-between;font-size:.9rem}
+.sample .sample-mast span{font-weight:600;letter-spacing:.02em}
+.sample a{color:#71373c;text-underline-offset:.23em;text-decoration:underline}
+.sample h2{font:400 clamp(1.7rem,3.5vw,2.6rem)/1.24 Georgia,serif;letter-spacing:normal;margin:1.3rem 0 .65rem}
+.sample p{margin:0}
+.sample-intro{max-width:45rem}
+.sample-meter{margin-block:1.3rem .8rem;font-size:.9rem;font-weight:600}
+.sample progress{flex:1;min-width:4rem;height:.75rem;accent-color:#52694a}
+.sample ol.sample-list{padding:0;margin:1rem 0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2.4rem}
+.sample .sample-list li{margin:0;border-block-start:1px solid #ded6cb;break-inside:avoid}
+.sample label{display:flex;padding:1rem 0;align-items:flex-start;gap:.8rem;cursor:pointer;font-size:.96rem;line-height:1.57}
+.sample label strong{display:block;font-size:1.04rem;margin-bottom:.2rem}
+.sample input{appearance:auto;flex:0 0 1.3rem;width:1.3rem;height:1.3rem;accent-color:#436542;margin:.2rem 0 0;cursor:pointer}
+.sample input:checked+span strong{color:#356039}
+.sample :focus-visible{outline:3px solid #733b42;outline-offset:4px}
+.sample .sample-end{padding:1rem 0;border-block-start:1px solid #ded6cb}
+.sample-tools{margin:.5rem 0}
+.sample-tools button{background:none;color:#572a30;border:1px solid #885158;padding:.65rem 1rem;font:inherit;font-weight:500;cursor:pointer;min-height:44px}
+.sample-tools button:first-child{background:#71373c;color:white}
+.sample-tools button:last-child{border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.sample-tools button:disabled{cursor:default;opacity:.46}
+.sample textarea{display:block;width:100%;padding:.8rem;resize:vertical;font:inherit;border:1px solid #867265}
+.sample .sample-feedback{font-weight:600;margin-block:.7rem}
+.sample-footer{margin-top:1.3rem;border-block-start:1px solid #ded6cb;padding-top:1.1rem}
+.sample-footer p{max-width:26rem;color:#584b44}
+.sample-footer a{padding-block:.6rem;font-weight:600}
+[dir=rtl] .sample :is(h2,label,button){font-family:inherit;line-height:1.7}
+@media(max-width:760px){
+ .sample ol.sample-list{grid-template-columns:1fr}
+ .sample-tools button{width:100%}
+ .sample .sample-mast span{font-size:.8rem;gap:6px}
+ .sample input{margin-top:.25rem}
+}
+body.review-in-view .vg-whatsapp-float{display:none!important}
+@media print{
+ @page sample-sheet{size:A4 portrait;margin:13mm}
+ .sample-tools,.sample-feedback,.sample textarea,.sample-footer,.sample-meter,.sample .sample-mast a{display:none!important}
+ body.page-corporate-gifts.print-sample{page:sample-sheet;background:white!important;padding:0!important;margin:0!important}
+ body.print-sample> :not(main),body.print-sample main> :not(.gk-article),body.print-sample .gk-article> :not(.sample){display:none!important}
+ body.page-corporate-gifts.print-sample :is(main,.gk-article,#sample-checklist){padding:0!important;margin:0!important;width:100%!important;max-width:none!important;min-height:0!important;background:white;border:none;display:block;color:#102740}
+ .sample .sample-mast{border-bottom:2pt solid #dd672c;padding-bottom:6pt}
+ .sample h2{font-size:20pt;margin:9pt 0 4pt}
+ .sample :is(p,label),.sample .sample-paper{font-size:10.5pt;line-height:1.45}
+ .sample .sample-paper{display:block!important;margin-top:10pt}
+ .sample .sample-paper hr{border:0;border-top:.5pt solid #b0aca9;margin:22pt 0}
+ .sample ol.sample-list{display:block;margin:10pt 0}
+ .sample .sample-list li label{padding:8pt 0;line-height:1.45}
+ .sample .sample-list li strong{display:inline;font-size:10.5pt;margin:0}
+ .sample input{width:11pt;height:11pt;flex:0 0 11pt;margin:1pt 0 0}
+ .sample .sample-end{padding:5pt 0}
+ .sample bdi{font-size:9pt}
+}

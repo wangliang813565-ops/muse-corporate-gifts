@@ -32,7 +32,7 @@
     });
     return row ? {campaign_source:row[0], campaign_medium:row[1], campaign_name:row[2]} : {};
   }
-  function shortlistEvent(name) {
+  function catalogueEvent(name) {
     if (!loaded || window['ga-disable-' + id]) return;
     try {
       window.gtag('event', name, {send_to:id, page_location:location.origin + location.pathname});
@@ -41,10 +41,14 @@
   function sharedView() {
     if (!loaded || sharedViewReported || !document.querySelector('[data-shared-items] [data-shared-pick]')) return;
     sharedViewReported = true;
-    shortlistEvent('gift_shortlist_view');
+    catalogueEvent('gift_shortlist_view');
   }
   document.addEventListener('gift-shortlist-viewed', sharedView);
-  document.addEventListener('gift-shortlist-copied', function () { shortlistEvent('gift_shortlist_copy'); });
+  document.addEventListener('gift-shortlist-copied', function () { catalogueEvent('gift_shortlist_copy'); });
+  // Report the action only. Never pass clipboard text, sample state or a URL fragment.
+  document.addEventListener('gift-review-start', function () { catalogueEvent('gift_review_start'); });
+  document.addEventListener('gift-review-link', function () { catalogueEvent('gift_review_link_copy'); });
+  document.addEventListener('gift-review-open', function () { catalogueEvent('gift_review_items_copy'); });
   var settings = document.querySelector('[data-analytics-settings]');
   function readChoice() {
     try {
@@ -174,7 +178,8 @@
       } catch (_) { /* The contact link must still open when a tag is blocked. */ }
     }
     if (!loaded || window['ga-disable-' + id]) return;
-    var placement = link.matches('[data-send-link]') ? 'reviewed_brief' :
+    var placement = link.matches('[data-review-contact]') ? 'sample_checklist' :
+      link.matches('[data-send-link]') ? 'reviewed_brief' :
       link.matches('.vg-whatsapp-float') ? 'floating' :
       link.matches('.gk-chat') ? 'guide_article' :
       link.closest('.cg-contact') ? 'home_contact' :

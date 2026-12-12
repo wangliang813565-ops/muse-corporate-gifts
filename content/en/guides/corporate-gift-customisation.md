@@ -18,7 +18,7 @@ sources: [{"title": "MUSE gift collection and customisation options", "url": "ht
 author: "MUSE Gift Team"
 seoTitle: "Corporate Gift Customisation Dubai | Packaging & Bespoke | MUSE"
 date: "2026-10-16"
-lastmod: "2026-10-18T20:10:54+04:00"
+lastmod: "2026-12-12T15:59:04+04:00"
 ---
 
 ## When is branded packaging the right choice?

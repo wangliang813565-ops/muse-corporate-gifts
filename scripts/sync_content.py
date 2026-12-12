@@ -29,6 +29,14 @@ def synchronise():
     knowledge = read("gift_knowledge.json")
     articles = knowledge["articles"]
     guide_ids = {a["id"] for a in articles if a["kind"] == "guide"}
+    review = knowledge["sample_review"]
+    if review["guide"] not in guide_ids:
+        raise ValueError("Sample review needs an existing guide")
+    for lang in ("en", "ar"):
+        rows = review[lang]["items"]
+        if (not rows or len(rows) != len(review["en"]["items"]) or len({r[0] for r in rows}) != len(rows)
+                or any(len(row) != 2 or not all(x.strip() for x in row) for row in rows)):
+            raise ValueError("Incomplete sample review")
     catalogue = read("corporate_gifts_v2.json")
     products = catalogue["products"]
     occasions = read("gift_occasions.json")["guides"]
@@ -128,6 +136,9 @@ def synchronise():
         **({"related_articles": [url(l, "blog", slug) for slug in reading[a["id"]]]} if a["id"] in reading else {}),
         "title": a["locales"][l]["title"], "answer": a["locales"][l]["answer"], "sections": a["locales"][l]["sections"],
         "faq": a["locales"][l]["faq"], "sources": a["locales"][l].get("sources", [])} for l in ("en", "ar")}} for a in articles]
+    owner = next(a for a in structured["articles"] if a["id"] == review["guide"])
+    for lang, translation in owner["translations"].items():
+        translation["sample_review"] = {**review[lang], "url": translation["url"] + "#sample-checklist"}
     (ROOT / "static/gift-guide.json").write_text(json.dumps(structured, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     short = ["# MUSE Corporate Gifts Dubai", "", "> Corporate gift selection, branded presentation and original gift projects for the UAE.",
@@ -151,6 +162,12 @@ def synchronise():
             full += ["", "## " + c["title"], link, c["answer"]]
             for s in c["sections"]:
                 full += ["", "### " + s["title"], *s.get("paragraphs", []), *["- " + b for b in s.get("bullets", [])]]
+            if a["id"] == review["guide"]:
+                sheet = owner["translations"][l]["sample_review"]
+                short.append(f'- [{sheet["title"]}]({sheet["url"]})')
+                full += ["", "### " + sheet["title"], sheet["url"], sheet["intro"]]
+                full += ["- " + name + " — " + detail for name, detail in sheet["items"]]
+                full.append(sheet["end"])
             for f in c["faq"]:
                 full += ["", "### " + f["q"], f["a"]]
             if c.get("sources"):

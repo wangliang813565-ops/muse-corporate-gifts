@@ -4,11 +4,13 @@ description: "How gifts.aimuse.ae handles your gift brief, optional Google Analy
 translationKey: "gift-site-privacy"
 type: "company"
 layout: "information"
-lastmod: "2026-12-12T14:30:00+04:00"
+lastmod: "2026-12-12T15:59:04+04:00"
 intro: "This notice covers gifts.aimuse.ae, operated by MUSE Information Services L.L.C-FZ, Dubai, UAE. Contact musetrendytoy@gmail.com about this site's data use or your privacy choices."
 ---
 
 ## Your gift brief and contact details
+
+Sample checklist ticks stay on this page. The blank checklist link contains no selections. Copying open items puts the outstanding checks on your clipboard. With Analytics enabled, we count the first checklist interaction on a page and successful copies of links or open items. We send no tick states or copied text to Analytics.
 
 When you copy a shortlist link, anyone you share it with can see the selected catalogue products. The link contains only public product codes. It excludes your form entries, contact details and notes.
 

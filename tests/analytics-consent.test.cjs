@@ -159,3 +159,18 @@ test('paid drafts use only an allowlisted visible reference and are restored on 
   b.buttons[2].click();
   assert.equal(b.context.document.documentElement.dataset.enquiryReference,'');
 });
+test('sample checks, successful copies and contact placement omit state and use existing consent',()=>{
+  const b=browser();
+  const review=()=>['gift-review-start','gift-review-link','gift-review-open'].forEach(key=>b.documentEvents[key]({detail:'PRIVATE'}));
+  review();
+  assert.equal(b.context.dataLayer,undefined);
+  b.buttons[0].click();
+  review();
+  click(b,{placement:'[data-review-contact]'});
+  b.buttons[1].click();
+  review();
+  const events=Array.from(b.context.dataLayer,a=>Array.from(a)).filter(a=>a[0]==='event');
+  assert.deepEqual(events.map(e=>e[1]),['gift_review_start','gift_review_link_copy','gift_review_items_copy','whatsapp_click']);
+  assert.equal(events.at(-1)[2].cta_placement,'sample_checklist');
+  assert.doesNotMatch(JSON.stringify(events),/private|#|@|sample-checklist/i);
+});
