@@ -79,13 +79,37 @@ def mapped_images(root, label):
     return pages
 
 
+def check_home_dates(index, language_map, lang):
+    path = "ar/" if lang == "ar" else ""
+    url = CANONICAL + path
+
+    def modified(root):
+        return next((e.findtext("{*}lastmod") for e in root.findall("{*}url")
+                     if e.findtext("{*}loc") == url), None)
+
+    stamp = modified(index)
+    require(bool(stamp) and stamp == modified(language_map), url + ": inconsistent sitemap dates")
+    require(stamp == result["home_dates"].get(lang), url + ": WebPage and sitemap dates differ")
+    knowledge = json.loads((ROOT / "data/gift_knowledge.json").read_text(encoding="utf-8"))
+    visible = {urljoin(url, a["href"]) for a in html(path).select(".gk-journal-links a[href]")}
+    inputs = [knowledge["guide_hub"]["updated_at"]]
+    inputs.extend(a.get("published_at") or a["date"] + "T00:00:00+04:00" for a in knowledge["articles"]
+                  if a["kind"] == "blog" and url + "blog/" + a["slug"] + "/" in visible)
+    require(len(inputs) > 1, url + ": no visible journal dates matched")
+    if stamp:
+        require(max(map(datetime.fromisoformat, inputs)) <= datetime.fromisoformat(stamp) <= datetime.now(timezone.utc),
+                url + ": stale or future home date")
+
+
 def check_image_maps(index, sampled):
     mapped = mapped_images(index, "sitemap.xml")
     for lang in ("en", "ar"):
         label = lang + "/sitemap.xml"
         expected = {url: links for url, links in mapped.items()
                     if url.startswith(CANONICAL + "ar/") == (lang == "ar")}
-        require(mapped_images(ET.fromstring(get(label)), label) == expected, label + ": image or page mismatch")
+        language_map = ET.fromstring(get(label))
+        require(mapped_images(language_map, label) == expected, label + ": image or page mismatch")
+        check_home_dates(index, language_map, lang)
     # Compare independently against visible content. Reuse the existing page and image cache.
     selector = ".vg-product-photo img, .vg-hero-image img, .gk-design-grid img, .gk-hero img, .gk-products img"
     for path in sampled:
@@ -162,6 +186,7 @@ def inspect(path):
     lang = "ar" if path.startswith("ar/") else "en"
     require(soup.select_one('meta[property="og:locale:alternate"]')["content"] == ("en_AE" if lang == "ar" else "ar_AE"), path + ": alternate locale")
     if path in ("", "ar/"):
+        result["home_dates"][lang] = next((g.get("dateModified") for g in graphs if g.get("@type") == "WebPage"), None)
         products = json.loads((ROOT / "data/corporate_gifts_v2.json").read_text(encoding="utf-8"))["products"]
         catalogue = next((g for g in graphs if g.get("@id") == CANONICAL + path + "#gift-catalogue"), {})
         require(catalogue.get("numberOfItems") == len(products), path + ": catalogue schema count")
@@ -304,6 +329,7 @@ try:
     sampled = list(paths)
     result["sitemap_pages"] = len(paths)
     result["sampled_paths"] = sampled
+    result["home_dates"] = {}
     result["full_html_audit"] = len(sampled) == len(paths)
     if args.live:
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:

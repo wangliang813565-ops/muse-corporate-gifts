@@ -3,6 +3,7 @@
 {{ $site := dict "@type" "WebSite" "@id" (printf "%s#website" .Site.BaseURL) "url" .Site.BaseURL "name" "MUSE Corporate Gifts Dubai" "inLanguage" (slice "en" "ar") "publisher" (dict "@id" (printf "%s#organization" .Site.BaseURL)) }}
 {{ $page := dict "@type" "WebPage" "@id" (printf "%s#webpage" .Permalink) "url" .Permalink "name" .Title "description" .Description "inLanguage" .Lang "isPartOf" (dict "@id" (printf "%s#website" .Site.BaseURL)) "publisher" (dict "@id" $orgID) }}
 {{ if .IsHome }}
+  {{ $page = merge $page (dict "dateModified" ((partial "page-updated.html" .).Format "2006-01-02T15:04:05Z07:00")) }}
   {{ $page = merge $page (dict "about" (dict "@id" (printf "%s#gift-service" .Permalink)) "mentions" (dict "@id" (printf "%s#gift-catalogue" .Permalink))) }}
 {{ end }}
 {{ range .Translations }}

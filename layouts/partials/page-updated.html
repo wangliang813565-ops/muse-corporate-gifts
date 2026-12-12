@@ -1,0 +1,10 @@
+{{- $updated := .Lastmod -}}
+{{- if .IsHome -}}
+  {{- /* gift-resources.html renders guide routes and the latest journal cards. */ -}}
+  {{- $routes := time.AsTime hugo.Data.gift_knowledge.guide_hub.updated_at -}}
+  {{- if $routes.After $updated }}{{ $updated = $routes }}{{ end -}}
+  {{- range first 1 (where .Site.RegularPages "Section" "blog").ByDate.Reverse -}}
+    {{- if .Date.After $updated }}{{ $updated = .Date }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $updated -}}
