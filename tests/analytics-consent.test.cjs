@@ -75,7 +75,7 @@ test('share events count actual copies and validated views only after consent, w
   assert.doesNotMatch(JSON.stringify(events),/picks|anker|PRIVATE|private@/);
 });
 test('only complete unambiguous public campaign labels reach the consented config',()=>{
-  for (const [source,medium,name] of [['linkedin','social','tech_approval'],['instagram','social','gift_selection'],['youtube','video','tech_approval'],['partner','referral','gift_brief'],['chatgpt','paid','gcc_cafe_cups']]) {
+  for (const [source,medium,name] of [['linkedin','social','tech_approval'],['instagram','social','gift_selection'],['facebook','social','gift_selection'],['youtube','video','tech_approval'],['partner','referral','gift_brief'],['chatgpt','paid','gcc_cafe_cups']]) {
     const b=browser();
     b.context.location.search='?utm_source='+source+'&utm_medium='+medium+'&utm_campaign='+name+'&note=sensitive';
     b.buttons[0].click();

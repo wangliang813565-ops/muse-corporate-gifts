@@ -18,6 +18,7 @@
     var allowed = [
       ['linkedin', 'social', 'tech_approval'],
       ['instagram', 'social', 'gift_selection'],
+      ['facebook', 'social', 'gift_selection'],
       ['youtube', 'video', 'tech_approval'],
       ['partner', 'referral', 'gift_brief'],
       ['chatgpt', 'paid', 'corporate_employee_gifts'],
