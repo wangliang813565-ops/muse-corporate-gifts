@@ -2,6 +2,10 @@
 {{- if eq .Lang "ar" }}{{ $intro = "مرحباً ميوز، أودّ طلب عرض سعر لهدايا الشركات." }}{{ end -}}
 {{- $fields := "Gift or occasion:\nQuantity:\nDelivery city and date:" -}}
 {{- if eq .Lang "ar" }}{{ $fields = "الهدية أو المناسبة:\nالكمية:\nمدينة التسليم وموعده:" }}{{ end -}}
+{{- if eq .Params.knowledgeId "corporate-gift-rfq-template-uae" -}}
+  {{- $fields = "Gift and packaging:\nLogo and card language:\nGuests and spares:\nDelivery location, date and receiving hours:\nPlease confirm minimums, sample timing and the delivered total." -}}
+  {{- if eq .Lang "ar" }}{{ $fields = "الهدية والتغليف:\nالشعار ولغة البطاقة:\nعدد الضيوف والقطع الاحتياطية:\nمكان التسليم وتاريخه وساعات الاستلام:\nيرجى تأكيد الحد الأدنى وموعد العيّنة والإجمالي شاملاً التوصيل." }}{{ end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "vip-corporate-gifts-dubai" -}}
   {{- $fields = "Delegation visit\nOffice gifts (quantity):\nIndividual gifts (quantity):\nPreferred set and branding:\nVenue and delivery deadline:" -}}
   {{- if eq .Lang "ar" }}{{ $fields = "زيارة وفد\nعدد هدايا الجهات:\nعدد الهدايا الفردية:\nالطقم المطلوب وموضع الشعار:\nالموقع وآخر موعد للتسليم:" }}{{ end -}}

@@ -1,4 +1,10 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId "corporate-gift-rfq-template-uae" }}
+  {{ $css := resources.FromString "css/gift-rfq.css" (readFile "static/css/gift-rfq.css") | fingerprint }}
+  {{ $js := resources.FromString "js/gift-rfq.js" (readFile "static/js/gift-rfq.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}
 {{ if eq .Params.knowledgeId "corporate-gift-sets-dubai" }}
   {{ $css := resources.FromString "css/gift-sets.css" (readFile "static/css/gift-sets.css") | fingerprint }}
   {{ $js := resources.FromString "js/gift-sets.js" (readFile "static/js/gift-sets.js") | fingerprint }}
@@ -75,12 +81,17 @@
     {{ $quantities := cond (eq .Params.knowledgeId "corporate-gift-moq-calculator-uae") "#quantities" (printf "%s#quantities" (relLangURL "guides/corporate-gift-moq-calculator-uae/")) }}
     <a class="gk-read" href="{{ $quantities }}">{{ if eq $lang "ar" }}احسب الكميات وقارن الحد الأدنى للطلب{{ else }}Compare order minimums and calculate spare gifts{{ end }} ↓</a>
   {{ end }}
+  {{ if in (slice "corporate-gift-moq-calculator-uae" "corporate-gift-customisation" "corporate-gift-sets-dubai" "corporate-gift-selection") .Params.knowledgeId }}
+    <a class="gk-read" href="{{ "guides/corporate-gift-rfq-template-uae/" | relLangURL }}">{{ if eq $lang "ar" }}انسخ طلب عرض سعر بالعربية أو الإنجليزية{{ else }}Copy a supplier RFQ in English or Arabic{{ end }} ↗</a>
+  {{ end }}
   </header>
   {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-moq.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}{{ partial "gift-welcome.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "corporate-gift-sets-dubai" }}
     <div id="packing-list" tabindex="-1" style="scroll-margin-top:100px">{{ partial "gift-sets.html" . }}</div>
     {{ partial "gift-team.html" . }}
+  {{ else if eq .Params.knowledgeId "corporate-gift-rfq-template-uae" }}
+    {{ partial "gift-rfq.html" . }}
   {{ else if .Params.designs }}
     {{ partial "gift-oud.html" . }}
   {{ else }}

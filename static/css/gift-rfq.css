@@ -1,0 +1,16 @@
+.rfq{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);align-items:center;gap:5%;padding:clamp(18px,3vw,40px);background:#f4ede2;border-radius:14px;margin-block:22px 36px;color:#372622;scroll-margin-top:92px}
+.rfq h2{font-size:clamp(24px,3vw,34px);font-weight:500;margin:0 0 10px}
+.rfq a{color:#74303a;text-decoration:underline;text-underline-offset:.19em}
+.rfq p,.rfq figcaption,.rfq [role=status]{line-height:1.55;font-size:15px;margin:0 0 12px}
+.rfq figure{margin:0;max-width:345px;justify-self:center}
+.rfq svg{display:block;width:100%;height:auto}
+.rfq figcaption{text-align:center;max-width:34ch;margin:auto}
+.rfq-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px;border-block-start:1px solid #cdbba5;padding-block:10px}
+.rfq-line a{padding-block:10px;font-size:16px}
+.rfq-line a:first-child{margin-inline-end:auto;font-weight:600}
+.rfq-line button{font:inherit;font-size:16px;border:0;padding:.68rem 1rem;border-radius:8px;background:#73343b;color:#fff;min-height:44px;cursor:pointer}
+.rfq textarea{width:100%;font:inherit;padding:8px}
+.rfq-quote{display:inline-block;font-size:16px;line-height:1.6;padding-block:10px}
+.rfq :focus-visible{outline:3px solid #905312;outline-offset:3px}
+.rfq ~ .gk-reading h2{scroll-margin-top:94px}
+@media(max-width:800px){.rfq{grid-template-columns:1fr;gap:18px}.rfq figure{max-width:260px}.rfq-line a:first-child{width:100%;padding-block:4px}.rfq-line{gap:4px 22px}.rfq [role=status]{display:block;margin:0}}

@@ -1,12 +1,13 @@
 {
   "guide_hub": {
-    "updated_at": "2026-12-12T21:59:00+04:00",
+    "updated_at": "2026-12-13T00:25:00+04:00",
     "locales": {
       "en": {
         "title": "Plan your UAE corporate gift project",
         "description": "Start with your occasion, recipients, technology shortlist or custom design. Choose the MUSE buying guide that answers your next procurement decision.",
         "answer": "Start with the decision you need to make. An event date calls for a gifting calendar; a mixed recipient list calls for a selection guide. Compare product families before approving packaging, then use the customisation guide to agree the sample and handover plan.",
         "routes": [
+          {"id":"corporate-gift-rfq-template-uae","question":"How do I ask for comparable gift quotes?","text":"Use one request for all suppliers, in English or Arabic.","checks":["Specify the packed gift and the delivery window.","Ask for the total including all extra units."],"link":"Copy a supplier email or see the 150-guest example"},
           {"id":"corporate-gift-sets-dubai","question":"How many pieces do we need for a mix of gift sets?","text":"Compare desk, travel and host sets for one order.","checks":["Combine identical items.","Check a packed sample of each set."],"link":"Calculate pieces and download a packing list"},
           {"id":"vip-corporate-gifts-dubai","question":"What suits a visiting delegation in Dubai?","text":"Compare hospitality sets for a host and individual guests.","checks":["List the pieces in each box.","Print matching box and card labels."],"link":"Plan VIP gifts and handover"},
           {"id":"corporate-gift-moq-calculator-uae","question":"How many gifts must we actually order?","text":"Compare supplier minimums and carton sizes for the same group of recipients.","checks":["Separate planned spares from extra pieces.","Check the reduction needed to match the smaller order."],"link":"Compare gift order quantities"},
@@ -23,6 +24,7 @@
         "description": "ابدأ بالمناسبة أو المستلمين أو قائمة المنتجات التقنية أو التصميم الخاص، واختر دليل ميوز الذي يساعدك على اتخاذ قرار الشراء التالي.",
         "answer": "ابدأ بالقرار المطلوب الآن. إذا كان لديك موعد فعالية، فابدأ بتقويم الهدايا؛ وإذا اختلف المستلمون، فابدأ بدليل الاختيار. قارن فئات المنتجات قبل اعتماد التغليف، ثم استخدم دليل التخصيص للاتفاق على العينة وخطة التسليم.",
         "routes": [
+          {"id":"corporate-gift-rfq-template-uae","question":"كيف أطلب عروض أسعار يسهل مقارنتها؟","text":"أرسل طلباً موحّداً للمورّدين بالعربية أو الإنجليزية.","checks":["حدّد مواصفات الهدية المغلّفة وساعات الاستلام.","اطلب الإجمالي شاملاً القطع الإضافية."],"link":"انسخ الرسالة أو اطّلع على مثال 150 ضيفاً"},
           {"id":"corporate-gift-sets-dubai","question":"كم قطعة نحتاج لطلب أطقم هدايا متنوعة؟","text":"قارن أطقم المكتب والسفر والضيافة ضمن طلب واحد.","checks":["اجمع كميات القطع المتطابقة.","راجع عيّنة مغلّفة من كل طقم."],"link":"احسب القطع ونزّل قائمة التعبئة"},
           {"id":"vip-corporate-gifts-dubai","question":"كيف نختار هدايا لوفد يزور دبي؟","text":"قارن أطقم الضيافة المناسبة للمضيف والضيوف.","checks":["حدّد محتويات كل علبة.","اطبع ملصقات متطابقة للعلبة والبطاقة."],"link":"خطّط لهدايا كبار الشخصيات وتسليمها"},
           {"id":"corporate-gift-moq-calculator-uae","question":"كم هدية علينا طلبها فعلياً؟","text":"قارن الحد الأدنى للطلب وأحجام الكراتين للمستلمين أنفسهم عند مورّدين.","checks":["افصل الاحتياطي المخطط عن القطع الزائدة.","احسب التخفيض اللازم لمعادلة تكلفة الطلب الأصغر."],"link":"قارن كميات طلب الهدايا"},
@@ -118,6 +120,7 @@
     }
   },
   "guide_reading": {
+    "corporate-gift-rfq-template-uae": ["arabic-english-name-personalisation-gifts","anker-prime-power-bank-desktop-gifts","engineering-gifts-hoto-metal-keepsake"],
     "corporate-gift-sets-dubai": ["arabic-english-name-personalisation-gifts","anker-prime-power-bank-desktop-gifts","coffee-gifts-picopresso-timemore-qahwa"],
     "vip-corporate-gifts-dubai": ["coffee-gifts-picopresso-timemore-qahwa", "arabic-english-name-personalisation-gifts", "muse-architectural-oud-burner-gifts"],
     "corporate-gift-moq-calculator-uae": ["arabic-english-name-personalisation-gifts", "anker-prime-power-bank-desktop-gifts", "muse-architectural-oud-burner-gifts"],
@@ -129,6 +132,143 @@
     "uae-corporate-gifting-calendar": ["uae-flag-day-team-gifts", "al-sadu-weaving-gift-story", "eid-al-etihad-2026-october-gift-plan"]
   },
   "articles": [
+    {
+      "id": "corporate-gift-rfq-template-uae",
+      "kind": "guide",
+      "slug": "corporate-gift-rfq-template-uae",
+      "topic_key": "copyable-english-arabic-event-gift-supplier-rfq",
+      "date": "2026-12-13",
+      "published_at": "2026-12-13T00:25:00+04:00",
+      "image": "/images/corporate-gifts/v2/leather-folio.webp",
+      "imageWidth": 1200,
+      "imageHeight": 1200,
+      "imageFit": "contain",
+      "products": [
+        "leather-folio",
+        "anker-powerbank",
+        "oud-majlis"
+      ],
+      "locales": {
+        "en": {
+          "title": "Corporate gift RFQ template for UAE events",
+          "seoTitle": "Corporate Gift RFQ Template UAE | English & Arabic",
+          "description": "Copy a supplier email in English or Arabic. See how to request a delivered quote for 150 Dubai event gifts, including branding, samples, packing and delivery.",
+          "answer": "For comparable quotes, give every supplier the same gift specification, headcount, spare quantity, branding, packing instructions and delivery window. Ask for the total delivered cost and the number of gifts you must buy. Copy the blank request for quotation (RFQ) or start with the Dubai example below.",
+          "sections": [
+            {
+              "title": "Blank email to a supplier",
+              "paragraphs": [
+                "Subject: Quote for [quantity] corporate gifts in [city] by [date]",
+                "Hello,",
+                "Please quote for [number of recipients] people plus [spares] spare gifts for [occasion]. We need [item, model, colour and contents] with [logo placement and method], packed in [box and insert] with [card language and wording].",
+                "Please deliver [quantity per location] to [city, district and receiving point] on [date and receiving hours]. We need the gifts on site by then. Please confirm the sample date and the last date for artwork approval.",
+                "Please list the packed unit cost, minimum per design, carton quantity and total units billed. Show any separate sample, setup, delivery and tax charges, and the final delivered total. Give any alternatives as separate options.",
+                "Please reply by [date] and state how long your quote is valid. Thank you."
+              ]
+            },
+            {
+              "title": "Sample email for 150 gifts in Dubai",
+              "paragraphs": [
+                "Subject: Quote for 150 boxed A5 folios in Dubai",
+                "Hello,",
+                "Please quote for 150 event guests, one black A5 folio each, with no spares. We need one logo debossed on the front, one kraft box per folio and a single Arabic and English thank-you card in each box.",
+                "Please deliver all 150 boxes to one reception desk in Business Bay, Dubai, between 9 and 11 am on [date]. Please confirm when we can review a packed sample and when you need the approved artwork.",
+                "Please confirm the material, dimensions, order minimum and number of boxes per carton. If you need to supply more than 150, show the extra quantity separately. Please itemise the packed unit cost, sample, setup, delivery and applicable taxes, then give the total delivered cost.",
+                "Please reply by [date] with the quote validity period. Thank you."
+              ]
+            },
+            {
+              "title": "Which total should you compare?",
+              "paragraphs": [
+                "With full cartons of 12, you may have to buy 156 gifts for 150 guests. Ask whether the supplier can deliver 12 full cartons and six loose boxes. If they can, the order stays at 150. If they cannot, compare the cost of all 156 with the other supplier’s delivered total.",
+                "Use the [order quantity calculator](/guides/corporate-gift-moq-calculator-uae/#quantities) to check each offer. For a mixed order, send both suppliers the same [packing list](/guides/corporate-gift-sets-dubai/#packing-list)."
+              ]
+            },
+            {
+              "title": "What should you approve before the event?",
+              "paragraphs": [
+                "Check one [finished sample](/guides/corporate-gift-customisation/#sample-checklist) with the folio, printed card and closed box. If a courier arrives before the venue opens, a dispatch confirmation alone will not help the event team. Agree who can receive the cartons and when.",
+                "To request a MUSE proposal, choose a [gift for your guests](/guides/corporate-gift-selection/) and include the receiving window in your message."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "What does RFQ mean in corporate gifting?",
+              "a": "An RFQ is a request for quotation. It tells suppliers what to quote, how many units to include and where and when the finished gifts must arrive."
+            },
+            {
+              "q": "Should I include recipient names in the first request?",
+              "a": "For a first quote, give the number of unique names, the languages and the placement. Agree how the supplier will handle the name list before sending it."
+            },
+            {
+              "q": "Can I request a second gift option?",
+              "a": "Yes. Ask for a separate line for each alternative with the same quantities, branding, packaging and delivery conditions. This keeps the main offer comparable."
+            }
+          ],
+          "sources": []
+        },
+        "ar": {
+          "title": "نموذج طلب عرض سعر لهدايا الشركات في الإمارات",
+          "seoTitle": "نموذج طلب عرض سعر لهدايا الشركات بالعربية والإنجليزية",
+          "description": "انسخ رسالة طلب عرض سعر بالعربية أو الإنجليزية. يتضمن المثال 150 هدية لفعالية في دبي مع الشعار والعيّنة والتغليف والتوصيل.",
+          "answer": "للمقارنة بين عروض المورّدين، أرسل للجميع مواصفات الهدية نفسها وعدد المستلمين والهدايا الاحتياطية وتفاصيل الشعار والتغليف وموعد التسليم. اطلب إجمالي التكلفة حتى موقع التسليم وعدد القطع التي ستُحتسب عليك. انسخ النموذج الفارغ أو عدّل مثال دبي أدناه.",
+          "sections": [
+            {
+              "title": "رسالة جاهزة لتعبئة تفاصيل الطلب",
+              "paragraphs": [
+                "الموضوع: طلب عرض سعر لعدد [الكمية] من هدايا الشركات في [المدينة] بحلول [التاريخ]",
+                "السلام عليكم،",
+                "نرجو تقديم عرض سعر لهدايا بمناسبة [المناسبة] لعدد [عدد المستلمين] مع [عدد الهدايا الاحتياطية] إضافية. المطلوب [المنتج والطراز واللون والمحتويات] مع [موضع الشعار وطريقة تنفيذه] داخل [مواصفات العلبة والحشوة] وبطاقة [اللغة والنص].",
+                "نرجو تسليم [الكمية لكل موقع] إلى [المدينة والمنطقة ونقطة الاستلام] في [التاريخ وساعات الاستلام]. هذا موعد وصول الهدايا إلى الموقع. يرجى تحديد موعد عرض العيّنة وآخر موعد لاعتماد التصميم.",
+                "يرجى توضيح تكلفة القطعة المغلّفة والحد الأدنى لكل تصميم وعدد القطع في الكرتون والكمية المحتسبة. نرجو تفصيل أي رسوم منفصلة للعيّنة والتجهيز والتوصيل والضرائب وذكر الإجمالي شاملاً التسليم. يرجى إدراج البدائل كلٌّ على حدة.",
+                "نرجو الرد بحلول [التاريخ] مع تحديد مدة سريان العرض. وشكراً لكم."
+              ]
+            },
+            {
+              "title": "مثال لطلب 150 هدية لفعالية في دبي",
+              "paragraphs": [
+                "الموضوع: طلب عرض سعر لتوريد 150 حافظة مقاس A5 في علب فردية في دبي",
+                "السلام عليكم،",
+                "نرجو تقديم عرض سعر لفعالية يحضرها 150 ضيفاً، بواقع حافظة سوداء مقاس A5 لكل ضيف من دون قطع احتياطية. نحتاج إلى شعار واحد بالكبس الغائر على الواجهة وعلبة من ورق الكرافت لكل حافظة، مع بطاقة شكر واحدة بالعربية والإنجليزية داخل كل علبة.",
+                "نرجو تسليم العلب الـ150 دفعة واحدة إلى مكتب استقبال واحد في الخليج التجاري بدبي بين التاسعة والحادية عشرة صباحاً يوم [التاريخ]. متى يمكننا معاينة عيّنة مغلّفة؟ وما آخر موعد لاعتماد التصميم؟",
+                "يرجى تأكيد الخامة والأبعاد والحد الأدنى للطلب وعدد العلب في الكرتون. إذا لزم توريد أكثر من 150 قطعة، يرجى بيان الكمية الإضافية على حدة. نرجو تفصيل تكلفة القطعة المغلّفة والعيّنة والتجهيز والتوصيل والضرائب المطبّقة وذكر الإجمالي شاملاً التسليم.",
+                "نرجو الرد بحلول [التاريخ] مع تحديد مدة سريان العرض. وشكراً لكم."
+              ]
+            },
+            {
+              "title": "أيّ إجمالي تقارن بين العرضين؟",
+              "paragraphs": [
+                "إذا كان المورّد يبيع بكراتين كاملة من 12 قطعة، فقد تضطر لشراء 156 هدية لتغطية 150 ضيفاً. اسأله إن كان يقبل تسليم 12 كرتوناً كاملاً وست علب منفردة. عندها تبقى الكمية 150 هدية. إذا لم يقبل، فقارن تكلفة الـ156 هدية شاملة التوصيل بإجمالي عرض المورّد الآخر.",
+                "استخدم [حاسبة كميات الطلب](/ar/guides/corporate-gift-moq-calculator-uae/#quantities) لكل عرض. وإذا تنوّعت الأطقم، فأرسل للمورّدين [قائمة التعبئة نفسها](/ar/guides/corporate-gift-sets-dubai/#packing-list)."
+              ]
+            },
+            {
+              "title": "ما الذي تعتمده قبل الفعالية؟",
+              "paragraphs": [
+                "افحص [عيّنة نهائية](/ar/guides/corporate-gift-customisation/#sample-checklist) تضم الحافظة والبطاقة المطبوعة والعلبة المغلقة. قد يصل المندوب قبل فتح القاعة، لذا اتفق مع المورّد على من يستلم الكراتين ومتى يمكنه استلامها.",
+                "لطلب عرض من ميوز، اختر [هدية تناسب ضيوفك](/ar/guides/corporate-gift-selection/) وحدّد ساعات الاستلام في رسالتك."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "ماذا يعني الاختصار RFQ عند شراء هدايا الشركات؟",
+              "a": "هو طلب عرض سعر يحدّد للمورّد مواصفات الهدية والكمية ومكان وصول الهدايا الجاهزة وموعده."
+            },
+            {
+              "q": "هل أرسل أسماء المستلمين مع طلب عرض السعر الأول؟",
+              "a": "يكفي في البداية تحديد عدد الأسماء المختلفة واللغات وموضع كل اسم. اتفق مع المورّد على طريقة التعامل مع قائمة الأسماء قبل إرسالها."
+            },
+            {
+              "q": "هل يمكن طلب خيار ثانٍ للهدية؟",
+              "a": "نعم. اطلب إدراج كل بديل في بند منفصل مع تثبيت الكميات والشعار والتغليف وشروط التوصيل حتى تتمكّن من مقارنة العروض الأساسية."
+            }
+          ],
+          "sources": []
+        }
+      }
+    },
     {
       "id": "corporate-gift-sets-dubai",
       "kind": "guide",

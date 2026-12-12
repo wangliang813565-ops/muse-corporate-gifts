@@ -1,0 +1,39 @@
+{{ $ar := eq .Lang "ar" }}
+<section class="rfq" id="rfq" aria-labelledby="rfq-heading">
+ <div>
+  <h2 id="rfq-heading">{{ if $ar }}اختر الرسالة{{ else }}Choose your email{{ end }}</h2>
+  <p>{{ if $ar }}استبدل ما بين المعقوفين قبل الإرسال.{{ else }}Replace the details in brackets before sending.{{ end }}
+  {{ range .Translations }}<a lang="{{ .Lang }}" hreflang="{{ .Lang }}" href="{{ .RelPermalink }}#rfq">{{ if $ar }}English template{{ else }}النموذج العربي{{ end }} ↗</a>{{ end }}</p>
+  <div data-rfq-tools hidden>
+   {{ range $i,$key := slice "blank" "dubai" }}
+    <div class="rfq-line" data-email="{{ $key }}">
+     <a data-read href="#rfq">{{ if eq $i 0 }}{{ if $ar }}النموذج الفارغ{{ else }}Blank template{{ end }}{{ else }}{{ if $ar }}مثال 150 ضيفاً{{ else }}150 guests in Dubai{{ end }}{{ end }} ↓</a>
+     <button type="button">{{ if $ar }}نسخ النص{{ else }}Copy text{{ end }}</button>
+     <a data-file download="MUSE-RFQ-{{ $key }}-{{ $.Lang }}.txt">{{ if $ar }}تنزيل{{ else }}Save{{ end }} <bdi dir="ltr">.txt</bdi></a>
+    </div>
+   {{ end }}
+   <span role="status"></span>
+   <textarea hidden readonly rows="5" aria-label="{{ if $ar }}نص الرسالة{{ else }}Email text{{ end }}"></textarea>
+  </div>
+  <a class="rfq-quote" href="{{ partial "gift-whatsapp.html" . }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}اطلب عرض سعر من ميوز عبر واتساب{{ else }}Ask MUSE for a quote on WhatsApp{{ end }} ↗</a>
+ </div>
+ <figure>
+  <svg viewBox="0 0 292 154" role="img" aria-labelledby="rfq-alt" direction="ltr">
+   <title id="rfq-alt">{{ if $ar }}12 كرتوناً في كل منها 12 هدية وست هدايا منفردة، أي 150 هدية{{ else }}Twelve cartons of twelve gifts plus six individual gifts make 150{{ end }}</title>
+   <defs>
+    <g id="rfq-carton" stroke="#6a4832" stroke-width="1.3" stroke-linejoin="round">
+     <path fill="#ce955e" d="M0 6 14 0 28 6 28 21 14 28 0 21Z"/>
+     <path fill="#f8d9a8" d="M0 6 14 0 28 6 14 13Z"/>
+     <path fill="#b67947" d="M14 13 28 6 28 21 14 28Z"/>
+     <path d="M7 3 21 9.5V16" fill="none" stroke="#fffae7" stroke-width="3"/>
+    </g>
+    <g id="rfq-box"><rect width="21" height="20" rx="3" fill="#793a42"/><path d="M10.5 0V20M0 8H21" stroke="#ffe5a4" stroke-width="3"/></g>
+   </defs>
+   {{ range seq 0 11 }}<use href="#rfq-carton" x="{{ add 10 (mul 37 (mod . 4)) }}" y="{{ add 4 (mul 34 (div . 4)) }}"/>{{ end }}
+   <path d="M166 51h16m-8-8v16" stroke="#422b25" stroke-width="3"/>
+   {{ range seq 0 5 }}<use href="#rfq-box" x="{{ add 198 (mul 29 (mod . 3)) }}" y="{{ add 25 (mul 30 (div . 3)) }}"/>{{ end }}
+   <text x="146" y="138" text-anchor="middle" font-family="Georgia,serif" font-size="25" fill="#532d29">12 × 12 + 6 = 150</text>
+  </svg>
+  <figcaption>{{ if $ar }}هل يقبل المورّد تسليم ست علب منفردة؟ إذا اشترط كرتوناً كاملاً، يرتفع العدد إلى 156.{{ else }}Will the supplier split the last carton? A full one brings the order to 156.{{ end }}</figcaption>
+ </figure>
+</section>
