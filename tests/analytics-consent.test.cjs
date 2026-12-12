@@ -3,6 +3,11 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 const source = fs.readFileSync('static/js/analytics-consent.js', 'utf8');
+test('all catalogue entry scripts parse before launch', () => {
+  for (const file of fs.readdirSync('static/js').filter(name => name.endsWith('.js'))) {
+    new vm.Script(fs.readFileSync('static/js/' + file, 'utf8'), {filename:file});
+  }
+});
 function browser({host='gifts.aimuse.ae', choice=null, storageBlocked=false}={}) {
   const events={}, documentEvents={}, scripts=[], cookieWrites=[], stored=new Map();
   const key='muse-gifts-analytics-consent-v1';
@@ -187,4 +192,19 @@ test('gift sharing and recipient actions are anonymous and consent gated',()=>{
   const events=Array.from(b.context.dataLayer,a=>Array.from(a)).filter(a=>a[0]==='event');
   assert.deepEqual(events.map(e=>e[1]),['gift_item_link_copy','gift_share_handoff','gift_shared_add']);
   assert.doesNotMatch(JSON.stringify(events),/PRIVATE|#|@|picks=|anker|utm_/i);
+});
+test('a catalogue comparison is not a received share, even when analytics starts later',()=>{
+  const b=browser();
+  const doc=b.context.document;
+  const original=doc.querySelector;
+  let internal=true;
+  doc.querySelector=selector=>selector==='[data-shared-items] [data-shared-pick]' ? {} :
+    selector==='[data-shared-board][data-internal-comparison]' && internal ? {} : original(selector);
+  const count=()=>b.context.dataLayer.filter(x=>x[1]==='gift_shortlist_view').length;
+  b.buttons[0].click();
+  b.documentEvents['gift-shortlist-viewed']();
+  assert.equal(count(),0);
+  internal=false;
+  b.documentEvents['gift-shortlist-viewed']();
+  assert.equal(count(),1);
 });

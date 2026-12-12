@@ -40,6 +40,7 @@
   }
   function sharedView() {
     if (!loaded || sharedViewReported || !document.querySelector('[data-shared-items] [data-shared-pick]')) return;
+    if (document.querySelector('[data-shared-board][data-internal-comparison]')) return;
     sharedViewReported = true;
     catalogueEvent('gift_shortlist_view');
   }

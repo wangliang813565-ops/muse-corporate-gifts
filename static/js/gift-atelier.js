@@ -238,6 +238,10 @@
     if (fieldText('company')) fields.push([copy.companyLabel,fieldText('company')]);
     const lines = [copy.messageIntro,'',...fields.map(([label,value])=>`${label}: ${value}`),'',`${copy.selectedText}:`,selected.size ? [...selected.values()].map(p=>`• ${title(p)}`).join('\n') : copy.noProducts];
     if (fieldText('notes')) lines.push('',`${copy.notesText}: ${fieldText('notes')}`);
+    if (form.elements.discovery.value) {
+      const label = lang === 'ar' ? 'كيف عرفت ميوز' : 'How I found MUSE';
+      lines.push('', label + ': ' + fieldText('discovery'));
+    }
     lines.push('',`${copy.sourceText}: ${studio.dataset.source}`);
     const enquiryReference = document.documentElement.dataset.enquiryReference;
     if (enquiryReference) lines.push(`Ref: ${enquiryReference}`);
@@ -332,19 +336,48 @@
   }
   studio.querySelector('[data-copy-list]').addEventListener('click', () => copySelection(false));
   studio.querySelector('[data-copy-comparison]').addEventListener('click', () => copySelection(true));
+  // Each published comparison links back to real catalogue cards without JavaScript.
+  const readings = [...studio.querySelectorAll('a[data-compare-products]')].map(link => ({
+    fragment: link.id,
+    ids: link.dataset.compareProducts.split(','),
+    link
+  }));
+  const reading = studio.querySelector('[data-compare-reading]');
+  const originalHeading = document.getElementById('shared-heading').textContent;
   function showSharedGifts() {
     const hash = location.hash;
-    if (!hash.startsWith('#picks=')) return;
-    const raw = hash.slice(7);
+    const internal = readings.find(entry => '#' + entry.fragment === hash);
+    if (!internal && !hash.startsWith('#picks=')) return;
+    const raw = internal ? internal.ids.join(',') : hash.slice(7);
     const ids = raw.length <= 1200 && /^[a-z0-9-]+(?:,[a-z0-9-]+)*$/.test(raw)
       ? [...new Set(raw.split(','))] : [];
     const known = ids.filter(id => products.has(id));
     studio.insertBefore(sharedBoard, studio.querySelector('.vg-hero'));
     sharedItems.replaceChildren();
     sharedBoard.hidden = false;
+    sharedBoard.toggleAttribute('data-internal-comparison', Boolean(internal));
+    // Route the native fragment to the populated comparison instead of a closed details element.
+    for (const entry of readings) {
+      if (entry === internal) entry.link.removeAttribute('id');
+      else entry.link.id = entry.fragment;
+    }
+    sharedBoard.id = internal?.fragment || 'gift-options';
+    const match = internal || (known.length === ids.length && readings.find(entry =>
+      entry.ids.length === known.length && entry.ids.every(id => known.includes(id))));
+    const heading = document.getElementById('shared-heading');
+    heading.textContent = internal ? internal.link.textContent.replace(/\s*↗$/, '') : originalHeading;
+    reading.replaceChildren();
+    reading.hidden = !match;
+    if (match) {
+      const link = document.createElement('a');
+      link.className = 'vg-link';
+      link.href = match.link.href;
+      link.textContent = internal ? (lang === 'ar' ? 'اقرأ المقارنة الكاملة ↗' : 'Read the full comparison ↗') : match.link.textContent;
+      reading.append(link);
+    }
     studio.querySelector('[data-shared-intro]').hidden = !known.length;
     studio.querySelector('[data-shared-missing]').hidden = known.length > 0 && known.length === ids.length;
-    if (languageSwitch) languageSwitch.href = switchHome + (known.length ? shareHash(known) : '');
+    if (languageSwitch) languageSwitch.href = switchHome + (internal ? hash : known.length ? shareHash(known) : '');
     for (const id of known) {
       const p = products.get(id);
       const row = document.createElement('article');
@@ -363,16 +396,16 @@
       pick.type = 'button'; pick.className = 'vg-shared-action'; pick.dataset.sharedPick = id;
       pick.addEventListener('click', () => {
         toggleProduct(id);
-        if (selected.has(id)) document.dispatchEvent(new CustomEvent('gift-shared-pick-added'));
+        if (!internal && selected.has(id)) document.dispatchEvent(new CustomEvent('gift-shared-pick-added'));
       });
       body.append(heading, note, pick);
       row.append(img, body); sharedItems.append(row);
     }
     updateSelection();
-    if (known.length) document.dispatchEvent(new CustomEvent('gift-shortlist-viewed'));
+    if (!internal && known.length) document.dispatchEvent(new CustomEvent('gift-shortlist-viewed'));
   }
   window.addEventListener('hashchange', () => {
-    if (location.hash.startsWith('#picks=')) {
+    if (location.hash.startsWith('#picks=') || readings.some(entry => '#' + entry.fragment === location.hash)) {
       showSharedGifts();
       document.getElementById('shared-heading').focus();
     }

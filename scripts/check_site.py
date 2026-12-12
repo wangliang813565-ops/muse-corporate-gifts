@@ -242,6 +242,8 @@ try:
     for lang, pages in data.get("company_pages", {}).items():
         for name, link in pages.items():
             require(link in short and link in full and link.removeprefix(CANONICAL) in known_paths, lang + name + ': company index consistency')
+    comparisons = json.loads((ROOT / "data/gift_comparisons.json").read_text(encoding="utf-8"))
+    require(set(comparisons).issubset({a["id"] for a in data["articles"]}), "Missing comparison article")
     for a in data["articles"]:
         for l, v in a["translations"].items():
             require(v["url"] in short and v["url"] in full and v["answer"] in full, a["id"] + ": index synchronisation")
@@ -249,6 +251,18 @@ try:
             require(article_path in known_paths, a["id"] + ": article missing from sitemap")
             if article_path in sampled:
                 page = html(article_path)
+                if a["id"] in comparisons:
+                    home = "ar/" if l == "ar" else ""
+                    route = "compare-" + a["id"]
+                    trigger = page.select_one("[data-open-comparison]")
+                    require(trigger and trigger.get("href") == "/" + home + "#" + route, article_path + ": comparison destination")
+                    target = html(home).find(id=route)
+                    ids = [link["href"].split("#gift-")[-1] for link in page.select(".gk-product-grid article a[href]")]
+                    require(len(ids) >= 2 and len(ids) == len(set(ids)), article_path + ": comparison options")
+                    require(target and target.get("data-compare-products") == ",".join(ids), article_path + ": comparison order")
+                    for pid in ids:
+                        card = html(home).find(id="gift-" + pid)
+                        require(card and card.find("a", href="/" + article_path), article_path + ": missing comparison on " + pid)
                 if a["id"] == "corporate-gift-customisation":
                     sheet = v["sample_review"]
                     box = page.select_one("#sample-checklist")

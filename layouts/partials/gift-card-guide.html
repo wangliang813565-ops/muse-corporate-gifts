@@ -13,4 +13,12 @@
   {{ else }}
     <a href="{{ "guides/corporate-gift-selection/" | relLangURL }}">{{ $ui.selectionGuide }} ↗</a>
   {{ end }}
+  {{ range $slug, $labels := hugo.Data.gift_comparisons }}
+    {{ $article := $.site.GetPage (printf "blog/%s" $slug) }}
+    {{ if not $article }}{{ errorf "Missing %s comparison: %s" $lang $slug }}{{ end }}
+    {{ $ids := $article.Params.products }}
+    {{ if in $ids $p.id }}
+      <a href="{{ $article.RelPermalink }}"{{ if eq (index $ids 0) $p.id }} id="compare-{{ $slug }}" data-compare-products="{{ delimit $ids "," }}"{{ end }}>{{ index $labels $lang }} ↗</a>
+    {{ end }}
+  {{ end }}
 </details>

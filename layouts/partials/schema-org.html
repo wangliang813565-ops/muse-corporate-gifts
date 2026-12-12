@@ -19,6 +19,16 @@
   {{ if eq .Section "blog" }}{{ $article = merge $article (dict "@type" "BlogPosting" "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ else if not .Date.IsZero }}{{ $article = merge $article (dict "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00")) }}{{ end }}
   {{ $crumb := dict "@type" "BreadcrumbList" "itemListElement" (slice (dict "@type" "ListItem" "position" 1 "name" "MUSE" "item" .Site.Home.Permalink) (dict "@type" "ListItem" "position" 2 "name" .Parent.Title "item" .Parent.Permalink) (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink)) }}
   {{ $article = merge $article (dict "abstract" .Params.answer) }}
+  {{ if index hugo.Data.gift_comparisons .Params.knowledgeId }}
+    {{ $options := slice }}
+    {{ range $idx, $id := .Params.products }}
+      {{ $matches := where hugo.Data.corporate_gifts_v2.products "id" $id }}
+      {{ if ne (len $matches) 1 }}{{ errorf "Unknown comparison item %s" $id }}{{ end }}
+      {{ $p := index $matches 0 }}
+      {{ $options = $options | append (dict "@type" "ListItem" "position" (add $idx 1) "name" (printf "%s — %s" $p.brand (index $p.title $.Lang)) "url" (printf "%s#gift-%s" $.Site.Home.Permalink $id)) }}
+    {{ end }}
+    {{ $article = merge $article (dict "about" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $options) "itemListElement" $options)) }}
+  {{ end }}
   {{ $page = merge $page (dict "mainEntity" (dict "@id" (printf "%s#article" .Permalink))) }}
   {{ $graph = slice $org $site $page $article $crumb }}
 {{ end }}
