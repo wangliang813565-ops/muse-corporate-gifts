@@ -2,4 +2,8 @@
 {{- if eq .Lang "ar" }}{{ $intro = "مرحباً ميوز، أودّ طلب عرض سعر لهدايا الشركات." }}{{ end -}}
 {{- $fields := "Gift or occasion:\nQuantity:\nDelivery city and date:" -}}
 {{- if eq .Lang "ar" }}{{ $fields = "الهدية أو المناسبة:\nالكمية:\nمدينة التسليم وموعده:" }}{{ end -}}
+{{- if eq .Params.knowledgeId "vip-corporate-gifts-dubai" -}}
+  {{- $fields = "Delegation visit\nOffice gifts (quantity):\nIndividual gifts (quantity):\nPreferred set and branding:\nVenue and delivery deadline:" -}}
+  {{- if eq .Lang "ar" }}{{ $fields = "زيارة وفد\nعدد هدايا الجهات:\nعدد الهدايا الفردية:\nالطقم المطلوب وموضع الشعار:\nالموقع وآخر موعد للتسليم:" }}{{ end -}}
+{{- end -}}
 {{- return (printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (printf "%s\n%s\n%s" $intro $fields .Permalink | urlquery)) -}}

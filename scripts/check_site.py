@@ -354,6 +354,15 @@ try:
                     for pid in ids:
                         card = html(home).find(id="gift-" + pid)
                         require(card and card.find("a", href="/" + article_path), article_path + ": missing comparison on " + pid)
+                if a["id"] == "vip-corporate-gifts-dubai":
+                    sheet = page.select_one("#handover")
+                    require(sheet and len(sheet.select("[data-batch] option")) == 26 and
+                            len(sheet.select("[data-count] option")) == 8, article_path + ": VIP batch controls")
+                    require([[c.get_text(strip=True) for c in row.select("[data-code]")] for row in sheet.select("tbody tr")]
+                            == [[f"A{i:02d}"] * 3 for i in range(1, 9)], article_path + ": gift label pairs")
+                    for selector, attr in (('script[src*="gift-handover."]', 'src'), ('link[href*="gift-handover."]', 'href')):
+                        asset = urlsplit(urljoin(CANONICAL, page.select_one(selector)[attr]))
+                        require(asset.netloc == "gifts.aimuse.ae" and sha256(get(asset.path)).hexdigest() == asset.path.split(".")[-2], "handover asset mismatch")
                 if a["id"] == "employee-welcome-kits-dubai-uae":
                     planner = page.select_one("#kit-planner")
                     require(planner and planner["data-source"] == v["url"] + "#kit-planner" and len(planner.select("option")) == 7, article_path + ": kit planner")

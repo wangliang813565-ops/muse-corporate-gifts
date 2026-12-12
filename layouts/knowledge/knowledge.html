@@ -1,4 +1,10 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId "vip-corporate-gifts-dubai" }}
+  {{ $css := resources.FromString "css/gift-handover.css" (readFile "static/css/gift-handover.css") | fingerprint }}
+  {{ $js := resources.FromString "js/gift-handover.js" (readFile "static/js/gift-handover.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}
 {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}
   {{ $style := resources.FromString "css/gift-moq.css" (readFile "static/css/gift-moq.css") | fingerprint }}
   {{ $script := resources.FromString "js/gift-moq.js" (readFile "static/js/gift-moq.js") | fingerprint }}
@@ -37,6 +43,9 @@
   {{ if index hugo.Data.gift_comparisons .Params.knowledgeId }}
     <a class="gk-read" data-open-comparison href="{{ $home }}#compare-{{ .Params.knowledgeId }}">{{ if eq $lang "ar" }}قارن الهدايا وأضف ما يناسبك إلى قائمتك{{ else }}Compare these gifts and build a shortlist{{ end }} ↗</a>
   {{ end }}
+  {{ if eq .Params.knowledgeId "vip-corporate-gifts-dubai" }}
+    <a class="gk-read" href="#handover">{{ if eq $lang "ar" }}اطبع كشف التسليم وملصقات العلب والبطاقات{{ else }}Print the handover sheet and matching labels{{ end }} ↓</a>
+  {{ end }}
   {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}
     <a class="gk-read" href="#kit-planner">{{ if eq $lang "ar" }}احسب الكميات ونزّل كشف التعبئة{{ else }}Calculate quantities and download a packing list{{ end }} ↓</a>
   {{ else if in (slice "arabic-english-name-personalisation-gifts" "corporate-gift-selection" "anker-prime-power-bank-desktop-gifts") .Params.knowledgeId }}
@@ -67,6 +76,10 @@
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
   {{ if eq .Params.knowledgeId hugo.Data.gift_greetings.guide }}{{ partial "gift-greetings.html" . }}{{ end }}
+  {{ if eq .Params.knowledgeId "vip-corporate-gifts-dubai" }}{{ partial "gift-handover.html" . }}
+  {{ else if in (slice "coffee-gifts-picopresso-timemore-qahwa" "arabic-english-name-personalisation-gifts" "corporate-gift-selection" "ramadan-eid-corporate-gifts" "muse-architectural-oud-burner-gifts") .Params.knowledgeId }}
+    <p><a class="gk-read" href="{{ "guides/vip-corporate-gifts-dubai/" | relLangURL }}#handover">{{ if eq $lang "ar" }}لزيارات الوفود، اطبع كشف تسليم الهدايا وملصقات العلب والبطاقات باللغتين{{ else }}Hosting a delegation? Print bilingual gift labels and a handover sheet{{ end }} ↗</a></p>
+  {{ end }}
   {{ if eq .Params.knowledgeId $review.guide }}{{ partial "gift-review.html" . }}{{ end }}
   {{ if not .Params.designs }}
   <section class="gk-products"><h2>{{ if eq $lang "ar" }}هدايا ترتبط بهذه الفكرة{{ else }}Gifts for this direction{{ end }}</h2><div class="gk-product-grid">{{ range .Params.products }}{{ $pid := . }}{{ range where hugo.Data.corporate_gifts_v2.products "id" $pid }}

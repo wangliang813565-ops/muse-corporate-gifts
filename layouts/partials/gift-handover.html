@@ -1,0 +1,30 @@
+{{ $ar := eq .Lang "ar" }}
+<section id="handover" aria-labelledby="handover-title">
+  <div class="vh-panel">
+    <h2 id="handover-title">{{ if $ar }}كشف تسليم هدايا الوفود وملصقات للطباعة{{ else }}Delegation gift register and printable labels{{ end }}</h2>
+    <p>{{ if $ar }}خصّص لكل ورقة حرفًا مختلفًا. اختر عدد الهدايا ثم اطبع على ورقة A4 بالعرض. احتفظ بالجزء المتصل من الكشف واقصص الملصقات على طول الخطوط المتقطعة. لا حاجة لإدخال أسماء.{{ else }}Choose a different letter for each sheet. Select the gift count, then print on A4 landscape. Keep the register intact and cut out the two labels per row along the dashed lines. No names are needed.{{ end }}</p>
+    <div class="vh-controls" hidden>
+      <label>{{ if $ar }}رمز الورقة{{ else }}Sheet letter{{ end }}<select data-batch dir="ltr">{{ range split "ABCDEFGHIJKLMNOPQRSTUVWXYZ" "" }}<option>{{ . }}</option>{{ end }}</select></label>
+      <label>{{ if $ar }}عدد الهدايا{{ else }}Gifts on this sheet{{ end }}<select data-count>{{ range seq 8 }}<option{{ if eq . 8 }} selected{{ end }}>{{ . }}</option>{{ end }}</select></label>
+      <button type="button" data-print>{{ if $ar }}اطبع أو احفظ بصيغة PDF{{ else }}Print or save PDF{{ end }}</button>
+    </div>
+    <p class="vh-summary" aria-live="polite"><bdi data-range>A01 – A08</bdi> · {{ if $ar }}لكل هدية ملصق للعلبة وآخر للبطاقة{{ else }}One box label and one card label per gift{{ end }}</p>
+  </div>
+  <div class="vh-sheet" dir="ltr">
+    <div class="vh-title"><img src="/images/brand/muse-logo-96.webp" width="48" height="48" alt="MUSE"><strong lang="en">VIP gift handover</strong><strong lang="ar" dir="rtl">تسليم هدايا كبار الشخصيات</strong></div>
+    <div class="vh-fields"><span>Event / <bdi lang="ar">الفعالية</bdi></span><span>Date / <bdi lang="ar">التاريخ</bdi></span></div>
+    <table aria-labelledby="handover-title">
+      <thead><tr>{{ range slice (slice "Code" "الرمز") (slice "Packed" "تم التغليف") (slice "Matched" "تمت المطابقة") (slice "Given" "تم التسليم") (slice "Returned" "أُعيدت") (slice "Box label" "ملصق العلبة") (slice "Card label" "ملصق البطاقة") }}<th scope="col"><span lang="en">{{ index . 0 }}</span><bdi lang="ar">{{ index . 1 }}</bdi></th>{{ end }}</tr></thead>
+      <tbody>{{ range seq 8 }}
+        <tr>
+          <th scope="row" data-code>A0{{ . }}</th>
+          {{ range seq 4 }}<td><span class="vh-check"></span></td>{{ end }}
+          <td><strong data-code>A0{{ . }}</strong><small>Box · <bdi lang="ar">علبة</bdi></small></td>
+          <td><strong data-code>A0{{ . }}</strong><small>Card · <bdi lang="ar">بطاقة</bdi></small></td>
+        </tr>
+      {{ end }}</tbody>
+    </table>
+    <div class="vh-notes"><span lang="en">Match both labels before handover. Use each code once.</span><span lang="ar" dir="rtl">طابق الملصقين قبل التسليم. استخدم كل رمز مرة واحدة.</span></div>
+    <span class="vh-source">gifts.aimuse.ae/guides/vip-corporate-gifts-dubai/</span>
+  </div>
+</section>
