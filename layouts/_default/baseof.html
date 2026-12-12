@@ -26,14 +26,20 @@
   <meta property="og:url" content="{{ .Permalink }}">
   <meta property="og:site_name" content="MUSE Corporate Gifts Dubai">
   <meta property="og:type" content="{{ if and .IsPage (eq .Section "blog") }}article{{ else }}website{{ end }}">
-  <meta property="og:image" content="{{ .Params.image | default "/images/corporate-gifts/v2/hero-v2.webp" | absURL }}">
+  {{ $photo := .Params.image | default "/images/corporate-gifts/v2/hero-v2.webp" }}
+  {{ $size := images.Config (printf "static/%s" (strings.TrimPrefix "/" $photo)) }}
+  <meta property="og:image" content="{{ $photo | absURL }}">
   <meta property="og:locale" content="{{ if eq .Lang "ar" }}ar_AE{{ else }}en_AE{{ end }}">
   {{ range .Translations }}<meta property="og:locale:alternate" content="{{ if eq .Lang "ar" }}ar_AE{{ else }}en_AE{{ end }}">
   {{ end }}
   {{/* QW2: og:image dimensions + alt + twitter:card=summary_large_image */}}
-  <meta property="og:image:width" content="{{ .Params.imageWidth | default 1200 }}">
-  <meta property="og:image:height" content="{{ .Params.imageHeight | default 630 }}">
+  <meta property="og:image:width" content="{{ $size.Width }}">
+  <meta property="og:image:height" content="{{ $size.Height }}">
   <meta property="og:image:alt" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  <meta name="twitter:title" content="{{ .Title }}">
+  <meta name="twitter:description" content="{{ .Description | default .Site.Params.description }}">
+  <meta name="twitter:image" content="{{ $photo | absURL }}">
+  <meta name="twitter:image:alt" content="{{ .Description | default .Site.Params.description }}">
   <meta name="twitter:card" content="summary_large_image">
 
   {{ partial "schema-org.html" . }}
@@ -538,6 +544,7 @@
     <p>&copy; {{ now.Year }} {{ .Site.Params.company }}. Dubai, UAE.</p>
     <p>
       <a href="{{ partial "gift-whatsapp.html" . }}">WhatsApp</a> &middot;
+      <a href="https://www.facebook.com/profile.php?id=61587038683351">Facebook</a> &middot;
       <a href="https://instagram.com/musetrendytoy">Instagram</a> &middot;
       <a href="mailto:{{ .Site.Params.email }}">Email</a>
     </p>

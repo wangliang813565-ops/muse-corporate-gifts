@@ -28,6 +28,13 @@
       }
     }
   },
+  "guide_reading": {
+    "corporate-gift-customisation": ["arabic-english-name-personalisation-gifts", "engineering-gifts-hoto-metal-keepsake", "muse-architectural-oud-burner-gifts"],
+    "premium-technology-gifts": ["dji-mobile-pocket-creator-gifts", "anker-prime-power-bank-desktop-gifts", "headphone-gifts-openfit2-space-one-pro"],
+    "corporate-gift-selection": ["laifen-wave-p3-pro-corporate-gifts", "eketop-giiker-desk-gift-comparison", "engineering-gifts-hoto-metal-keepsake"],
+    "ramadan-eid-corporate-gifts": ["coffee-gifts-picopresso-timemore-qahwa", "muse-architectural-oud-burner-gifts", "al-sadu-weaving-gift-story"],
+    "uae-corporate-gifting-calendar": ["uae-flag-day-team-gifts", "al-sadu-weaving-gift-story", "eid-al-etihad-2026-october-gift-plan"]
+  },
   "articles": [
     {
       "id": "corporate-gift-customisation",

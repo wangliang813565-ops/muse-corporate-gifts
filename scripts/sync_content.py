@@ -28,6 +28,7 @@ def url(lang, section, slug=""):
 def synchronise():
     knowledge = read("gift_knowledge.json")
     articles = knowledge["articles"]
+    guide_ids = {a["id"] for a in articles if a["kind"] == "guide"}
     catalogue = read("corporate_gifts_v2.json")
     products = catalogue["products"]
     occasions = read("gift_occasions.json")["guides"]
@@ -104,7 +105,6 @@ def synchronise():
                 "translationKey": "section-" + section, "type": "knowledge", "layout": "list", "image": "/images/corporate-gifts/v2/presentation-detail.webp"}
             if section == "guides":
                 hub = knowledge["guide_hub"]["locales"][lang]
-                guide_ids = {a["id"] for a in articles if a["kind"] == "guide"}
                 assert {r["id"] for r in hub["routes"]} == guide_ids, "Guide hub must cover the existing guides"
                 assert len(hub["routes"]) == len(guide_ids), "Duplicate guide hub route"
                 fields.update(title=hub["title"], description=hub["description"], answer=hub["answer"],
@@ -118,8 +118,14 @@ def synchronise():
     structured["company_pages"] = {l: {"about": url(l, "about"), "privacy": url(l, "privacy")} for l in ("en", "ar")}
     structured["guide_hub"] = {l: {**knowledge["guide_hub"]["locales"][l], "url": url(l, "guides")} for l in ("en", "ar")}
     structured["capabilities"] = {l: {"description": catalogue["ui"][l]["craftText"], "routes": catalogue["ui"][l]["craftSteps"], "url": url(l, "guides", "corporate-gift-customisation")} for l in ("en", "ar")}
+    reading = knowledge.get("guide_reading", {})
+    blogs = {a["slug"] for a in articles if a["kind"] == "blog"}
+    for guide, slugs in reading.items():
+        if guide not in guide_ids or len(slugs) != 3 or len(set(slugs)) != 3 or not set(slugs) <= blogs:
+            raise ValueError(f"Invalid buyer reading for {guide}")
     structured["articles"] = [{"id": a["id"], "topic_key": a["topic_key"], "kind": a["kind"],
         "date": a.get("date"), "updated_at": a.get("updated_at"), "products": a["products"], "translations": {l: {"url": url(l, "blog" if a["kind"] == "blog" else "guides", a["slug"]),
+        **({"related_articles": [url(l, "blog", slug) for slug in reading[a["id"]]]} if a["id"] in reading else {}),
         "title": a["locales"][l]["title"], "answer": a["locales"][l]["answer"], "sections": a["locales"][l]["sections"],
         "faq": a["locales"][l]["faq"], "sources": a["locales"][l].get("sources", [])} for l in ("en", "ar")}} for a in articles]
     (ROOT / "static/gift-guide.json").write_text(json.dumps(structured, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

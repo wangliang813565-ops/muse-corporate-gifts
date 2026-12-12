@@ -2,6 +2,16 @@
 {{ $related := slice }}{{ $seen := slice .RelPermalink }}
 {{ $corePath := "guides/corporate-gift-customisation" }}
 {{ if eq .Params.knowledgeId "corporate-gift-customisation" }}{{ $corePath = "guides/uae-corporate-gifting-calendar" }}{{ end }}
+{{ $reading := index hugo.Data.gift_knowledge.guide_reading .Params.knowledgeId }}
+{{ if $reading }}
+  {{ range $slug := $reading }}
+    {{ with $.Site.GetPage (printf "blog/%s" $slug) }}
+      {{ $related = $related | append . }}
+    {{ else }}
+      {{ errorf "Missing buyer reading %s for %s" $slug $.RelPermalink }}
+    {{ end }}
+  {{ end }}
+{{ else }}
 {{ with .Site.GetPage $corePath }}{{ $related = $related | append . }}{{ $seen = $seen | append .RelPermalink }}{{ end }}
 {{ range (where .Site.RegularPages "Type" "knowledge").ByDate.Reverse }}
   {{ if and (lt (len $related) 3) (not (in $seen .RelPermalink)) (gt (len (intersect $.Params.products .Params.products)) 0) }}
@@ -11,4 +21,7 @@
 {{ range where .Site.RegularPages "Section" "guides" }}
   {{ if and (lt (len $related) 3) (not (in $seen .RelPermalink)) }}{{ $related = $related | append . }}{{ $seen = $seen | append .RelPermalink }}{{ end }}
 {{ end }}
-<section class="gk-related"><h2>{{ if eq .Lang "ar" }}تابع التخطيط لهديتك{{ else }}Continue planning your gift{{ end }}</h2><div class="gk-grid">{{ range $related }}{{ partial "knowledge-card.html" . }}{{ end }}</div></section>
+{{ end }}
+<section class="gk-related"><h2>{{ if eq .Lang "ar" }}تابع التخطيط لهديتك{{ else }}Continue planning your gift{{ end }}</h2><div class="gk-grid">{{ range $related }}{{ partial "knowledge-card.html" . }}{{ end }}</div>
+{{ if $reading }}{{ with .Site.GetPage $corePath }}<p><a class="gk-read" href="{{ .RelPermalink }}">{{ .Title }} ↗</a></p>{{ end }}{{ end }}
+</section>

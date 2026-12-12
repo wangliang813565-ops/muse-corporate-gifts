@@ -1,5 +1,8 @@
 """Check the real generated or published pages; no ranking/citation claims."""
 import argparse
+from hashlib import sha256
+from io import BytesIO
+from PIL import Image
 import concurrent.futures
 import json
 import re
@@ -69,6 +72,11 @@ def prefetch(pool, paths):
         try: future.result()
         except Exception as exc: raise RuntimeError(f"/{p}: {exc}") from exc
 
+@lru_cache(maxsize=None)
+def image_size(path):
+    with Image.open(BytesIO(get(path))) as img:
+        return img.size
+
 def inspect(path):
     raw = get(path).decode("utf-8")
     soup = html(path)
@@ -83,6 +91,14 @@ def inspect(path):
     for key in ("og:title", "og:description", "og:image", "og:locale", "og:url"):
         require(len(soup.select(f'meta[property="{key}"]')) == 1, path + ": duplicate/missing " + key)
     require(len(soup.select('meta[name="twitter:card"]')) == 1, path + ": twitter card")
+    preview = soup.select_one('meta[property="og:image"]')["content"]
+    require(preview.startswith(CANONICAL + "images/"), path + ": preview host")
+    actual = image_size(urlsplit(preview).path.lstrip("/"))
+    declared = tuple(int(soup.select_one(f'meta[property="og:image:{axis}"]')["content"]) for axis in ("width","height"))
+    require(declared == actual, path + ": preview size")
+    for field in ("title","description","image","image:alt"):
+        values = soup.select(f'meta[name="twitter:{field}"]')
+        require(len(values) == 1 and values[0]["content"] == soup.select_one(f'meta[property="og:{field}"]')["content"], path + ": preview " + field)
     links = {l.get("hreflang"): l["href"] for l in soup.select('link[rel="alternate"][hreflang]')}
     enpath = path.removeprefix("ar/")
     require(links == {"en": CANONICAL + enpath, "ar": CANONICAL + "ar/" + enpath, "x-default": CANONICAL + enpath}, path + ": translation mapping")
@@ -94,7 +110,9 @@ def inspect(path):
     for node in soup.select('script[type="application/ld+json"]'):
         data = json.loads(node.string or node.get_text())
         graphs += data.get("@graph", [data])
-    require(any(g.get("@type") == "Organization" for g in graphs), path + ": organization")
+    org = next((g for g in graphs if g.get("@type") == "Organization"), {})
+    for profile in ("https://www.facebook.com/profile.php?id=61587038683351", "https://instagram.com/musetrendytoy"):
+        require(profile in org.get("sameAs", []) and soup.select_one(f'footer a[href="{profile}"]'), path + ": public profile " + profile)
     require(any(g.get("@type") in ("WebPage", "AboutPage") for g in graphs), path + ": WebPage")
     lang = "ar" if path.startswith("ar/") else "en"
     require(soup.select_one('meta[property="og:locale:alternate"]')["content"] == ("en_AE" if lang == "ar" else "ar_AE"), path + ": alternate locale")
@@ -164,7 +182,12 @@ def inspect(path):
         require(img.has_attr("alt"), path + ": missing image alt")
         target = urlsplit(urljoin(CANONICAL + path, img["src"]))
         if target.netloc == "gifts.aimuse.ae": get(target.path)
-    checks.append({"path": path, "title": soup.title.get_text(), "schema_types": [g.get("@type") for g in graphs], "bytes": len(raw.encode()), "answer_present": bool(soup.select_one(".gk-answer"))})
+    # Only buyer-facing changes trigger search updates. Navigation and tracking scripts do not.
+    content = [soup.title.get_text(strip=True), soup.select_one('meta[name="description"]')["content"],
+               " ".join(soup.main.stripped_strings),
+               [(node.get("href"), node.get("src"), node.get("alt")) for node in soup.main.select("a[href], img[src]")]]
+    checks.append({"path": path, "sha256": sha256(get(path)).hexdigest(),
+                   "content_sha256": sha256(json.dumps(content, ensure_ascii=False).encode()).hexdigest(), "title": soup.title.get_text(), "schema_types": [g.get("@type") for g in graphs], "bytes": len(raw.encode()), "answer_present": bool(soup.select_one(".gk-answer"))})
 
 
 result = {"time_utc": datetime.now(timezone.utc).isoformat(), "mode": "live" if args.live else "build", "base": CANONICAL,
@@ -226,6 +249,9 @@ try:
             require(article_path in known_paths, a["id"] + ": article missing from sitemap")
             if article_path in sampled:
                 page = html(article_path)
+                if a["kind"] == "guide":
+                    related = [urljoin(CANONICAL, n["href"]) for n in page.select(".gk-related .gk-card > a[href]")]
+                    require(len(set(related)) == 3 and related == v.get("related_articles"), article_path + ": guide reading mismatch")
                 answer = page.select_one(".gk-answer")
                 require(answer and answer.get_text(strip=True) == v["answer"], a["id"] + ": live answer mismatch")
     source_products = json.loads((ROOT / "data/corporate_gifts_v2.json").read_text(encoding="utf-8"))["products"]

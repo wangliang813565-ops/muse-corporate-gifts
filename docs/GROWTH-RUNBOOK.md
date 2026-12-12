@@ -4,7 +4,15 @@ Owner: this Codex chat. Business timezone: Asia/Dubai. Daily slot: 08:00 local.
 Production: https://gifts.aimuse.ae/ and /ar/. Authoritative repository:
 https://github.com/wangliang813565-ops/muse-corporate-gifts (main).
 Local root: C:/dev/geo-upgrade-20260929/muse-corporate-gifts.
-Only this gift site is within the daily publishing scope. Keep toys.aimuse.ae pages intact.
+This runbook covers the Gifts part of the existing dual-site muse-geo task. Use the separate Toys release procedure for Toys.
+
+### Reading routes and change notifications
+
+Use guide_reading in data/gift_knowledge.json to match each guide to three distinct relevant blog slugs. When creating a post, give it a genuine path from an appropriate guide or existing article. Preserve the displaced article's discovery route. The published gift-guide.json and both language versions must agree. A past seasonal example must be dated.
+
+For every production build, run `python scripts/indexnow.py prepare --build <audited-public-root>` before copying the entire Hugo output to staging. This reuses the existing site proof with state outside the release in C:/dev/geo-upgrade-20260929/muse-corporate-gifts/output/indexnow-gifts. Do not initialize again, upload state, commit the proof, or log its path. If state is missing restore the existing local backup. Do not point the Vercel CLI at the repository.
+
+After verifying the deployment, run `python scripts/indexnow.py submit --local <build-audit.json> --live <fresh-https-audit.json>` to inspect the delta. Add `--send` only for the verified release. Both reports come from scripts/check_site.py. The live report expires after 15 minutes. Compare all pages and notify only new or changed buyer content. No scheduled resubmissions. Save the receipt outside the upload. HTTP 200 means received, 202 awaits key verification. Neither proves indexing. On timeout inspect pending.json and receipts before resolving, never retry blindly. Record removals separately for verification. See https://www.indexnow.org/documentation .
 
 ### Homepage quality follow-up — 2026-10-27
 
