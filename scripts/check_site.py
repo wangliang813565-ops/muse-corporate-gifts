@@ -182,6 +182,29 @@ def inspect(path):
         article = next(g for g in graphs if g.get("@type") == "BlogPosting")
         require(article.get("datePublished") and article.get("dateModified"), path + ": article dates")
         require(len(soup.select(".gk-body h2")) >= 3, path + ": useful article sections")
+    if enpath == "guides/ramadan-eid-corporate-gifts/":
+        book = json.loads((ROOT / "data/gift_greetings.json").read_bytes())
+        parts = next(g for g in graphs if g.get("@type") == "Article").get("hasPart", [])
+        require(len(parts) == len(soup.select("#greetings .gc-card")) == 9, path + ": bilingual card count")
+        home = html("ar/" if lang == "ar" else "")
+        for event in book["occasions"]:
+            anchor = "cards-" + event["id"]
+            group = soup.find(id=anchor)
+            require(home.select_one(f'#occasion-{event["id"]} a[href="/{path}#{anchor}"]'), path + ": occasion link " + anchor)
+            contact = urlsplit(group.select_one("a.gc-ask")["href"])
+            text = parse_qs(contact.query).get("text", [""])[0]
+            require((contact.scheme, contact.netloc, contact.path) == ("https", "wa.me", "/971525682660")
+                    and event["name"][lang] in text.splitlines()[0] and text.endswith("\n" + CANONICAL + path + "#" + anchor),
+                    path + ": occasion enquiry " + anchor)
+            for msg in event["messages"]:
+                card_id = "card-" + event["id"] + "-" + msg["audience"]
+                node = group.find(id=card_id)
+                link = CANONICAL + path + "#" + card_id
+                work = next((part for part in parts if part.get("url") == link), {})
+                require(node and work.get("text") == msg["ar"] + "\n\n" + msg["en"]
+                        and work.get("name") == node.h4.get_text(strip=True)
+                        and all(node.select_one(f'.gc-insert p[lang="{l}"]').get_text(strip=True) == msg[l] for l in ("ar", "en")),
+                        link + ": greeting mismatch")
     if enpath == "blog/muse-architectural-oud-burner-gifts/":
         gallery = next(p["gallery"] for p in json.loads((ROOT / "data/corporate_gifts_v2.json").read_bytes())["products"] if p["id"] == "oud-majlis")
         options = article.get("about", {}).get("itemListElement", [])

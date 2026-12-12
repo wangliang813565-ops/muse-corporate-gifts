@@ -32,6 +32,14 @@ class ContentGuards(unittest.TestCase):
                 image.parent.mkdir(parents=True, exist_ok=True)
                 image.write_bytes(b"fixture")
 
+    def test_missing_greeting_translation_stops_publication(self):
+        book = self.root / "data/gift_greetings.json"
+        data = json.loads(book.read_bytes())
+        data["occasions"][0]["messages"][0]["ar"] = ""
+        book.write_text(json.dumps(data), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Missing bilingual greeting"):
+            builder.synchronise()
+
     def test_missing_design_image_stops_publication(self):
         (self.root / "static/images/corporate-gifts/v2/oud-parapet.webp").unlink()
         with self.assertRaisesRegex(ValueError, "missing image"):

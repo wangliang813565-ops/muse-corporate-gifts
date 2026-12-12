@@ -1,6 +1,6 @@
 ---
-title: "How to choose corporate gifts for Ramadan and Eid"
-description: "Choose Ramadan hospitality, Eid Al Fitr employee and family gifts, and Eid Al Adha partner gifts. Compare oud burners, qahwa, coffee, games and technology."
+title: "Ramadan and Eid corporate gifts with Arabic and English greetings"
+description: "Choose corporate gifts for Ramadan, Eid Al Fitr and Eid Al Adha. Copy or print nine Arabic and English gift cards for clients, employees and partners."
 translationKey: "ramadan-eid-corporate-gifts"
 type: "knowledge"
 layout: "knowledge"
@@ -12,13 +12,13 @@ images: ["/images/corporate-gifts/v2/ramadan-edit.webp"]
 imageWidth: 1536
 imageHeight: 1024
 products: ["oud-majlis", "ceramic-qahwa", "leather-folio", "giiker-four", "wacaco-pico", "shokz-openfit"]
-answer: "For Ramadan, begin with the host and the first planned gathering. For Eid Al Fitr, separate individual employee appreciation from gifts intended for family time. For Eid Al Adha, choose a partner gift around the person's interests and availability. MUSE brings together hospitality pieces, original architectural oud burners, leather, coffee tools, games and selected technology, with presentation and greetings tailored to each occasion."
-faq: [{"q": "Should Ramadan and Eid gifts be the same?", "a": "They can share a visual identity, but the gift should follow its purpose. Ramadan hospitality, individual Eid Al Fitr appreciation and Eid Al Adha partner gifting may call for different products, greetings and handover dates."}, {"q": "What are MUSE's three architectural oud-burner designs?", "a": "Our design directions are a tower, a curved wall and a courtyard. We develop the selected form with agreed dimensions, metal finish, leather colour, presentation and use details, checked through the physical sample."}, {"q": "Can a company give technology or games for Eid?", "a": "Yes, when the choice suits the recipient. Confirm fit and device compatibility for technology, and age guidance, instructions and player format for games. Distinguish a personal gift from one intended for the household."}, {"q": "When should we start planning Ramadan or Eid gifts?", "a": "Start from the required handover and work backwards through distribution, transport, production, samples and approvals. Original development needs a different plan from an established product with customised packaging. Confirm the schedule for the selected route and follow UAE official announcements for religious dates."}]
+answer: "For a Ramadan visit, choose a qahwa set or an oud burner to suit the host. For Eid Al Fitr, decide whether the gift is for an employee or their family. For Eid Al Adha, match the gift to a partner’s interests. Choose from nine Arabic and English greetings below, with a separate message for each occasion and recipient."
+faq: [{"q": "How do we prepare bilingual cards for a company gift order?", "a": "Choose the occasion and recipient, then share the card link with your Arabic and English reviewers. Print a test sheet at actual size. Check the trimmed card against the box insert, leave room for a signature and count each approved version separately before packing."}, {"q": "Should Ramadan and Eid gifts be the same?", "a": "They can share a visual identity, but the gift should follow its purpose. Ramadan hospitality, individual Eid Al Fitr appreciation and Eid Al Adha partner gifting may call for different products, greetings and handover dates."}, {"q": "What are MUSE's three architectural oud-burner designs?", "a": "Our design directions are a tower, a curved wall and a courtyard. We develop the selected form with agreed dimensions, metal finish, leather colour, presentation and use details, checked through the physical sample."}, {"q": "Can a company give technology or games for Eid?", "a": "Yes, when the choice suits the recipient. Confirm fit and device compatibility for technology, and age guidance, instructions and player format for games. Distinguish a personal gift from one intended for the household."}, {"q": "When should we start planning Ramadan or Eid gifts?", "a": "Start from the required handover and work backwards through distribution, transport, production, samples and approvals. Original development needs a different plan from an established product with customised packaging. Confirm the schedule for the selected route and follow UAE official announcements for religious dates."}]
 sources: [{"title": "MUSE hospitality and corporate gift collection", "url": "https://gifts.aimuse.ae/"}, {"title": "UAE Government: public holidays and religious dates", "url": "https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays"}]
 author: "MUSE Gift Team"
-seoTitle: "Ramadan & Eid Corporate Gifts in the UAE | MUSE"
+seoTitle: "Ramadan & Eid Corporate Gifts and Bilingual Cards | MUSE UAE"
 date: "2026-10-18T05:23:47+04:00"
-lastmod: "2026-10-18T05:23:47+04:00"
+lastmod: "2026-12-12T19:16:00+04:00"
 ---
 
 ## Define three briefs, even when one team manages them

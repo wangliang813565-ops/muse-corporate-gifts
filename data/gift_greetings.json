@@ -1,0 +1,119 @@
+{
+  "guide": "ramadan-eid-corporate-gifts",
+  "title": {
+    "en": "Nine Arabic and English greetings for corporate gifts",
+    "ar": "تسع عبارات تهنئة بالعربية والإنجليزية لهدايا الشركات"
+  },
+  "audiences": {
+    "clients": {
+      "en": "Clients",
+      "ar": "للعملاء"
+    },
+    "team": {
+      "en": "Employees",
+      "ar": "للموظفين"
+    },
+    "partners": {
+      "en": "Business partners",
+      "ar": "لشركاء العمل"
+    }
+  },
+  "occasions": [
+    {
+      "id": "ramadan",
+      "name": {
+        "en": "Ramadan",
+        "ar": "رمضان"
+      },
+      "gifts": [
+        "ceramic-qahwa",
+        "oud-majlis"
+      ],
+      "idea": {
+        "en": "For a host, compare a qahwa service with an architectural oud burner.",
+        "ar": "للمضيف، قارن بين طقم القهوة العربية ومبخرة عود بتصميم معماري."
+      },
+      "messages": [
+        {
+          "audience": "clients",
+          "ar": "رمضان كريم. نشكركم على ثقتكم، ونتمنى لكم ولأحبتكم شهراً عامراً بالخير والسكينة.",
+          "en": "Ramadan Kareem. Thank you for your trust. May this month bring peace and joy to you and those you love."
+        },
+        {
+          "audience": "team",
+          "ar": "رمضان مبارك. شكراً لما تقدّمونه كل يوم. نتمنى لكم أمسيات هانئة مع الأهل والأصدقاء.",
+          "en": "Ramadan Mubarak. Thank you for all you do each day. We wish you peaceful evenings with family and friends."
+        },
+        {
+          "audience": "partners",
+          "ar": "مع حلول شهر رمضان، نعتز بما أنجزناه معاً ونتطلع إلى لقاءات تجمعنا على الخير. كل عام وأنتم بخير.",
+          "en": "Ramadan Mubarak. We are proud of what we have built together and look forward to sharing more moments of goodwill."
+        }
+      ]
+    },
+    {
+      "id": "eid-al-fitr",
+      "name": {
+        "en": "Eid Al Fitr",
+        "ar": "عيد الفطر"
+      },
+      "gifts": [
+        "leather-folio",
+        "giiker-four"
+      ],
+      "idea": {
+        "en": "For employees, compare a personal folio with a game to share at home.",
+        "ar": "للموظفين، قارن بين حافظة مستندات شخصية ولعبة يشارك فيها أفراد العائلة."
+      },
+      "messages": [
+        {
+          "audience": "clients",
+          "ar": "عيد فطر مبارك. يسعدنا أن نشارككم فرحة العيد بهذه الهدية مع خالص الشكر لثقتكم بنا.",
+          "en": "Eid Al Fitr Mubarak. We hope this gift adds to your celebration. Thank you for choosing to work with us."
+        },
+        {
+          "audience": "team",
+          "ar": "بمناسبة عيد الفطر، لكم منا كل التقدير على جهودكم. نتمنى لكم عيداً سعيداً ولحظات جميلة مع من تحبون.",
+          "en": "This Eid Al Fitr, we celebrate the care you bring to your work. Enjoy every moment with the people you love."
+        },
+        {
+          "audience": "partners",
+          "ar": "نهنئكم بعيد الفطر ونشكر فريقكم على حسن التعاون. أعاده الله عليكم بالخير والفرح.",
+          "en": "Warm wishes for Eid Al Fitr. Our thanks to your whole team for working so closely with ours. May your Eid be full of joy."
+        }
+      ]
+    },
+    {
+      "id": "eid-al-adha",
+      "name": {
+        "en": "Eid Al Adha",
+        "ar": "عيد الأضحى"
+      },
+      "gifts": [
+        "wacaco-pico",
+        "timemore-s3"
+      ],
+      "idea": {
+        "en": "For a coffee enthusiast, compare a portable espresso maker with a hand grinder.",
+        "ar": "لمحبّي القهوة، قارن بين آلة إسبرسو محمولة ومطحنة يدوية."
+      },
+      "messages": [
+        {
+          "audience": "clients",
+          "ar": "أطيب التهاني لكم ولعائلاتكم بمناسبة عيد الأضحى المبارك. دمتم بخير، وشكراً لثقتكم الغالية.",
+          "en": "Wishing you and your family a joyful Eid Al Adha. It is a pleasure to serve you, and we value your trust."
+        },
+        {
+          "audience": "team",
+          "ar": "عيد أضحى مبارك. شكراً لروح التعاون التي تجمع فريقنا. نتمنى لكم ولأسركم أياماً مليئة بالبهجة.",
+          "en": "Eid Al Adha Mubarak. Thank you for the way you support one another. Wishing you and your families days filled with joy."
+        },
+        {
+          "audience": "partners",
+          "ar": "بمناسبة عيد الأضحى، نعبّر لكم عن اعتزازنا بشراكتنا ونتمنى لكم ولفريقكم دوام التوفيق. عيدكم مبارك.",
+          "en": "This Eid Al Adha, we send our warmest thanks for your partnership. Every good wish to you and your team for the year ahead."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{{ $book := hugo.Data.gift_greetings }}
+{{ $lang := .Lang }}{{ $ar := eq $lang "ar" }}
+{{ $peer := index .Translations 0 }}
+<section id="greetings" class="gc" aria-labelledby="greeting-title" tabindex="-1">
+  <h2 id="greeting-title">{{ index $book.title $lang }}</h2>
+  <p>{{ if $ar }}اختر المناسبة والمستلم. انسخ النصين معاً، أو شارك رابط البطاقة للمراجعة. لطباعة أربع بطاقات متطابقة قياس كل منها ٩٠ × ١٢٠ مم، اختر ورق A4 عمودياً بالحجم الفعلي وأوقف طباعة رؤوس الصفحات وتذييلاتها. اترك المساحة أسفل النص للتوقيع بخط اليد.{{ else }}Choose an occasion and a recipient. Copy both languages or share one card for approval. For four matching 90 × 120 mm inserts, print on A4 portrait at actual size with browser headers and footers off. Leave the space below the message for a handwritten signature.{{ end }}</p>
+  <div class="gc-jumps">
+    {{ range $book.occasions }}<a href="#cards-{{ .id }}">{{ index .name $lang }} ↓</a>{{ end }}
+    <a hreflang="{{ $peer.Lang }}" lang="{{ $peer.Lang }}" href="{{ $peer.RelPermalink }}#greetings">{{ if $ar }}English{{ else }}العربية{{ end }}</a>
+  </div>
+  {{ range $o := $book.occasions }}
+  {{ $name := index $o.name $lang }}
+  <section class="gc-group" id="cards-{{ $o.id }}" tabindex="-1">
+    <h3>{{ if $ar }}تهنئة {{ $name }}{{ else }}{{ $name }} business greetings{{ end }}</h3>
+    <div class="gc-grid">
+    {{ range $m := $o.messages }}
+      {{ $who := index (index $book.audiences $m.audience) $lang }}
+      {{ $id := printf "card-%s-%s" $o.id $m.audience }}
+      <article class="gc-card" id="{{ $id }}" tabindex="-1" aria-labelledby="{{ $id }}-title">
+        <h4 id="{{ $id }}-title"><a href="#{{ $id }}">{{ $name }} · {{ $who }}</a></h4>
+        <div class="gc-insert">
+          <p lang="ar" dir="rtl">{{ $m.ar }}</p>
+          <p lang="en" dir="ltr">{{ $m.en }}</p>
+        </div>
+        <div class="gc-controls" hidden>
+          <button type="button" data-gc="copy">{{ if $ar }}نسخ النصين{{ else }}Copy text{{ end }}</button>
+          <button type="button" data-gc="link">{{ if $ar }}نسخ الرابط{{ else }}Copy link{{ end }}</button>
+          <button type="button" data-gc="print">{{ if $ar }}طباعة{{ else }}Print{{ end }}</button>
+        </div>
+        <p role="status" class="gc-status"></p>
+      </article>
+    {{ end }}
+    </div>
+    <p>{{ index $o.idea $lang }}</p>
+    <div class="gc-gifts">
+      {{ range $pid := $o.gifts }}
+      {{ $p := index (where hugo.Data.corporate_gifts_v2.products "id" $pid) 0 }}
+      <a href="{{ $.Site.Home.RelPermalink }}#gift-{{ $pid }}"><img src="/images/corporate-gifts/v2/{{ $p.image }}" alt="" width="60" height="60" loading="lazy"><span><bdi>{{ $p.brand }}</bdi><br>{{ index $p.title $lang }} ↗</span></a>
+      {{ end }}
+      {{ $intro := cond $ar (printf "مرحباً ميوز، نرغب في عرض سعر لهدايا %s مع بطاقات بالعربية والإنجليزية.\nفئة المستلمين:\nالهدية والكمية:\nالمدينة وموعد التسليم:" $name) (printf "Hello MUSE, please quote for %s gifts with Arabic and English cards.\nRecipients:\nGift and quantity:\nDelivery city and date:" $name) }}
+      {{ $ask := printf "%s\n%s#cards-%s" $intro $.Permalink $o.id }}
+      <a class="gc-ask" href="https://wa.me/{{ $.Site.Params.whatsapp }}?text={{ $ask }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}اطلب عرض سعر لهدايا {{ $name }} مع البطاقات عبر واتساب{{ else }}Request a {{ $name }} gift and card quote on WhatsApp{{ end }} ↗</a>
+    </div>
+  </section>
+  {{ end }}
+</section>

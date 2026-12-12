@@ -160,6 +160,23 @@ def synchronise():
         **({"related_articles": [url(l, "blog", slug) for slug in reading[a["id"]]]} if a["id"] in reading else {}),
         "title": a["locales"][l]["title"], "answer": a["locales"][l]["answer"], "sections": a["locales"][l]["sections"],
         "faq": a["locales"][l]["faq"], "sources": a["locales"][l].get("sources", [])} for l in ("en", "ar")}} for a in articles]
+    book = read("gift_greetings.json")
+    card_guide = next(a for a in structured["articles"] if a["id"] == book["guide"] and a["kind"] == "guide")
+    if [o["id"] for o in book["occasions"]] != ["ramadan", "eid-al-fitr", "eid-al-adha"]:
+        raise ValueError("Missing or reordered greeting occasion")
+    for lang, trans in card_guide["translations"].items():
+        cards = []
+        for occasion in book["occasions"]:
+            if (len(occasion["gifts"]) != 2 or not set(occasion["gifts"]) <= set(by_id)
+                    or [m["audience"] for m in occasion["messages"]] != ["clients", "team", "partners"]):
+                raise ValueError("Invalid greeting audience or product")
+            for msg in occasion["messages"]:
+                if not re.search("[ء-ي]", msg["ar"]) or not re.search("[a-zA-Z]", msg["en"]):
+                    raise ValueError("Missing bilingual greeting")
+                anchor = f'card-{occasion["id"]}-{msg["audience"]}'
+                cards.append({"url": trans["url"] + "#" + anchor, "occasion": occasion["name"][lang],
+                              "audience": book["audiences"][msg["audience"]][lang], "ar": msg["ar"], "en": msg["en"]})
+        trans["greetings"] = cards
     owner = next(a for a in structured["articles"] if a["id"] == review["guide"])
     for lang, translation in owner["translations"].items():
         translation["sample_review"] = {**review[lang], "url": translation["url"] + "#sample-checklist"}
@@ -188,6 +205,12 @@ def synchronise():
                 full += ["", "### " + d["name"], d["url"], d["form"], d["presentation"], d["image"]]
             for s in c["sections"]:
                 full += ["", "### " + s["title"], *s.get("paragraphs", []), *["- " + b for b in s.get("bullets", [])]]
+            if a["id"] == book["guide"]:
+                heading = book["title"][l]
+                short.append(f'- [{heading}]({link}#greetings)')
+                full += ["", "### " + heading, link + "#greetings"]
+                for card in card_guide["translations"][l]["greetings"]:
+                    full += ["", "#### " + card["occasion"] + " · " + card["audience"], card["url"], card[l]]
             if a["id"] == review["guide"]:
                 sheet = owner["translations"][l]["sample_review"]
                 short.append(f'- [{sheet["title"]}]({sheet["url"]})')

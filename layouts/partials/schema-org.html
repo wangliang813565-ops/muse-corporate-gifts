@@ -29,6 +29,18 @@
     {{ end }}
     {{ $article = merge $article (dict "about" (dict "@type" "ItemList" "name" .Title "numberOfItems" (len $options) "itemListElement" $options)) }}
   {{ end }}
+  {{ $book := hugo.Data.gift_greetings }}
+  {{ if eq .Params.knowledgeId $book.guide }}
+    {{ $cards := slice }}
+    {{ range $o := $book.occasions }}
+      {{ range $m := $o.messages }}
+        {{ $name := printf "%s · %s" (index $o.name $.Lang) (index (index $book.audiences $m.audience) $.Lang) }}
+        {{ $url := printf "%s#card-%s-%s" $.Permalink $o.id $m.audience }}
+        {{ $cards = $cards | append (dict "@type" "CreativeWork" "@id" $url "url" $url "name" $name "inLanguage" (slice "ar" "en") "text" (printf "%s\n\n%s" $m.ar $m.en)) }}
+      {{ end }}
+    {{ end }}
+    {{ $article = merge $article (dict "hasPart" $cards) }}
+  {{ end }}
   {{ with .Params.designs }}
     {{ $choices := slice }}
     {{ range $i, $d := . }}

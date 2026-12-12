@@ -1290,10 +1290,10 @@
       ],
       "locales": {
         "en": {
-          "title": "How to choose corporate gifts for Ramadan and Eid",
-          "seoTitle": "Ramadan & Eid Corporate Gifts in the UAE | MUSE",
-          "description": "Choose Ramadan hospitality, Eid Al Fitr employee and family gifts, and Eid Al Adha partner gifts. Compare oud burners, qahwa, coffee, games and technology.",
-          "answer": "For Ramadan, begin with the host and the first planned gathering. For Eid Al Fitr, separate individual employee appreciation from gifts intended for family time. For Eid Al Adha, choose a partner gift around the person's interests and availability. MUSE brings together hospitality pieces, original architectural oud burners, leather, coffee tools, games and selected technology, with presentation and greetings tailored to each occasion.",
+          "title": "Ramadan and Eid corporate gifts with Arabic and English greetings",
+          "seoTitle": "Ramadan & Eid Corporate Gifts and Bilingual Cards | MUSE UAE",
+          "description": "Choose corporate gifts for Ramadan, Eid Al Fitr and Eid Al Adha. Copy or print nine Arabic and English gift cards for clients, employees and partners.",
+          "answer": "For a Ramadan visit, choose a qahwa set or an oud burner to suit the host. For Eid Al Fitr, decide whether the gift is for an employee or their family. For Eid Al Adha, match the gift to a partner’s interests. Choose from nine Arabic and English greetings below, with a separate message for each occasion and recipient.",
           "sections": [
             {
               "title": "Define three briefs, even when one team manages them",
@@ -1390,6 +1390,10 @@
           ],
           "faq": [
             {
+              "q": "How do we prepare bilingual cards for a company gift order?",
+              "a": "Choose the occasion and recipient, then share the card link with your Arabic and English reviewers. Print a test sheet at actual size. Check the trimmed card against the box insert, leave room for a signature and count each approved version separately before packing."
+            },
+            {
               "q": "Should Ramadan and Eid gifts be the same?",
               "a": "They can share a visual identity, but the gift should follow its purpose. Ramadan hospitality, individual Eid Al Fitr appreciation and Eid Al Adha partner gifting may call for different products, greetings and handover dates."
             },
@@ -1418,10 +1422,10 @@
           ]
         },
         "ar": {
-          "title": "كيف تختار هدايا الشركات لرمضان والعيدين؟",
-          "seoTitle": "هدايا الشركات لرمضان وعيد الفطر وعيد الأضحى | ميوز",
-          "description": "اختر هدايا ضيافة رمضان، وتقدير الموظفين والعائلات في عيد الفطر، وهدايا الشركاء في عيد الأضحى. قارن المباخر والقهوة والألعاب والتقنية.",
-          "answer": "في رمضان، ابدأ بالمضيف وأول لقاء مخطّط. وفي عيد الفطر، فرّق بين تقدير الموظف شخصياً والهدية المخصصة لوقت العائلة. وفي عيد الأضحى، اختر هدية الشريك بحسب اهتمامه وتوافره للاستلام. تجمع ميوز قطع الضيافة ومباخرها المعمارية الأصلية والجلد وأدوات القهوة والألعاب والمنتجات التقنية المختارة، مع تقديم وتهنئة يناسبان كل مناسبة.",
+          "title": "هدايا الشركات لرمضان والعيدين مع بطاقات تهنئة بالعربية والإنجليزية",
+          "seoTitle": "هدايا الشركات وبطاقات تهنئة رمضان والعيدين | ميوز الإمارات",
+          "description": "اختر هدايا رمضان وعيد الفطر وعيد الأضحى. انسخ تسع عبارات تهنئة للعملاء والموظفين وشركاء العمل بالعربية والإنجليزية أو اطبعها كبطاقات للهدايا.",
+          "answer": "لزيارة في رمضان، اختر طقم قهوة عربية أو مبخرة عود تناسب المضيف. وفي عيد الفطر، حدّد إن كانت الهدية للموظف أم لعائلته. وفي عيد الأضحى، اختر هدية تناسب اهتمامات شريك العمل. ستجد هنا تسع بطاقات تهنئة بالعربية والإنجليزية، لكل مناسبة وفئة من المستلمين عبارة خاصة.",
           "sections": [
             {
               "title": "ثلاثة احتياجات مختلفة، ولو تولّاها فريق واحد",
@@ -1518,6 +1522,10 @@
           ],
           "faq": [
             {
+              "q": "كيف نجهّز بطاقات تهنئة بلغتين لطلب هدايا الشركات؟",
+              "a": "اختر المناسبة وفئة المستلمين، ثم شارك رابط البطاقة مع من يراجع النصين العربي والإنجليزي. اطبع ورقة تجريبية بالحجم الفعلي، وقصّ بطاقة للتأكد من ملاءمتها لمكانها داخل العلبة. اترك مساحة للتوقيع واحسب عدد البطاقات المطلوبة من كل صيغة معتمدة قبل التغليف."
+            },
+            {
               "q": "هل نختار الهدية نفسها لرمضان والعيد؟",
               "a": "يمكن توحيد الهوية البصرية، لكن الهدية تتبع غرضها. فضيافة رمضان، وتقدير الموظف في عيد الفطر، وإهداء الشريك في عيد الأضحى قد تحتاج إلى منتجات وتهنئات ومواعيد تسليم مختلفة."
             },
@@ -1547,7 +1555,7 @@
         }
       },
       "published_at": "2026-10-18T05:23:47+04:00",
-      "updated_at": "2026-10-18T05:23:47+04:00"
+      "updated_at": "2026-12-12T19:16:00+04:00"
     },
     {
       "id": "eid-al-etihad-2026-october-gift-plan",

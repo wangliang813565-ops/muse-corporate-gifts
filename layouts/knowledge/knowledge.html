@@ -1,4 +1,10 @@
 {{ define "pagehead" }}
+{{ if eq .Params.knowledgeId hugo.Data.gift_greetings.guide }}
+  {{ $css := resources.FromString "css/gift-greetings.css" (readFile "static/css/gift-greetings.css") | fingerprint }}
+  {{ $js := resources.FromString "js/gift-greetings.js" (readFile "static/js/gift-greetings.js") | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}">
+  <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}
 {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}
   {{ $kitStyle := resources.FromString "css/gift-welcome.css" (readFile "static/css/gift-welcome.css") | fingerprint }}
   {{ $kitScript := resources.FromString "js/gift-welcome.js" (readFile "static/js/gift-welcome.js") | fingerprint }}
@@ -30,6 +36,11 @@
   {{ else if in (slice "arabic-english-name-personalisation-gifts" "corporate-gift-selection" "anker-prime-power-bank-desktop-gifts") .Params.knowledgeId }}
     <a class="gk-read" href="{{ "guides/employee-welcome-kits-dubai-uae/" | relLangURL }}#kit-planner">{{ if eq $lang "ar" }}احسب عدد أطقم الترحيب بالموظفين والبطاقات لكل مكتب{{ else }}Plan new starter kits and cards by office{{ end }} ↗</a>
   {{ end }}
+  {{ if eq .Params.knowledgeId hugo.Data.gift_greetings.guide }}
+    <a class="gk-read" href="#greetings">{{ if eq $lang "ar" }}اختر بطاقة تهنئة وانسخها أو اطبعها{{ else }}Choose, copy or print a bilingual card{{ end }} ↓</a>
+  {{ else if in (slice "arabic-english-name-personalisation-gifts" "muse-architectural-oud-burner-gifts" "uae-corporate-gifting-calendar" "coffee-gifts-picopresso-timemore-qahwa") .Params.knowledgeId }}
+    <a class="gk-read" href="{{ "guides/ramadan-eid-corporate-gifts/" | relLangURL }}#greetings">{{ if eq $lang "ar" }}بطاقات تهنئة لرمضان والعيدين بالعربية والإنجليزية{{ else }}Arabic and English gift cards for Ramadan and both Eids{{ end }} ↗</a>
+  {{ end }}
   {{ $review := hugo.Data.gift_knowledge.sample_review }}
   {{ if in (slice $review.guide "premium-technology-gifts") .Params.knowledgeId }}
     {{ $target := cond (eq .Params.knowledgeId $review.guide) "#sample-checklist" (printf "%s#sample-checklist" (relLangURL (printf "guides/%s/" $review.guide))) }}
@@ -44,6 +55,7 @@
   {{ end }}
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
+  {{ if eq .Params.knowledgeId hugo.Data.gift_greetings.guide }}{{ partial "gift-greetings.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId $review.guide }}{{ partial "gift-review.html" . }}{{ end }}
   {{ if not .Params.designs }}
   <section class="gk-products"><h2>{{ if eq $lang "ar" }}هدايا ترتبط بهذه الفكرة{{ else }}Gifts for this direction{{ end }}</h2><div class="gk-product-grid">{{ range .Params.products }}{{ $pid := . }}{{ range where hugo.Data.corporate_gifts_v2.products "id" $pid }}
