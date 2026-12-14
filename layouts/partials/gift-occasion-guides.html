@@ -7,6 +7,9 @@
       <summary><span><strong>{{ index .title $lang }}</strong><small>{{ index .when $lang }}</small></span><span class="vg-occasion-toggle" aria-hidden="true">+</span></summary>
       <div class="vg-occasion-body"><div><h3>{{ index .question $lang }}</h3><p>{{ index .answer $lang }}</p><div class="vg-occasion-plan"><b>{{ $s.plan }}</b><p>{{ index .plan $lang }}</p></div>
           {{ $event := .id }}
+          {{ if eq $event "business-milestones" }}
+            <a class="vg-link" href="{{ "guides/conference-exhibition-gifts-dubai/" | relLangURL }}">{{ if eq $lang "ar" }}احسب هدايا المعرض لكل جلسة{{ else }}Plan exhibition gifts by session{{ end }} ↗</a>
+          {{ end }}
           {{ range where hugo.Data.gift_greetings.occasions "id" $event }}
             <a class="vg-link" href="{{ "guides/ramadan-eid-corporate-gifts/" | relLangURL }}#cards-{{ .id }}">{{ if eq $lang "ar" }}بطاقات تهنئة {{ .name.ar }} بالعربية والإنجليزية{{ else }}{{ .name.en }} cards in Arabic and English{{ end }} ↗</a>
           {{ end }}

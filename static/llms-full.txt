@@ -13,6 +13,11 @@ Brand/model selection, permitted decoration, packaging, samples and delivery are
 ## Plan your UAE corporate gift project
 https://gifts.aimuse.ae/guides/
 Start with the decision you need to make. An event date calls for a gifting calendar; a mixed recipient list calls for a selection guide. Compare product families before approving packaging, then use the customisation guide to agree the sample and handover plan.
+### How many gifts should we reserve for each exhibition session?
+Allow for visitors who return and protect the stock for later sessions.
+- Count each eligible visitor once.
+- Keep speaker and appointment gifts separate.
+https://gifts.aimuse.ae/guides/conference-exhibition-gifts-dubai/
 ### How do I ask for comparable gift quotes?
 Use one request for all suppliers, in English or Arabic.
 - Specify the packed gift and the delivery window.
@@ -67,6 +72,11 @@ https://gifts.aimuse.ae/guides/corporate-gift-customisation/
 ## خطّط لمشروع هدايا شركتك في الإمارات
 https://gifts.aimuse.ae/ar/guides/
 ابدأ بالقرار المطلوب الآن. إذا كان لديك موعد فعالية، فابدأ بتقويم الهدايا؛ وإذا اختلف المستلمون، فابدأ بدليل الاختيار. قارن فئات المنتجات قبل اعتماد التغليف، ثم استخدم دليل التخصيص للاتفاق على العينة وخطة التسليم.
+### كم هدية نخصّص لكل جلسة في المعرض؟
+احسب الزيارات المتكررة واحفظ حصة الجلسات اللاحقة.
+- احسب كل زائر مستحق للهدية مرة واحدة.
+- افصل هدايا المتحدثين وأصحاب المواعيد.
+https://gifts.aimuse.ae/ar/guides/conference-exhibition-gifts-dubai/
 ### كيف أطلب عروض أسعار يسهل مقارنتها؟
 أرسل طلباً موحّداً للمورّدين بالعربية أو الإنجليزية.
 - حدّد مواصفات الهدية المغلّفة وساعات الاستلام.
@@ -117,6 +127,64 @@ https://gifts.aimuse.ae/ar/guides/ramadan-eid-corporate-gifts/
 - اتفق على التغييرات في المنتج والعبوة والحامل الداخلي وبطاقة التهنئة.
 - اعتمد مواصفات العينة قبل تأكيد الإنتاج والتسليم.
 https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/
+
+## How many gifts do you need for a Dubai conference or exhibition?
+https://gifts.aimuse.ae/guides/conference-exhibition-gifts-dubai/
+Count each visitor once if your stand offers one gift per person. Set aside speaker and appointment gifts before splitting visitor stock by session. In this Dubai exhibition example, 116 visits include 12 repeat visitors, so 104 people need a stand gift. With six planned spares and full cartons of 12, the order comes to 120 stand gifts.
+
+### Split the stock between two sessions
+Suppose 64 people attend the morning demonstration and 52 attend in the afternoon. Twelve come back for the second session. The demonstration lists exclude speakers and booked clients, who collect their gifts separately.
+- Morning desk: issue 64 gifts. Mark each collection on the event pass.
+- Afternoon desk: reserve 52 − 12 = 40 gifts for first-time visitors.
+- Stock lead: hold six replacements for damaged packs or unexpected guests. The planned quantity is 64 + 40 + 6 = 110.
+
+### Where do the ten extra gifts go?
+If the supplier requires full cartons of 12 and the minimum is below 110, nine cartons give you only 108 gifts. Ten cartons give you 120. Keep the additional ten with the stock lead. There are 16 pieces beyond the 104 recipients, including the six planned spares.
+Use the [order quantity calculator](/guides/corporate-gift-moq-calculator-uae/#quantities) to compare 104 recipients and six spares with a carton multiple of 12 versus single units. Check the minimum for each design separately.
+
+### Choose a gift for each handover
+At an innovation stand, try the [EKETOP spinning top](/#gift-eketop) on the actual demonstration surface. Keep the display sample separate from the packed gifts. For a mascot launch, compare [custom plush toys and character keychains](https://toys.aimuse.ae/custom/) and approve a physical sample before committing to a design.
+Now consider 14 booked clients and four speakers. Two speakers are also booked clients. If each person takes one gift, reserve four [sculpted metal pieces](/#gift-cnc-sculpture) for speakers and 12 [leather folios](/#gift-leather-folio) for the other clients. These 16 gifts have their own order lines. The extra stand gifts cannot replace them.
+
+### What will the venue accept?
+Ask the organiser which gate takes deliveries, who books the unloading slot and whether the carrier can reach the stand. If the venue accepts only a central drop, name the person moving each carton to the hall.
+Label each carton with the hall, stand, session, contents and carton number. Confirm where afternoon stock can stay until needed and who collects unused boxes after closing.
+Use the [supplier quotation template](/guides/corporate-gift-rfq-template-uae/) for separate prices by gift and delivery point. To [request a quote from MUSE](/#gift-brief), select “Event, launch or exhibition” and include the session counts, venue and receiving window in your notes.
+
+### What if we give a gift at every session?
+Count all 116 visits. With six spares, the plan becomes 122 gifts. At 12 per carton you need 11 cartons, or 132 gifts, leaving ten above plan.
+
+### How can we keep the afternoon supply intact?
+Pack the afternoon allocation separately. At the break, count unopened morning gifts, record damaged packs and agree how many extras the stock lead can release.
+
+## كم هدية تحتاج لمؤتمر أو معرض في دبي؟
+https://gifts.aimuse.ae/ar/guides/conference-exhibition-gifts-dubai/
+إذا خصّصت هدية واحدة لكل زائر للجناح، فاحسب كل شخص مرة واحدة. افصل هدايا المتحدثين وأصحاب المواعيد قبل توزيع الباقي على الجلسات. في مثالنا لمعرض في دبي، تشمل 116 زيارة عودة 12 زائراً، فيحتاج الجناح إلى هدايا لـ104 أشخاص. ومع ست هدايا احتياطية واشتراط الشراء بكراتين كاملة تضم كل منها 12 قطعة، تصبح الكمية المطلوبة 120 هدية للجناح.
+
+### كيف توزّع الهدايا بين جلستين؟
+لنفترض أن 64 شخصاً حضروا العرض الصباحي و52 حضروا العرض المسائي، منهم 12 عادوا في المساء بعد حضورهم صباحاً. تستثني القائمتان المتحدثين والعملاء أصحاب المواعيد، إذ يتسلّمون هداياهم بشكل منفصل.
+- فريق الصباح يوزّع 64 هدية ويضع علامة على بطاقة الدخول عند تسليم كل هدية.
+- فريق المساء يخصّص 40 هدية للزوار الجدد بعد طرح العائدين الـ12 من مجموع الحضور البالغ 52.
+- مسؤول المخزون يحتفظ بست هدايا لتعويض العلب التالفة أو استقبال ضيوف إضافيين. مجموع الكمية المخطّطة 110 هدايا.
+
+### أين تذهب الهدايا العشر الزائدة؟
+إذا اشترط المورّد الشراء بكراتين كاملة تضم كل منها 12 قطعة وكان الحد الأدنى أقل من 110، فستحصل على 108 هدايا فقط عند طلب تسعة كراتين. اطلب عشرة كراتين لتحصل على 120 هدية. يحتفظ مسؤول المخزون بالعشر الزائدة عن الخطة، ليكون إجمالي الفائض عن عدد المستلمين 16 قطعة تشمل الست الاحتياطية.
+في [حاسبة كمية الطلب](/ar/guides/corporate-gift-moq-calculator-uae/#quantities)، أدخل 104 مستلمين وست قطع احتياطية وقارن الشراء بمضاعفات 12 بالشراء بالقطعة. راجع الحد الأدنى لكل تصميم على حدة.
+
+### اختر هدية تناسب طريقة تسليمها
+في جناح للابتكار، جرّب [البلبل المعدني من EKETOP](/ar/#gift-eketop) على سطح العرض الفعلي. افصل عيّنة العرض عن الهدايا المغلّفة. وعند إطلاق شخصية لعلامتك، قارن بين [الدمى المحشوة وتعليقات المفاتيح بتصميم الشخصية](https://toys.aimuse.ae/ar/custom/) واعتمد عيّنة فعلية قبل اختيار التصميم النهائي.
+لنفترض أن لديك 14 عميلاً بمواعيد وأربعة متحدثين، وأن اثنين من المتحدثين ضمن قائمة العملاء. لهدية واحدة لكل شخص، احجز أربع [قطع معدنية مصمّمة حسب الطلب](/ar/#gift-cnc-sculpture) للمتحدثين و12 [حافظة جلدية](/ar/#gift-leather-folio) لبقية العملاء. أدرج هذه الهدايا الـ16 في بنود مستقلة في الطلب، فلا يعوّضها فائض هدايا الجناح.
+
+### ما شروط استلام الشحنة في موقع المعرض؟
+اسأل المنظّم عن بوابة التسليم ومن يحجز موعد التفريغ وإمكانية وصول الناقل إلى الجناح. إذا كان الاستلام في نقطة مركزية فقط، فحدّد من سينقل الكراتين إلى القاعة.
+اكتب على كل كرتون رقم القاعة والجناح والجلسة والمحتويات ورقم الكرتون. اتفق على مكان حفظ هدايا المساء ومن يستلم العلب المتبقية بعد الإغلاق.
+استخدم [نموذج طلب عرض السعر](/ar/guides/corporate-gift-rfq-template-uae/) لمعرفة تكلفة كل هدية والتوصيل إلى كل نقطة. عند [طلب عرض سعر من ميوز](/ar/#gift-brief)، اختر المناسبة الخاصة بالفعاليات والمعارض وأضف أعداد الحضور لكل جلسة والموقع وفترة الاستلام في الملاحظات.
+
+### ماذا لو قدّمنا هدية في كل جلسة؟
+احسب الزيارات الـ116 كاملة. مع ست قطع احتياطية تصبح الخطة 122 هدية. إذا كان كل كرتون يضم 12 قطعة، فستحتاج إلى 11 كرتوناً، أي 132 هدية بزيادة عشر قطع عن الخطة.
+
+### كيف نحافظ على حصة الجلسة المسائية؟
+جهّز حصة المساء في علب منفصلة. خلال الاستراحة، احصر الهدايا غير المفتوحة من حصة الصباح وسجّل التالف واتفق مع مسؤول المخزون على عدد القطع الإضافية التي يمكن توزيعها.
 
 ## Corporate gift RFQ template for UAE events
 https://gifts.aimuse.ae/guides/corporate-gift-rfq-template-uae/
