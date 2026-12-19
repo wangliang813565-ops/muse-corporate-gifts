@@ -10,6 +10,11 @@
 {{ $lang := .Lang }}{{ $data := hugo.Data.corporate_gifts }}{{ $new := hugo.Data.corporate_gifts_v2 }}{{ $ui := index $data.ui $lang }}{{ $v := index $new.ui $lang }}{{ $wa := partial "gift-whatsapp.html" . }}
 {{ $seasons := hugo.Data.gift_occasions }}{{ $sv := index $seasons.ui $lang }}
 <div class="cg vg" data-gift-studio data-phone="{{ .Site.Params.whatsapp }}" data-language="{{ $lang }}" data-source="{{ .Permalink }}">
+{{ $journal := slice }}
+{{ range (where .Site.RegularPages "Section" "blog") }}
+  {{ $journal = $journal | append (dict "slug" .File.ContentBaseName "title" .Title "url" .Permalink) }}
+{{ end }}
+<script type="application/json" id="gift-journal-links">{{ $journal | jsonify | safeJS }}</script>
 <a class="cg-skip" href="#gift-selection">{{ $v.browse }}</a>
 <section class="vg-hero vg-wrap" aria-labelledby="gift-heading">
   <div class="vg-hero-copy"><p class="vg-kicker">{{ $v.heroKicker }}</p><h1 id="gift-heading">{{ $v.heroOne }}<br><em>{{ $v.heroTwo }}</em></h1><p class="vg-lede">{{ $v.heroText }}</p><div class="vg-actions"><a href="#gift-selection" class="vg-button">{{ $v.browse }} <span aria-hidden="true">↗</span></a><a href="#gift-brief" class="vg-link">{{ $v.start }} <span aria-hidden="true">→</span></a></div><div class="vg-hero-tags">{{ range $v.heroTags }}<span>{{ . }}</span>{{ end }}</div><p class="vg-company-intro">{{ if eq $lang "ar" }}تدير الخدمة{{ else }}Operated by{{ end }} <bdi>{{ .Site.Params.company }}</bdi> · {{ if eq $lang "ar" }}دبي{{ else }}Dubai{{ end }}. <a href="{{ "about/" | relLangURL }}">{{ if eq $lang "ar" }}تعرّف إلى ميوز{{ else }}Meet MUSE{{ end }} ↗</a></p></div>

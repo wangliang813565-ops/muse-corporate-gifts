@@ -1,6 +1,6 @@
 ---
 title: "A gift woven line by line: the quiet engineering of Al Sadu"
-description: "Original editorial illustration of Al Sadu weaving on a horizontal loom, with wool yarn and a geometric textile; it is not a photograph of a specific artisan or product."
+description: "Choosing an Al Sadu corporate gift in the UAE? Ask the maker to document how it was woven, where it came from and what the motif means before approving a sample."
 translationKey: "al-sadu-woven-gift-story"
 type: "knowledge"
 layout: "knowledge"
@@ -18,8 +18,9 @@ sources: [{"title": "UNESCO Intangible Cultural Heritage: Al Sadu, traditional w
 author: "MUSE Gift Team"
 imageFit: "cover"
 seoTitle: "Al Sadu Weaving: A UAE Gift Story | MUSE"
+imageAlt: "Illustration of Al Sadu weaving on a horizontal loom with wool yarn and a geometric textile."
 date: "2026-12-12T08:00:00+04:00"
-lastmod: "2026-12-12T08:00:00+04:00"
+lastmod: "2026-12-20T03:18:00+04:00"
 ---
 
 ## The surprise begins before the pattern

@@ -1,0 +1,44 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $draft := "Hello MUSE, please quote the packaging and assembly for a Ramadan gift project.\nOuter gift boxes: {boxes}\nDates per box: {each}\nTotal dates: {total}\nIndividual pouches: {total} (one per date)\nDelivery city: ___\nRequired delivery date: ___" }}
+{{ if $ar }}{{ $draft = "مرحباً ميوز، أرجو تسعير تغليف هدايا رمضان وتجميعها.\nعلب الهدايا الخارجية: {boxes}\nعدد التمرات في العلبة: {each}\nإجمالي التمرات: {total}\nالأكياس الفردية: {total} (كيس لكل تمرة)\nمدينة التسليم: ___\nتاريخ التسليم المطلوب: ___" }}{{ end }}
+{{ $example := replace (replace (replace $draft "{boxes}" "7500") "{each}" "3") "{total}" "22500" }}
+{{ $contact := printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (urlquery (printf "%s\n%s" $example .Permalink)) }}
+<style>
+  #ramadan-pack-count{margin-block:22px;padding:clamp(14px,2vw,24px);background:#f1ede5;border-inline-start:3px solid #723b42;color:#2b211e;font-size:15px;line-height:1.5}
+  #ramadan-pack-count h2{margin:0 0 12px;padding:0;border:0;font:400 24px/1.25 Georgia,serif}
+  [dir=rtl] #ramadan-pack-count h2{font-family:inherit;font-size:22px;font-weight:600;line-height:1.5}
+  .rpc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;font-size:14px}
+  .rpc-grid input,.rpc-grid bdi{display:block;width:100%;height:44px;margin-top:4px;font:600 20px/44px var(--font-body);font-variant-numeric:tabular-nums}
+  .rpc-grid input{border:1px solid #95897a;border-radius:0;padding-inline:10px;background:#fff;color:#2b211e;opacity:1}
+  .rpc-grid input:focus-visible{outline:2px solid #723b42;outline-offset:2px}
+  .rpc-grid bdi{color:#723b42;overflow-wrap:anywhere;height:auto;line-height:1.25;padding-block:9px}
+  [dir=rtl] .rpc-grid :is(input,bdi){text-align:right}
+  .rpc-grid input[aria-invalid=true]{border:2px solid #9c2020}
+  #rpc-error{color:#8a1c1c;font-weight:600}
+  .rpc-action{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+  .rpc-action span{flex:1 1 280px;font-size:14px;color:#574942}
+  #ramadan-pack-count a{display:inline-block;padding:11px 16px;background:#2b211e;color:white;text-decoration:none;text-align:center}
+  #ramadan-pack-count a:hover{background:#723b42}
+  #ramadan-pack-count a[hidden]{display:none}
+  @media(max-width:760px){.rpc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rpc-grid bdi{font-size:clamp(16px,4.8vw,20px);padding:0}.rpc-action a{flex:auto}}
+</style>
+<section id="ramadan-pack-count" aria-labelledby="rpc-title" data-draft="{{ $draft }}" data-source="{{ .Permalink }}">
+  <h2 id="rpc-title">{{ if $ar }}احسب عدد التمرات وأكياس التغليف{{ else }}Calculate dates and packaging{{ end }}</h2>
+  <div class="rpc-grid" aria-live="polite" aria-atomic="true">
+    <label>{{ if $ar }}علب الهدايا الخارجية{{ else }}Outer gift boxes{{ end }}
+      <input data-boxes inputmode="numeric" dir="ltr" value="7500" autocomplete="off" aria-describedby="rpc-error" disabled>
+    </label>
+    <label>{{ if $ar }}التمرات في كل علبة{{ else }}Dates per box{{ end }}
+      <input data-each inputmode="numeric" dir="ltr" value="3" autocomplete="off" aria-describedby="rpc-error" disabled>
+    </label>
+    <div>{{ if $ar }}إجمالي التمرات{{ else }}Total dates{{ end }}<bdi data-dates dir="ltr">22,500</bdi></div>
+    <div>{{ if $ar }}الأكياس الفردية{{ else }}Individual pouches{{ end }}<bdi data-pouches dir="ltr">22,500</bdi></div>
+  </div>
+  <div id="rpc-error" role="status"></div>
+  <div class="rpc-action">
+    <span>{{ if $ar }}كيس لكل تمرة. الكميات للتخطيط فقط. راجع الأعداد وأضف المدينة والتاريخ في واتساب قبل الإرسال.{{ else }}One pouch per date. Planning quantities only. Check the counts and add your city and delivery date in WhatsApp before sending.{{ end }}</span>
+    <a data-send-link href="{{ $contact }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}راجع طلب التسعير في واتساب{{ else }}Review quote request in WhatsApp{{ end }} ↗</a>
+  </div>
+</section>
+{{ $script := resources.FromString "js/ramadan-pack-count.js" (readFile "static/js/ramadan-pack-count.js") | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>

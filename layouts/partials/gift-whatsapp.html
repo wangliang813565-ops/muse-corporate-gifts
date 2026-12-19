@@ -2,6 +2,14 @@
 {{- if eq .Lang "ar" }}{{ $intro = "مرحباً ميوز، أودّ طلب عرض سعر لهدايا الشركات." }}{{ end -}}
 {{- $fields := "Gift or occasion:\nQuantity:\nDelivery city and date:" -}}
 {{- if eq .Lang "ar" }}{{ $fields = "الهدية أو المناسبة:\nالكمية:\nمدينة التسليم وموعده:" }}{{ end -}}
+{{- if and .IsPage (eq .Section "blog") -}}
+  {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
+  {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
+{{- end -}}
+{{- if eq .Params.knowledgeId "ramadan-gift-boxes-dubai-7500-rfq" -}}
+  {{- $fields = "Ramadan gift boxes: __\nIndividually wrapped dates per box: __\nOther contents and packaging: __\nCity and required date: __\nPlease confirm the packed sample, individual wrapping and delivery as separate lines." -}}
+  {{- if eq .Lang "ar" }}{{ $fields = "عدد علب هدايا رمضان: __\nعدد التمرات المغلّفة منفردة في كل علبة: __\nالمحتويات الأخرى والتغليف: __\nالمدينة وموعد الاستلام: __\nأرجو تسعير العيّنة المعبّأة والتغليف الفردي والتوصيل كلّاً على حدة." }}{{ end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "corporate-gift-rfq-template-uae" -}}
   {{- $fields = "Gift and packaging:\nLogo and card language:\nGuests and spares:\nDelivery location, date and receiving hours:\nPlease confirm minimums, sample timing and the delivered total." -}}
   {{- if eq .Lang "ar" }}{{ $fields = "الهدية والتغليف:\nالشعار ولغة البطاقة:\nعدد الضيوف والقطع الاحتياطية:\nمكان التسليم وتاريخه وساعات الاستلام:\nيرجى تأكيد الحد الأدنى وموعد العيّنة والإجمالي شاملاً التوصيل." }}{{ end -}}

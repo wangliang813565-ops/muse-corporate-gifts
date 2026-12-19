@@ -7,6 +7,12 @@
   const copy = JSON.parse(document.getElementById('cg-copy').textContent);
   const ui = payload.ui;
   const lang = payload.language;
+  // Only the current language's published article metadata can enter the reviewed brief.
+  const journalList = document.getElementById('gift-journal-links');
+  const journalKey = new URLSearchParams(location.search).get('journal');
+  const journal = journalKey && journalList
+    ? JSON.parse(journalList.textContent).find(entry => entry.slug === journalKey)
+    : null;
   const seasons = JSON.parse(document.getElementById('gift-occasion-data').textContent);
   const occasionSelect = document.getElementById('gift-occasion');
   const occasions = new Map(seasons.guides.map(g => [g.id,g]));
@@ -242,7 +248,8 @@
       const label = lang === 'ar' ? 'كيف عرفت ميوز' : 'How I found MUSE';
       lines.push('', label + ': ' + fieldText('discovery'));
     }
-    lines.push('',`${copy.sourceText}: ${studio.dataset.source}`);
+    if (journal) lines.push('', (lang === 'ar' ? 'المقالة المرجعية' : 'Reference article') + ': ' + journal.title);
+    lines.push('',`${copy.sourceText}: ${journal ? journal.url : studio.dataset.source}`);
     const enquiryReference = document.documentElement.dataset.enquiryReference;
     if (enquiryReference) lines.push(`Ref: ${enquiryReference}`);
     const text = lines.join('\n'); message.value = text;

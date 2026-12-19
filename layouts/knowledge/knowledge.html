@@ -85,6 +85,9 @@
     <a class="gk-read" href="{{ "guides/corporate-gift-rfq-template-uae/" | relLangURL }}">{{ if eq $lang "ar" }}انسخ طلب عرض سعر بالعربية أو الإنجليزية{{ else }}Copy a supplier RFQ in English or Arabic{{ end }} ↗</a>
   {{ end }}
   </header>
+  {{ if eq .Params.knowledgeId "ramadan-gift-boxes-dubai-7500-rfq" }}
+    {{ partial "ramadan-pack-count.html" . }}
+  {{ end }}
   {{ if eq .Params.knowledgeId "corporate-gift-moq-calculator-uae" }}{{ partial "gift-moq.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "employee-welcome-kits-dubai-uae" }}{{ partial "gift-welcome.html" . }}{{ end }}
   {{ if eq .Params.knowledgeId "corporate-gift-sets-dubai" }}
@@ -109,14 +112,14 @@
     <p><a class="gk-read" href="{{ "guides/vip-corporate-gifts-dubai/" | relLangURL }}#handover">{{ if eq $lang "ar" }}لزيارات الوفود، اطبع كشف تسليم الهدايا وملصقات العلب والبطاقات باللغتين{{ else }}Hosting a delegation? Print bilingual gift labels and a handover sheet{{ end }} ↗</a></p>
   {{ end }}
   {{ if eq .Params.knowledgeId $review.guide }}{{ partial "gift-review.html" . }}{{ end }}
-  {{ if not .Params.designs }}
+  {{ if and (not .Params.designs) .Params.products }}
   <section class="gk-products"><h2>{{ if eq $lang "ar" }}هدايا ترتبط بهذه الفكرة{{ else }}Gifts for this direction{{ end }}</h2><div class="gk-product-grid">{{ range .Params.products }}{{ $pid := . }}{{ range where hugo.Data.corporate_gifts_v2.products "id" $pid }}
   <article><a href="{{ $home }}#gift-{{ .id }}"><img src="{{ printf "/images/corporate-gifts/v2/%s" .image }}" alt="{{ .brand }} — {{ index .title $lang }}" width="1200" height="1200" loading="lazy"><bdi>{{ .brand }}</bdi><h3>{{ index .title $lang }}</h3></a><p>{{ index .text $lang }}</p><p class="gk-scene">{{ index .scene $lang }}</p>{{ with index .selection $lang }}<p>{{ . }}</p>{{ end }}<p>{{ $ui := index hugo.Data.corporate_gifts_v2.ui $lang }}{{ with index .personalise $lang }}{{ . }}{{ else }}{{ if .custom }}{{ $ui.originalCustom }}{{ else }}{{ $ui.brandCustom }}{{ end }}{{ end }}</p>{{ with index .notice $lang }}<p>{{ . }}</p>{{ end }}</article>
   {{ end }}{{ end }}</div></section>
   {{ end }}
   <section class="gk-faq"><h2>{{ if eq $lang "ar" }}أسئلة الشراء{{ else }}Buyer questions{{ end }}</h2>{{ range .Params.faq }}<details open><summary>{{ .q }}</summary><p>{{ .a }}</p></details>{{ end }}</section>
   {{ with .Params.sources }}<section class="gk-sources"><h2>{{ if eq $lang "ar" }}مراجع مفيدة{{ else }}Useful references{{ end }}</h2><ul>{{ range . }}<li><a href="{{ .url }}">{{ .title }}</a></li>{{ end }}</ul></section>{{ end }}
-  <aside class="gk-contact"><h2>{{ if eq $lang "ar" }}لنعمل على هديتك التالية{{ else }}Let’s shape your next gift.{{ end }}</h2><p>{{ if eq $lang "ar" }}أرسل المناسبة والمستلمين والكمية وتاريخ التسليم، مع اختيارك من الهدايا.{{ else }}Send us your occasion, recipients, quantity, required date and the gifts you have in mind.{{ end }}</p><a href="{{ $home }}#gift-brief">{{ if eq $lang "ar" }}جهّز موجز المشروع{{ else }}Create your gift brief{{ end }} ↗</a><a class="gk-chat" href="{{ partial "gift-whatsapp.html" . }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></aside>
+  <aside class="gk-contact"><h2>{{ if eq $lang "ar" }}لنعمل على هديتك التالية{{ else }}Let’s shape your next gift.{{ end }}</h2><p>{{ if eq $lang "ar" }}أرسل المناسبة والمستلمين والكمية وتاريخ التسليم، مع اختيارك من الهدايا.{{ else }}Send us your occasion, recipients, quantity, required date and the gifts you have in mind.{{ end }}</p><a href="{{ $home }}{{ if eq .Section "blog" }}?journal={{ .File.ContentBaseName }}{{ end }}#gift-brief">{{ if eq $lang "ar" }}جهّز موجز المشروع{{ else }}Create your gift brief{{ end }} ↗</a><a class="gk-chat" href="{{ partial "gift-whatsapp.html" . }}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a></aside>
   {{ partial "gift-related.html" . }}
 </article>
 {{ $faq := slice }}{{ range .Params.faq }}{{ $faq = $faq | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" .a)) }}{{ end }}
