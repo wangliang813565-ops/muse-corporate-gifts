@@ -1,0 +1,41 @@
+MUSE  /  GIFT CARD CHANGE RECORD  /  01
+ميوز  /  سجل تعديل بطاقة الهدية
+
+One record per affected set. Use references to approved files.
+نموذج واحد لكل طقم متأثر. استخدم مراجع الملفات المعتمدة.
+
+01  HOLD  /  إيقاف التسليم
+Batch and set reference  /  رقم الدفعة ومرجع الطقم  __________________
+Box and card references  /  مرجعا العلبة والبطاقة  __________________
+[ ] Open  /  مفتوح     [ ] Sealed  /  مغلق     [ ] Dispatched  /  أُرسل
+Previous proof withdrawn  /  سحب النسخة السابقة  __________________
+
+02  CHECK EACH LINE  /  مراجعة كل سطر
+Arabic proof, old and new versions  /  نسختا السطر العربي السابقة والجديدة  ______
+[ ] Change  /  تعديل     [ ] Keep  /  إبقاء     [ ] Checked  /  تمت المراجعة
+English proof, old and new versions  /  نسختا السطر الإنجليزي السابقة والجديدة  ______
+[ ] Change  /  تعديل     [ ] Keep  /  إبقاء     [ ] Checked  /  تمت المراجعة
+Revised artwork reference  /  مرجع التصميم المعدّل  __________________
+Approval reference and date  /  مرجع الاعتماد وتاريخه  __________________
+
+03  REWORK  /  إعادة التجهيز
+Mark every surface carrying the error. Enter quantities to replace.
+حدّد كل موضع فيه الخطأ واكتب عدد القطع المطلوب استبدالها.
+[ ] Card  /  بطاقة  ____     [ ] Sleeve  /  غلاف  ____
+[ ] Lid  /  غطاء  ____      [ ] Gift  /  هدية  ____
+[ ] Label  /  ملصق  ____    [ ] Seal  /  ختم  ____
+Other affected sets or files  /  الأطقم أو الملفات الأخرى المتأثرة  __________
+Setup and minimum charge  /  رسوم التجهيز والحد الأدنى للتكلفة  __________
+Reprint and finishing  /  إعادة الطباعة والتشطيب  __________
+Opening, repacking and delivery  /  الفتح وإعادة التعبئة والتوصيل  __________
+Approved total and currency  /  الإجمالي المعتمد والعملة  __________
+Approval cut-off, date, time and zone  /  آخر موعد للاعتماد والتوقيت المحلي  __________
+Revised handover date and time  /  تاريخ التسليم المعدّل ووقته  __________
+
+04  RELEASE  /  الإذن بالتسليم
+[ ] Old card removed  /  أُزيلت البطاقة القديمة
+[ ] Both lines checked on print  /  روجع السطران على البطاقة المطبوعة
+[ ] Correct set, box and card  /  تطابقت مراجع الطقم والعلبة والبطاقة
+[ ] Packing record updated  /  حُدّث سجل التعبئة
+Cleared ____ + held ____ = total ____   /   جاهز ____ + موقوف ____ = الإجمالي ____
+Release reference and time  /  مرجع إذن التسليم ووقته  __________________

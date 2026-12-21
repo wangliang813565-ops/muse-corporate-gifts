@@ -18,7 +18,7 @@ sources: [{"title": "W3C: bidirectional text and mixed-direction formatting", "u
 author: "MUSE Gift Team"
 seoTitle: "Arabic–English Personalised Corporate Gifts UAE | Name Approval | MUSE"
 date: "2026-10-25T08:06:55+04:00"
-lastmod: "2026-10-25T08:06:55+04:00"
+lastmod: "2026-12-21T07:59:04+04:00"
 ---
 
 ## Choose where the name adds value
@@ -59,7 +59,7 @@ Before sealing, check the recipient reference, approved name, selected model, ac
 
 - Keep the approved name list and artwork version together; avoid parallel unlabelled copies.
 - Separate confirmed recipients from late additions awaiting artwork or sample decisions.
-- If a name or title changes, check every affected item, card and packing record before release.
+- If a name or title changes, check every affected item, card and packing record before release. See [when a single card reprint is enough](/blog/bilingual-gift-cards-late-name-changes/) and use the change record to check the cost.
 
 ## What to send MUSE to start
 

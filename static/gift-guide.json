@@ -5872,7 +5872,7 @@
       "topic_key": "bilingual-recipient-name-proof-and-gift-box-matching",
       "kind": "blog",
       "date": "2026-10-25",
-      "updated_at": null,
+      "updated_at": "2026-12-21T07:59:04+04:00",
       "products": [
         "leather-folio",
         "cnc-sculpture",
@@ -5930,7 +5930,7 @@
               "bullets": [
                 "Keep the approved name list and artwork version together; avoid parallel unlabelled copies.",
                 "Separate confirmed recipients from late additions awaiting artwork or sample decisions.",
-                "If a name or title changes, check every affected item, card and packing record before release."
+                "If a name or title changes, check every affected item, card and packing record before release. See [when a single card reprint is enough](/blog/bilingual-gift-cards-late-name-changes/) and use the change record to check the cost."
               ]
             },
             {
@@ -6018,7 +6018,7 @@
               "bullets": [
                 "احتفظ بقائمة الأسماء المعتمدة وإصدار التصميم معاً، وتجنب النسخ المتوازية غير المميزة.",
                 "افصل المستلمين المؤكدين عن الإضافات المتأخرة التي تنتظر قرار التصميم أو العينة.",
-                "عند تعديل اسم أو لقب، راجع جميع القطع والبطاقات وسجلات التعبئة المتأثرة قبل الإطلاق."
+                "عند تعديل اسم أو لقب، راجع جميع القطع والبطاقات وسجلات التعبئة المتأثرة قبل التسليم. اطّلع على [متى تكفي إعادة طباعة بطاقة واحدة](/ar/blog/bilingual-gift-cards-late-name-changes/) واستخدم سجل التعديل لمراجعة التكلفة."
               ]
             },
             {
@@ -6515,6 +6515,120 @@
             {
               "title": "هيئة كهرباء ومياه دبي، طلب عرض السعر 2322600003، الصفحة الأولى، 15 يناير 2026 (PDF)",
               "url": "https://www.dewa.gov.ae/api/RfxDownload/Get/2322600003"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bilingual-gift-cards-late-name-changes",
+      "topic_key": "removable-card-versus-direct-print-late-single-line-rework",
+      "kind": "blog",
+      "date": "2026-12-21",
+      "updated_at": null,
+      "products": [],
+      "translations": {
+        "en": {
+          "url": "https://gifts.aimuse.ae/blog/bilingual-gift-cards-late-name-changes/",
+          "title": "One name is wrong on a bilingual gift card. Can we reprint just the card?",
+          "answer": "Reprint one card if the error appears only on a removable insert and the other sets have been checked. Hold that box, confirm the corrected line and check the unchanged line on the new proof. If the name is also printed on the lid, include the lid in the correction request.",
+          "sections": [
+            {
+              "title": "Which of the 40 boxes should you hold?",
+              "paragraphs": [
+                "In this MUSE packing exercise, each set has one card. The Arabic line on card 17 needs a correction. The English line is approved. The boxes carry only the company logo. Use the [blank bilingual change record](/downloads/gift-card-change-checklist.txt) to follow the example."
+              ],
+              "bullets": [
+                "Match the print file to the packing list by set number. Check all 40 rows for a shifted column or a repeated error. If only row 17 differs, 39 sets pass and one stays on hold.",
+                "Withdraw card 17, version 1. Mark the Arabic line for revision and the English line to keep. Approve both lines together on version 2.",
+                "Print one replacement. Reconcile 40 originals plus one reprint minus one withdrawn card. That leaves 40 usable cards for 40 sets."
+              ]
+            },
+            {
+              "title": "What should each rework quote cover?",
+              "paragraphs": [
+                "Compare the same error at the same stage. Ask the printer to separate the minimum job charge from the number of pieces that need changing."
+              ],
+              "bullets": [
+                "Loose insert in an open box. Quote one proof revision, one card print and trim, and a check against box 17. No replacement lid is needed.",
+                "Name printed directly on the lid. Ask whether one matching lid can be supplied separately. If the lid and base are sold together, price one complete box and the transfer of its contents.",
+                "Sealed box. Add opening, repacking and a new seal if needed. Check whether the original delivery booking can still be used."
+              ]
+            },
+            {
+              "title": "What must be agreed before release?",
+              "paragraphs": [
+                "Record the approved artwork version, all affected surfaces, the total charge, the approval deadline with time zone and the revised handover time. Compare the printed replacement with both approved lines and mark set 17 as cleared only after the old card is out of circulation.",
+                "For the first print run, use our [Arabic and English name approval guide](/blog/arabic-english-name-personalisation-gifts/). For a late change, [send MUSE the affected quantity, print locations and deadline](/?journal=bilingual-gift-cards-late-name-changes#gift-brief). Share the version reference in the initial enquiry and keep personal names in the agreed project files."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "What if the Arabic column has shifted by one row?",
+              "a": "Hold every set whose pairing is uncertain. Match both language fields to their original set references before counting reprints. Correcting the first visible error alone could leave other cards mismatched."
+            },
+            {
+              "q": "Does one faulty card mean I pay for one print?",
+              "a": "The printer may apply a setup fee or a minimum run. Ask how many cards will be printed, how many will be billed and how unused named copies will be handled."
+            }
+          ],
+          "sources": [
+            {
+              "title": "MUSE · Bilingual gift card change record, blank form (TXT)",
+              "url": "https://gifts.aimuse.ae/downloads/gift-card-change-checklist.txt"
+            }
+          ]
+        },
+        "ar": {
+          "url": "https://gifts.aimuse.ae/ar/blog/bilingual-gift-cards-late-name-changes/",
+          "title": "خطأ في سطر الاسم على بطاقة هدية باللغتين، هل تكفي إعادة طباعة البطاقة وحدها؟",
+          "answer": "تكفي إعادة طباعة بطاقة واحدة إذا اقتصر الخطأ على بطاقة قابلة للاستبدال وتحقّقت من بقية الأطقم. أوقف تسليم العلبة المعنية وراجع السطر المعدّل والسطر الذي بقي كما هو في النسخة الجديدة. إذا ظهر الخطأ أيضاً على الغطاء المطبوع، فأدرج الغطاء في طلب التصحيح.",
+          "sections": [
+            {
+              "title": "أيّ علبة من أصل 40 نوقف تسليمها؟",
+              "paragraphs": [
+                "في هذا المثال الذي أعدّته ميوز، لكل طقم بطاقة واحدة. يحتاج السطر العربي في البطاقة رقم 17 إلى تصحيح، والسطر الإنجليزي معتمد. لا تحمل العلب سوى شعار الشركة. استخدم [نموذج تعديل البطاقة الفارغ باللغتين](/downloads/gift-card-change-checklist.txt) لتطبيق الخطوات."
+              ],
+              "bullets": [
+                "طابق ملف الطباعة مع قائمة التعبئة برقم الطقم. راجع الصفوف الأربعين للتأكد من أن الأسماء لم تنتقل إلى صفوف أخرى وأن الخطأ لم يتكرر. إذا اقتصر الاختلاف على الصف 17، يجهز 39 طقماً ويبقى طقم واحد قيد المراجعة.",
+                "اسحب الإصدار الأول من البطاقة رقم 17. حدّد السطر العربي للتعديل وأبقِ السطر الإنجليزي كما هو. اعتمد السطرين معاً في الإصدار الثاني.",
+                "اطبع بطاقة بديلة واحدة. أضفها إلى البطاقات الأربعين الأصلية واطرح البطاقة المسحوبة، فيبقى لديك 40 بطاقة صالحة للتسليم مع 40 طقماً."
+              ]
+            },
+            {
+              "title": "ما البنود التي تطلب تسعيرها لكل حالة؟",
+              "paragraphs": [
+                "قارن تكلفة تصحيح الخطأ نفسه في المرحلة نفسها. اطلب من المطبعة توضيح الحد الأدنى للتكلفة وعدد القطع التي تحتاج إلى استبدال."
+              ],
+              "bullets": [
+                "بطاقة منفصلة في علبة مفتوحة. اطلب تكلفة تعديل التصميم وطباعة بطاقة واحدة وقصّها ومطابقتها مع العلبة رقم 17. يبقى الغطاء الأصلي.",
+                "الاسم مطبوع مباشرة على الغطاء. اسأل عن إمكانية توفير غطاء مطابق منفرداً. إذا كان الغطاء والقاعدة يُباعان معاً، فاطلب تكلفة علبة كاملة ونقل المحتويات إليها.",
+                "علبة مختومة. أضف تكلفة الفتح وإعادة التعبئة والختم البديل عند الحاجة. اسأل إن كان بالإمكان الاحتفاظ بموعد التوصيل المحجوز."
+              ]
+            },
+            {
+              "title": "ماذا نعتمد قبل تسليم الطقم؟",
+              "paragraphs": [
+                "سجّل رقم نسخة التصميم المعتمدة ومواضع الخطأ والتكلفة الإجمالية وآخر موعد للاعتماد مع تحديد المنطقة الزمنية وموعد التسليم المعدّل. طابق البطاقة المطبوعة مع السطرين المعتمدين وتأكد من سحب البطاقة القديمة قبل تسجيل الطقم رقم 17 ضمن الأطقم الجاهزة.",
+                "قبل الطباعة الأولى، راجع [دليل اعتماد الأسماء بالعربية والإنجليزية](/ar/blog/arabic-english-name-personalisation-gifts/). للتعديلات المتأخرة، [أرسل إلى ميوز عدد القطع المتأثرة ومواضع الطباعة والموعد المطلوب](/ar/?journal=bilingual-gift-cards-late-name-changes#gift-brief). يكفي ذكر مرجع النسخة في الاستفسار الأول، وتبقى الأسماء في ملفات المشروع المتفق عليها."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "ماذا لو انتقلت الأسماء العربية صفّاً واحداً إلى الأسفل؟",
+              "a": "أوقف تسليم كل طقم تشكّ في مطابقة اسمه. طابق الاسم باللغتين مع مرجع الطقم الأصلي قبل حساب عدد البطاقات المطلوب طباعتها. قد تبقى أخطاء أخرى إذا اكتفيت بتصحيح أول خطأ ظهر."
+            },
+            {
+              "q": "إذا أخطأنا في بطاقة واحدة، فهل ندفع ثمن طباعة واحدة؟",
+              "a": "قد تفرض المطبعة رسوم تجهيز أو حدّاً أدنى للكمية. اسأل عن عدد النسخ المطبوعة وعدد النسخ المفوترة وكيفية التعامل مع البطاقات الزائدة التي تحمل أسماء."
+            }
+          ],
+          "sources": [
+            {
+              "title": "ميوز · نموذج فارغ لتعديل بطاقات الهدايا باللغتين (TXT)",
+              "url": "https://gifts.aimuse.ae/downloads/gift-card-change-checklist.txt"
             }
           ]
         }

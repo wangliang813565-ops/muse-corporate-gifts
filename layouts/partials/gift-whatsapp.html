@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "bilingual-gift-cards-late-name-changes" -}}
+  {{- $intro = "Hello MUSE, could you quote a correction to bilingual gift cards?" -}}
+  {{- $fields = "Affected sets / total sets: __\nApproved file version (no names needed): __\nLine to correct (Arabic, English or both): __\nName printed on (card, lid, other): __\nBox open or sealed: __\nApproval deadline and time zone: __\nDelivery city and date: __\nPlease separate proof, reprint and repacking charges." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أودّ عرض سعر لتصحيح بطاقات هدايا بالعربية والإنجليزية." -}}
+    {{- $fields = "عدد الأطقم المتأثرة من إجمالي الأطقم: __\nرقم النسخة المعتمدة (من دون أسماء): __\nالسطر المطلوب تصحيحه (العربي أو الإنجليزي أو كلاهما): __\nموضع طباعة الاسم (البطاقة أو الغطاء أو غيرهما): __\nالعلبة مفتوحة أم مختومة: __\nآخر موعد للاعتماد والمنطقة الزمنية: __\nمدينة التسليم وموعده: __\nأرجو تفصيل تكلفة مراجعة التصميم وإعادة الطباعة وإعادة التعبئة." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "ramadan-gift-boxes-dubai-7500-rfq" -}}
   {{- $fields = "Ramadan gift boxes: __\nIndividually wrapped dates per box: __\nOther contents and packaging: __\nCity and required date: __\nPlease confirm the packed sample, individual wrapping and delivery as separate lines." -}}
   {{- if eq .Lang "ar" }}{{ $fields = "عدد علب هدايا رمضان: __\nعدد التمرات المغلّفة منفردة في كل علبة: __\nالمحتويات الأخرى والتغليف: __\nالمدينة وموعد الاستلام: __\nأرجو تسعير العيّنة المعبّأة والتغليف الفردي والتوصيل كلّاً على حدة." }}{{ end -}}
