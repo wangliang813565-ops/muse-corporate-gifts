@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "dubai-event-gifts-split-delivery" -}}
+  {{- $intro = "Hello MUSE, please quote two-day exhibition gift delivery in Dubai." -}}
+  {{- $fields = "Venue and handover points: __\nDay 1 date, time slots and cartons per stop: __\nDay 2 date, time slots and cartons per stop: __\nCarton dimensions and weight: __\nPlease compare a per-trip quote with a per-stop quote for the same route. Include repeat visits, waiting, handling, venue access and the full delivered total for each option." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أودّ تسعير توصيل هدايا معرض في دبي على يومين." -}}
+    {{- $fields = "الموقع ونقاط التسليم: __\nاليوم الأول، التاريخ والمواعيد وعدد الكراتين لكل نقطة: __\nاليوم الثاني، التاريخ والمواعيد وعدد الكراتين لكل نقطة: __\nأبعاد الكرتون ووزنه: __\nأرجو مقارنة التسعير لكل رحلة بالتسعير لكل نقطة تسليم على المسار نفسه. يرجى بيان رسوم الزيارات المتكررة والانتظار والمناولة ودخول الموقع والإجمالي شاملاً التوصيل في كل عرض." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "bilingual-gift-cards-late-name-changes" -}}
   {{- $intro = "Hello MUSE, could you quote a correction to bilingual gift cards?" -}}
   {{- $fields = "Affected sets / total sets: __\nApproved file version (no names needed): __\nLine to correct (Arabic, English or both): __\nName printed on (card, lid, other): __\nBox open or sealed: __\nApproval deadline and time zone: __\nDelivery city and date: __\nPlease separate proof, reprint and repacking charges." -}}

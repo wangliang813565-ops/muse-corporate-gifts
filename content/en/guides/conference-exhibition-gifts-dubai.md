@@ -19,7 +19,7 @@ author: "MUSE Gift Team"
 imageFit: "contain"
 seoTitle: "Conference & Exhibition Gifts Dubai | Plan Stand Quantities"
 date: "2026-12-14T16:49:23+04:00"
-lastmod: "2026-12-14T16:49:23+04:00"
+lastmod: "2026-12-22T08:01:57+04:00"
 ---
 
 ## Split the stock between two sessions
@@ -47,5 +47,7 @@ Now consider 14 booked clients and four speakers. Two speakers are also booked c
 Ask the organiser which gate takes deliveries, who books the unloading slot and whether the carrier can reach the stand. If the venue accepts only a central drop, name the person moving each carton to the hall.
 
 Label each carton with the hall, stand, session, contents and carton number. Confirm where afternoon stock can stay until needed and who collects unused boxes after closing.
+
+If stock arrives on two days, [compare delivery charges per trip and per stop](/blog/dubai-event-gifts-split-delivery/) before booking transport.
 
 Use the [supplier quotation template](/guides/corporate-gift-rfq-template-uae/) for separate prices by gift and delivery point. To [request a quote from MUSE](/#gift-brief), select “Event, launch or exhibition” and include the session counts, venue and receiving window in your notes.

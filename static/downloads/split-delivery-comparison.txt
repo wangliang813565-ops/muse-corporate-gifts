@@ -1,0 +1,53 @@
+MUSE   /   TWO-DAY DELIVERY QUOTE COMPARISON
+ميوز   /   مقارنة عرضَي توصيل على يومين
+
+Use one schedule for both quotes. Repeat a row for each handover.
+استخدم جدولاً واحداً للعرضين. أضف صفاً لكل عملية تسليم.
+
+01   SAME SCOPE   /   نطاق موحّد
+Pickup point and venue  /  نقطة التحميل وموقع الفعالية  __________________
+Gifts per carton  /  هدايا في كل كرتون  ______
+Packed carton dimensions and weight  /  أبعاد الكرتون المعبأ ووزنه  __________
+Delivery endpoint and access  /  موضع التسليم وتصريح الدخول  ______________
+Who holds day-two stock?  /  من يخزّن بضاعة اليوم الثاني؟  ______________
+
+Date | Window | Trip | Point | Cartons | Gifts | Receipt reference
+التاريخ | الفترة | الرحلة | النقطة | الكراتين | الهدايا | مرجع الاستلام
+________ | ______ | ____ | ____ | ____ | ____ | ____________
+________ | ______ | ____ | ____ | ____ | ____ | ____________
+________ | ______ | ____ | ____ | ____ | ____ | ____________
+
+Trips ____   Distinct points ____   Handovers ____   Cartons ____   Gifts ____
+الرحلات ____   النقاط المختلفة ____   مرات التسليم ____   الكراتين ____   الهدايا ____
+
+02   OFFER A   /   العرض أ
+Trip rate ____ × chargeable trips ____ = transport ____
+سعر الرحلة ____ × الرحلات المدفوعة ____ = تكلفة النقل ____
+Stops included per trip  /  عدد النقاط المشمولة في كل رحلة  ______
+Extra stops and rate  /  النقاط الإضافية وسعر كل منها  __________
+Free service threshold and exclusions  /  شرط الإعفاء والاستثناءات  __________
+
+03   OFFER B   /   العرض ب
+Stop rate ____ × chargeable handovers ____ = transport ____
+سعر التسليم ____ × مرات التسليم المدفوعة ____ = تكلفة النقل ____
+Return to same point billed again?  /  هل تُحتسب العودة إلى النقطة نفسها؟  ______
+Separate vehicle charge?  /  هل تُضاف رسوم للمركبة؟  ______
+Free service threshold and exclusions  /  شرط الإعفاء والاستثناءات  __________
+
+04   COMPARE   /   المقارنة
+Enter only charges outside the rate. Use the same currency and tax basis.
+أضف الرسوم غير المشمولة فقط. وحّد العملة وأساس احتساب الضريبة.
+Currency and tax basis  /  العملة وأساس الضريبة  ______________
+                                              A               B
+Transport after waivers  /  النقل بعد الإعفاء   ________        ________
+Access and unloading  /  الدخول والتفريغ       ________        ________
+Storage  /  التخزين                           ________        ________
+Other confirmed fees  /  رسوم مؤكدة أخرى       ________        ________
+Total  /  الإجمالي                            ________        ________
+Total per gift  /  الإجمالي لكل هدية           ________        ________
+
+Keep contingent charges separate until triggered.
+افصل الرسوم المشروطة حتى يتحقق شرطها.
+Included waiting time  /  مدة الانتظار المشمولة  __________
+Overtime rate and billing interval  /  سعر الانتظار الإضافي ووحدة احتسابه  ________
+Failed access and redelivery  /  تعذّر الدخول وإعادة التوصيل  __________

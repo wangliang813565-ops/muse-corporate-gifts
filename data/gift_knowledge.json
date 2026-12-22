@@ -142,6 +142,7 @@
       "topic_key": "deduplicate-exhibition-visitor-gifts-and-reserve-speaker-stock-by-session",
       "date": "2026-12-14",
       "published_at": "2026-12-14T16:49:23+04:00",
+      "updated_at": "2026-12-22T08:01:57+04:00",
       "image": "/images/corporate-gifts/v2/eketop.webp",
       "imageWidth": 1200,
       "imageHeight": 1200,
@@ -188,6 +189,7 @@
               "paragraphs": [
                 "Ask the organiser which gate takes deliveries, who books the unloading slot and whether the carrier can reach the stand. If the venue accepts only a central drop, name the person moving each carton to the hall.",
                 "Label each carton with the hall, stand, session, contents and carton number. Confirm where afternoon stock can stay until needed and who collects unused boxes after closing.",
+                "If stock arrives on two days, [compare delivery charges per trip and per stop](/blog/dubai-event-gifts-split-delivery/) before booking transport.",
                 "Use the [supplier quotation template](/guides/corporate-gift-rfq-template-uae/) for separate prices by gift and delivery point. To [request a quote from MUSE](/#gift-brief), select “Event, launch or exhibition” and include the session counts, venue and receiving window in your notes."
               ]
             }
@@ -239,6 +241,7 @@
               "paragraphs": [
                 "اسأل المنظّم عن بوابة التسليم ومن يحجز موعد التفريغ وإمكانية وصول الناقل إلى الجناح. إذا كان الاستلام في نقطة مركزية فقط، فحدّد من سينقل الكراتين إلى القاعة.",
                 "اكتب على كل كرتون رقم القاعة والجناح والجلسة والمحتويات ورقم الكرتون. اتفق على مكان حفظ هدايا المساء ومن يستلم العلب المتبقية بعد الإغلاق.",
+                "إذا وصلت الهدايا على يومين، [قارن التسعير لكل رحلة بالتسعير لكل نقطة تسليم](/ar/blog/dubai-event-gifts-split-delivery/) قبل حجز النقل.",
                 "استخدم [نموذج طلب عرض السعر](/ar/guides/corporate-gift-rfq-template-uae/) لمعرفة تكلفة كل هدية والتوصيل إلى كل نقطة. عند [طلب عرض سعر من ميوز](/ar/#gift-brief)، اختر المناسبة الخاصة بالفعاليات والمعارض وأضف أعداد الحضور لكل جلسة والموقع وفترة الاستلام في الملاحظات."
               ]
             }
@@ -4898,6 +4901,130 @@
         }
       },
       "published_at": "2026-12-21T07:59:04+04:00"
+    },
+    {
+      "id": "dubai-event-gifts-split-delivery",
+      "kind": "blog",
+      "topic_key": "two-day-exhibition-transport-trip-versus-per-handover-rates",
+      "date": "2026-12-22",
+      "slug": "dubai-event-gifts-split-delivery",
+      "image": "/images/corporate-gifts/v2/dubai-event-gifts-split-delivery.webp",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "products": [],
+      "locales": {
+        "en": {
+          "title": "Dubai exhibition gifts over two days: should we pay per trip or per stop?",
+          "seoTitle": "Dubai Exhibition Gifts | Compare Two-Day Delivery Quotes",
+          "description": "Compare two trips with three handovers for 120 exhibition gifts. Check repeat stops, free delivery thresholds and the cost of getting cartons to the stand.",
+          "imageAlt": "Day one sends six cartons to A and two to B. Day two sends four more to A. Twelve cartons hold 120 gifts across two trips and three handovers.",
+          "answer": "For a two-day exhibition in Dubai, give both carriers the same delivery schedule. If one vehicle serves A and B on day one and returns to A on day two, compare two trip charges with three stop charges. Confirm whether the return counts again and whether both quotes cover unloading at the stands.",
+          "sections": [
+            {
+              "title": "How do 120 gifts become three handovers?",
+              "paragraphs": [
+                "In this MUSE planning example, two stands share a venue. Each accepts its own delivery. Pack ten gifts per carton and keep the second day’s stock at the pickup point overnight."
+              ],
+              "bullets": [
+                "Day one, trip 1. Load eight cartons. Stand A signs for six cartons (60 gifts) and stand B signs for two (20 gifts).",
+                "Day two, trip 2. Stand A signs for four more cartons (40 gifts).",
+                "Reconcile 12 cartons against three receipts. A receives 100 gifts across both days and B receives 20."
+              ]
+            },
+            {
+              "title": "Which quote costs less for the same work?",
+              "paragraphs": [
+                "Use the [blank bilingual quote comparison](/downloads/split-delivery-comparison.txt) for these two illustrative offers. Both cover the same pickup, receiving windows, access, unloading and signed handover at each stand. Assume the same tax basis and no extra charges or waivers for the first comparison."
+              ],
+              "bullets": [
+                "Quote A bills each vehicle trip and includes two stops per trip. Multiply the trip rate by 2.",
+                "Quote B bills each completed handover with no separate vehicle charge. Multiply the stop rate by 3, including the second visit to A.",
+                "The totals match when the trip rate equals 1.5 times the stop rate. Below that threshold, A costs less. Above it, B costs less. Add any separately quoted services before comparing actual totals."
+              ]
+            },
+            {
+              "title": "What does “free delivery” cover?",
+              "paragraphs": [
+                "Suppose the carrier waives the full transport charge for each qualifying unit of 60 gifts or more. Applied to the entire 120-gift order, both days qualify. Applied per trip, only the 80-gift run qualifies. Applied per handover, only the first 60 at A qualify. Ask whether a waiver covers the return visit, extra stops and venue access.",
+                "If a quote ends at the loading bay, add the cost of moving the cartons to both stands. Record waiting time and failed-access charges separately until you know whether they apply.",
+                "Use the [exhibition gift planning guide](/guides/conference-exhibition-gifts-dubai/) to check quantities. Then [request both delivery breakdowns from MUSE](/?journal=dubai-event-gifts-split-delivery#gift-brief) with dates, time windows, stand references and carton counts."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Does one venue count as one delivery point?",
+              "a": "Ask where the carrier collects a signature. Two stands signing separately can count as two stops. A single receipt at the loading bay leaves someone else responsible for taking the cartons to the stands."
+            },
+            {
+              "q": "Can we deliver everything on the first day?",
+              "a": "Ask the organiser to confirm overnight storage, access and responsibility for moving the second batch. Compare those costs with the second trip before changing the schedule."
+            }
+          ],
+          "sources": [
+            {
+              "title": "MUSE · Two-day delivery quote comparison, blank bilingual worksheet (TXT)",
+              "url": "https://gifts.aimuse.ae/downloads/split-delivery-comparison.txt"
+            }
+          ]
+        },
+        "ar": {
+          "title": "هدايا معرض في دبي على يومين، هل نحاسب الناقل على كل رحلة أم كل نقطة تسليم؟",
+          "seoTitle": "توصيل هدايا المعارض في دبي | مقارنة تكاليف النقل على يومين",
+          "description": "قارن تكلفة رحلتين بثلاث عمليات تسليم لـ120 هدية. راجع شروط التوصيل المجاني وتكلفة العودة إلى الجناح نفسه ونقل الكراتين من بوابة التحميل.",
+          "imageAlt": "في اليوم الأول يستلم الجناح A ستة كراتين والجناح B كرتونين. في اليوم الثاني يستلم الجناح A أربعة كراتين أخرى. المجموع 120 هدية في 12 كرتوناً ورحلتين وثلاث عمليات تسليم.",
+          "answer": "لمعرض في دبي يمتد يومين، أرسل جدول التسليم نفسه إلى الناقلين. إذا خدمت مركبة واحدة الجناحين A وB في اليوم الأول وعادت إلى الجناح A في اليوم الثاني، فقارن تكلفة رحلتين بتكلفة ثلاث عمليات تسليم. تأكد من طريقة احتساب العودة إلى الجناح نفسه ومن شمول العرضين التفريغ عند الأجنحة.",
+          "sections": [
+            {
+              "title": "كيف نوزّع 120 هدية على ثلاث عمليات تسليم؟",
+              "paragraphs": [
+                "في هذا المثال الذي أعدّته ميوز، يستلم كل جناح شحنته بشكل مستقل في موقع المعرض نفسه. ضع عشر هدايا في كل كرتون واحتفظ بشحنة اليوم الثاني في نقطة التحميل حتى صباح اليوم التالي."
+              ],
+              "bullets": [
+                "الرحلة الأولى في اليوم الأول تحمل ثمانية كراتين. يوقّع الجناح A على استلام ستة كراتين فيها 60 هدية، ويوقّع الجناح B على استلام كرتونين فيهما 20 هدية.",
+                "في الرحلة الثانية في اليوم التالي، يوقّع الجناح A على استلام أربعة كراتين إضافية فيها 40 هدية.",
+                "طابق الكراتين الـ12 مع ثلاثة إيصالات استلام. يحصل الجناح A على 100 هدية خلال اليومين والجناح B على 20 هدية."
+              ]
+            },
+            {
+              "title": "أيّ العرضين أقل تكلفة للخدمة نفسها؟",
+              "paragraphs": [
+                "استخدم [نموذج مقارنة عروض التوصيل باللغتين](/downloads/split-delivery-comparison.txt) لتطبيق المثال. يشمل العرضان الافتراضيان التحميل من الموقع نفسه وفترات الاستلام نفسها والدخول والتفريغ والتسليم بتوقيع عند كل جناح. وحّد أساس احتساب الضريبة وافترض في المقارنة الأولى عدم وجود رسوم إضافية أو إعفاءات."
+              ],
+              "bullets": [
+                "العرض الأول يحاسبك على كل رحلة للمركبة ويشمل نقطتي تسليم في كل رحلة. اضرب سعر الرحلة في 2.",
+                "العرض الثاني يحاسبك على كل عملية تسليم من دون رسوم مستقلة للمركبة. اضرب سعر التسليم في 3، بما في ذلك العودة إلى الجناح A.",
+                "يتساوى الإجماليان عندما يكون سعر الرحلة مرة ونصف سعر التسليم الواحد. إذا كان سعر الرحلة أقل من هذا الحد فالعرض الأول أوفر، وإذا زاد عليه فالعرض الثاني أوفر. أضف الخدمات المسعّرة بشكل منفصل قبل مقارنة الإجماليين الفعليين."
+              ]
+            },
+            {
+              "title": "متى ينطبق التوصيل المجاني؟",
+              "paragraphs": [
+                "لنفترض أن الناقل يعفيك من كامل أجرة النقل عند بلوغ 60 هدية. إذا طبّق الشرط على الطلب بأكمله، يشمل الإعفاء اليومين لأن المجموع 120 هدية. إذا طبّقه على كل رحلة، تُعفى رحلة الـ80 هدية فقط. وإذا طبّقه على كل عملية تسليم، تُعفى الدفعة الأولى من 60 هدية للجناح A فقط. اسأل إن كان الإعفاء يشمل العودة والنقاط الإضافية ودخول المعرض.",
+                "إذا انتهت خدمة الناقل عند منطقة التفريغ، أضف تكلفة نقل الكراتين إلى الجناحين. سجّل رسوم الانتظار وتعذّر الدخول بشكل منفصل حتى تتأكد من انطباقها.",
+                "راجع الكميات في [دليل هدايا المعارض](/ar/guides/conference-exhibition-gifts-dubai/) ثم [اطلب من ميوز تفصيل تكلفة التوصيل بالطريقتين](/ar/?journal=dubai-event-gifts-split-delivery#gift-brief) مع ذكر التواريخ وفترات الاستلام وأرقام الأجنحة وعدد الكراتين."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "هل يُحسب موقع المعرض نقطة تسليم واحدة؟",
+              "a": "اسأل أين يحصل الناقل على توقيع الاستلام. قد يُحسب كل جناح نقطة مستقلة إذا وقّع كل منهما على حدة. أما التوقيع مرة واحدة في منطقة التفريغ فيتطلب تحديد من سينقل الكراتين إلى الأجنحة."
+            },
+            {
+              "q": "هل يمكن توصيل الكمية كاملة في اليوم الأول؟",
+              "a": "اطلب من المنظّم تأكيد مكان التخزين ليلاً وإمكانية الوصول إليه والمسؤول عن نقل الدفعة الثانية. قارن هذه التكاليف بتكلفة الرحلة الثانية قبل تغيير الجدول."
+            }
+          ],
+          "sources": [
+            {
+              "title": "ميوز · نموذج فارغ لمقارنة عرضَي توصيل على يومين باللغتين (TXT)",
+              "url": "https://gifts.aimuse.ae/downloads/split-delivery-comparison.txt"
+            }
+          ]
+        }
+      },
+      "published_at": "2026-12-22T08:01:57+04:00"
     }
   ]
 }
