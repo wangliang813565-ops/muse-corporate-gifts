@@ -1,0 +1,76 @@
+{{ $ar := eq .Lang "ar" }}
+{{ $draft := "Hello MUSE, please review a two-compartment gift box insert and quote a sample. Dimensions in mm (length × width × height).\nInside box with lid closed: {box}\nPacked item in each compartment: {item}\nEdge per side: {edge}, divider: {divider}, base pad: {base}, card and lining: {top}\nUsable space per compartment: {clear}\nTotal clearance per axis: {gap} (negative means interference)\nQuantity: ___\nDelivery city and date: ___" }}
+{{ if $ar }}{{ $draft = "مرحباً ميوز، أرجو مراجعة الحشوة الداخلية لعلبة هدايا بخانتين وتسعير عيّنة. الأبعاد بالملّيمتر (الطول × العرض × الارتفاع).\nأبعاد العلبة الداخلية والغطاء مغلق: {box}\nالمنتج المغلّف في كل خانة: {item}\nالحافة لكل جانب: {edge}، الفاصل: {divider}، وسادة القاعدة: {base}، البطاقة والبطانة: {top}\nالمساحة المتاحة لكل خانة: {clear}\nالخلوص الإجمالي لكل بُعد: {gap} (القيمة السالبة تعني وجود تداخل)\nالكمية: ___\nمدينة التسليم وتاريخه: ___" }}{{ end }}
+{{ $example := $draft }}
+{{ range $key, $value := dict "box" "240 × 160 × 60" "item" "108 × 142 × 52" "edge" "8" "divider" "4" "base" "6" "top" "3" "clear" "110 × 144 × 51" "gap" "+2 / +2 / −1" }}
+  {{ $example = replace $example (printf "{%s}" $key) $value }}
+{{ end }}
+{{ $contact := printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (urlquery (printf "%s\n%s" $example .Permalink)) }}
+<style>
+  #insert-clearance{margin-block:24px;padding:clamp(14px,2vw,26px);background:#f1ede5;border-inline-start:3px solid #723b42;color:#2b211e;font-size:15px;line-height:1.5}
+  #insert-clearance h2{margin:0 0 5px;padding:0;border:0;font:400 clamp(22px,3vw,28px)/1.25 Georgia,serif}
+  [dir=rtl] #insert-clearance h2{font-family:inherit;line-height:1.5}
+  .ic-pair,.ic-row,.ic-result{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ic-pair{gap:20px}
+  #insert-clearance fieldset{min-width:0;margin:14px 0 0;padding:0;border:none}
+  #insert-clearance legend{padding:0;margin-bottom:4px;font-weight:600}
+  .ic-row,.ic-result{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;font-size:14px}
+  .ic-trim{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ic-row input{display:block;width:100%;height:44px;margin-top:4px;border:1px solid #95897a;padding-inline:9px;background:white;color:#2b211e;opacity:1;font:500 17px var(--font-body);border-radius:0}
+  .ic-row input:focus-visible{outline:2px solid #723b42;outline-offset:2px}
+  [dir=rtl] .ic-row input{text-align:right}
+  .ic-row input[aria-invalid=true]{border:2px solid #93231d}
+  .ic-result{border-top:1px solid #cdbfad;margin-top:16px;padding-top:12px;align-items:start}
+  .ic-result bdi{font-size:clamp(17px,2vw,22px);font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .ic-result [data-gap]{color:#723b42;font-size:16px}
+  #insert-clearance [data-fit]{display:block;margin-top:8px}
+  #insert-clearance [data-state=negative],#insert-clearance [data-state=error]{color:#8a1c1c}
+  .ic-action{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+  .ic-action span{flex:1 1 280px;font-size:14px;color:#574942}
+  .ic-action a:not([hidden]){display:inline-block;padding:11px 16px;background:#2b211e;color:white;text-align:center;text-decoration:none}
+  .ic-action a:hover{background:#723b42}
+  @media(max-width:760px){.ic-pair{display:block}.ic-row,.ic-result{gap:8px}.ic-trim{grid-template-columns:repeat(2,minmax(0,1fr))}.ic-action a{flex:auto}.ic-result bdi{display:block}}
+</style>
+<section id="insert-clearance" aria-labelledby="ic-heading" data-source="{{ .Permalink }}" data-draft="{{ $draft }}">
+  <h2 id="ic-heading">{{ if $ar }}احسب المساحة المتاحة في كل خانة{{ else }}Check the space in each compartment{{ end }}</h2>
+  <div>{{ if $ar }}جميع الأبعاد بالملّيمتر. يقسم الفاصل الأوسط طول العلبة بالتساوي، ويوضع منتج مغلّف واحد في كل خانة بالاتجاه نفسه.{{ else }}All dimensions in mm. A central divider splits the length equally. Each side holds one identical packed item in the same orientation.{{ end }}</div>
+  {{ $axes := cond $ar (slice "الطول" "العرض" "الارتفاع") (slice "Length" "Width" "Height") }}
+  {{ $keys := slice "L" "W" "H" }}
+  <div class="ic-pair">
+    {{ range $group := slice (slice "box" "Inside box with lid closed" "داخل العلبة والغطاء مغلق" "240" "160" "60") (slice "item" "Packed item" "المنتج مع تغليفه" "108" "142" "52") }}
+      <fieldset>
+        <legend>{{ index $group (cond $ar 2 1) }}</legend>
+        <div class="ic-row">
+          {{ range $i, $axis := $axes }}
+            <label>{{ $axis }}<input data-mm="{{ index $group 0 }}{{ index $keys $i }}" value="{{ index $group (add $i 3) }}" inputmode="decimal" dir="ltr" aria-describedby="ic-fit" autocomplete="off" disabled></label>
+          {{ end }}
+        </div>
+      </fieldset>
+    {{ end }}
+  </div>
+  <fieldset>
+    <legend>{{ if $ar }}سماكات الحشوة والتغليف{{ else }}Insert and packing thicknesses{{ end }}</legend>
+    <div class="ic-row ic-trim">
+      {{ range $field := slice (slice "edge" "Edge on each side" "الحافة لكل جانب" "8") (slice "divider" "Centre divider" "الفاصل الأوسط" "4") (slice "base" "Base pad" "وسادة القاعدة" "6") (slice "top" "Top card and lining" "البطاقة والبطانة العلوية" "3") }}
+        <label>{{ index $field (cond $ar 2 1) }}<input data-mm="{{ index $field 0 }}" value="{{ index $field 3 }}" inputmode="decimal" dir="ltr" aria-describedby="ic-fit" autocomplete="off" disabled></label>
+      {{ end }}
+    </div>
+  </fieldset>
+  <div role="status" aria-atomic="true">
+    <div class="ic-result">
+      {{ range $i, $axis := $axes }}
+        <div>{{ $axis }} {{ if $ar }}المتاح{{ else }}available{{ end }}<br>
+          <bdi dir="ltr" data-clear="{{ index $keys $i }}">{{ index (slice "110" "144" "51") $i }}</bdi>
+          <bdi dir="ltr" data-gap="{{ index $keys $i }}">{{ index (slice "+2" "+2" "−1") $i }}</bdi>
+        </div>
+      {{ end }}
+    </div>
+    <strong data-fit id="ic-fit" data-state="negative">{{ if $ar }}يتجاوز ارتفاع المنتج المساحة المتاحة بمقدار ١ مم عند إغلاق الغطاء.{{ else }}The packed item is 1 mm too tall with the lid closed.{{ end }}</strong>
+  </div>
+  <div class="ic-action">
+    <span>{{ if $ar }}الرقم الثاني هو الخلوص الإجمالي لكل بُعد. تشير القيمة السالبة إلى تداخل. تحقّق من التفاوتات وإغلاق الغطاء على عيّنة فعلية.{{ else }}The second number shows total clearance along each axis. A negative value means interference. Check tolerances and lid closure on a physical sample.{{ end }}</span>
+    <a data-send-link href="{{ $contact }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}راجع طلب العيّنة في واتساب{{ else }}Review sample request in WhatsApp{{ end }} ↗</a>
+  </div>
+</section>
+{{ $script := resources.FromString "js/insert-clearance.js" (readFile "static/js/insert-clearance.js") | fingerprint }}
+<script defer src="{{ $script.RelPermalink }}"></script>

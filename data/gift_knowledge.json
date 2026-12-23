@@ -1031,7 +1031,7 @@
                 "Record the model, regional version, colour and included accessories. Check phone, app, cable and charger compatibility against the selected manufacturer specifications where relevant.",
                 "Test the agreed functions on the branded sample. Check that decoration and inserts do not obstruct controls, ports, sensors, ventilation or normal use.",
                 "Proof the actual artwork version, logo position and recipient names in English and Arabic. Inspect finish and legibility under normal viewing conditions.",
-                "Pack the actual product and accessories in the proposed box. Check fit, protection, opening, contents and instructions; confirm that the recipient can identify what is included.",
+                "Pack the actual product and accessories in the proposed box. [Check the divider and lid clearance](/blog/gift-box-insert-clearance-check/) with the final wrapping in place. Review protection, opening and instructions. Confirm that the recipient can identify and remove each item.",
                 "Keep the sample identifier, specification, dated approval, photos, agreed tolerances and unresolved points together. Reapprove substitutions of product, accessory, decoration or packaging before production."
               ]
             }
@@ -1159,7 +1159,7 @@
                 "سجّل الطراز والإصدار الإقليمي واللون والملحقات. تحقّق عند الحاجة من توافق الهاتف والتطبيق والكابل والشاحن مع مواصفات الشركة المصنّعة للمنتج المختار.",
                 "اختبر الوظائف المتفق عليها على العينة بعد تطبيق العلامة. تأكّد من أن الزخرفة والحامل الداخلي لا تعيق الأزرار أو المنافذ أو المستشعرات أو التهوية أو الاستخدام المعتاد.",
                 "دقّق إصدار التصميم الفعلي وموضع الشعار وأسماء المستلمين بالعربية والإنجليزية. افحص التشطيب ووضوح القراءة في ظروف مشاهدة عادية.",
-                "ضع المنتج والملحقات الفعلية داخل الصندوق المقترح. افحص الملاءمة والحماية والفتح والمحتويات والتعليمات، وتأكد من قدرة المستلم على معرفة ما تتضمنه المجموعة.",
+                "ضع المنتج والملحقات الفعلية داخل الصندوق المقترح. [راجع سماكة الفاصل والفراغ تحت الغطاء](/ar/blog/gift-box-insert-clearance-check/) بعد التغليف النهائي. افحص الحماية وطريقة الفتح والتعليمات، وتأكد من قدرة المستلم على تمييز كل قطعة وإخراجها.",
                 "احتفظ بمعرّف العينة والمواصفات والاعتماد المؤرّخ والصور والتفاوتات المقبولة والنقاط المعلّقة معاً. أعد اعتماد أي بديل للمنتج أو الملحق أو الزخرفة أو التغليف قبل الإنتاج."
               ]
             }
@@ -1194,7 +1194,7 @@
           ]
         }
       },
-      "updated_at": "2026-12-12T15:59:04+04:00"
+      "updated_at": "2026-12-23T08:02:23+04:00"
     },
     {
       "id": "premium-technology-gifts",
@@ -5025,6 +5025,134 @@
         }
       },
       "published_at": "2026-12-22T08:01:57+04:00"
+    },
+    {
+      "id": "gift-box-insert-clearance-check",
+      "kind": "blog",
+      "topic_key": "two-bay-insert-divider-and-loaded-lid-interference",
+      "date": "2026-12-23",
+      "slug": "gift-box-insert-clearance-check",
+      "image": "/images/corporate-gifts/v2/gift-box-insert-clearance-check.webp",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "products": [],
+      "locales": {
+        "en": {
+          "title": "Why won’t the gift box close when both items fit the insert?",
+          "seoTitle": "Gift Box Insert Clearance | Check Divider Width and Lid Fit",
+          "description": "Measure the inside of a gift box, subtract the divider and lining, then check the loaded height. Try a two-compartment example where the lid needs one more millimetre.",
+          "imageAlt": "Empty box interior 240 × 160 × 60 mm. With the insert fitted, each compartment is 110 × 144 mm with 51 mm of height for a 52 mm pack.",
+          "answer": "Measure the finished box inside, then subtract the space taken by the insert, divider and layers above and below each gift. In this example both packs fit side by side, but each needs 52 mm of height where only 51 mm is available. Check a fully packed sample before approving the box.",
+          "sections": [
+            {
+              "title": "Which dimensions should you request from the box maker?",
+              "paragraphs": [
+                "Ask for the internal length and width between the finished walls and the height from the inside floor to the underside of the closed lid. Outer dimensions include the box construction. Measure each gift in its final wrapping, including any raised seam or ribbon.",
+                "Read the [MUSE measurement drawing](/images/corporate-gifts/v2/gift-box-insert-clearance-check.webp) from left to right. The left side shows the empty box. The right side shows the loaded layout from above and in section. All dimensions are hypothetical, in millimetres."
+              ]
+            },
+            {
+              "title": "How much room does the divider take?",
+              "paragraphs": [
+                "Start with a 240 × 160 × 60 mm interior. The insert takes 8 mm along each edge. One 4 mm divider runs across the width and splits the length into two equal compartments. Each wrapped gift measures 108 × 142 × 52 mm in the orientation shown."
+              ],
+              "bullets": [
+                "Length per compartment: (240 − 8 − 8 − 4) ÷ 2 = 110 mm. Ignoring the divider would overstate each opening by 2 mm.",
+                "Width per compartment: 160 − 8 − 8 = 144 mm. The pack leaves 2 mm overall in each horizontal direction, or 1 mm on each side if centred.",
+                "Height under the lid: 60 − 6 for the base pad − 3 for the card and top lining = 51 mm. The full stack needs 6 + 52 + 3 = 61 mm."
+              ]
+            },
+            {
+              "title": "What changes if the pack is 1 mm thinner?",
+              "paragraphs": [
+                "Try the [insert calculator](#insert-clearance). Change only the pack height from 52 to 51 to 50 mm. The calculated space above it goes from −1 to 0 to +1 mm. At zero, the layers meet exactly on paper. Even a positive result needs a physical check against the agreed tolerances.",
+                "If the supplier gives you finished compartment measurements, compare the wrapped gift directly with those measurements. Deduct only layers that were absent when the measurements were taken."
+              ]
+            },
+            {
+              "title": "How do you check the loaded sample?",
+              "paragraphs": [
+                "Place both wrapped items, the final card and all accessories in their intended positions. Lower the lid without forcing it. Check for raised corners, a bow in the lid or an imprint on the card. Reopen the box and check that each item lifts out without pulling the divider loose.",
+                "Record the sample version and photograph the empty interior and the loaded box with a ruler in view. Follow the [customisation guide](/guides/corporate-gift-customisation/) for approval. [Send MUSE your wrapped item sizes](/?journal=gift-box-insert-clearance-check#gift-brief) with the layout and quantity to request an insert and lid check."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "Can I divide the usable length by two for different gifts?",
+              "a": "Only if the divider is centred and the openings are equal. For an offset divider, measure each opening separately and check the intended gift in that opening."
+            },
+            {
+              "q": "Is 1 mm of space on each side enough?",
+              "a": "The 1 mm in the drawing is the result of this example. Agree fit and removal requirements with the supplier, then test the actual insert and wrapped products together."
+            }
+          ],
+          "sources": [
+            {
+              "title": "MUSE · Empty and loaded gift box measurement drawing (mm)",
+              "url": "https://gifts.aimuse.ae/images/corporate-gifts/v2/gift-box-insert-clearance-check.webp"
+            }
+          ]
+        },
+        "ar": {
+          "title": "لماذا لا تُغلق علبة الهدايا رغم أن القطعتين تدخلان في الحامل الداخلي؟",
+          "seoTitle": "مقاسات علبة الهدايا | حساب سماكة الفاصل واختبار إغلاق الغطاء",
+          "description": "قِس العلبة من الداخل واطرح سماكة الفاصل والبطانة، ثم راجع الارتفاع بعد التعبئة. جرّب مثالاً لخانتين ينقصهما مليمتر واحد لإغلاق الغطاء.",
+          "imageAlt": "أبعاد العلبة الفارغة من الداخل 240 × 160 × 60 مم. بعد تركيب الحامل تبلغ أبعاد كل خانة 110 × 144 مم، وارتفاعها المتاح 51 مم لقطعة بارتفاع 52 مم.",
+          "answer": "قِس العلبة من الداخل بعد التشطيب، ثم اطرح المساحة التي يشغلها الحامل والفاصل والطبقات فوق كل هدية وتحتها. في هذا المثال تتسع الخانتان للقطعتين جنباً إلى جنب، لكن ارتفاع كل قطعة 52 مم والمتاح 51 مم فقط. اختبر إغلاق عيّنة مكتملة التعبئة قبل اعتماد العلبة.",
+          "sections": [
+            {
+              "title": "ما المقاسات التي تطلبها من صانع العلبة؟",
+              "paragraphs": [
+                "اطلب الطول والعرض بين الجدران الداخلية بعد التشطيب، والارتفاع من القاع الداخلي إلى السطح السفلي للغطاء عند إغلاقه. تشمل الأبعاد الخارجية سماكة هيكل العلبة. قِس كل هدية بتغليفها النهائي مع أي حافة بارزة أو شريط.",
+                "يُظهر [رسم القياسات من ميوز](/images/corporate-gifts/v2/gift-box-insert-clearance-check.webp) العلبة الفارغة يساراً والعلبة بعد التعبئة يميناً، من الأعلى وفي مقطع جانبي. جميع المقاسات افتراضية وبالمليمتر."
+              ]
+            },
+            {
+              "title": "كم يشغل الفاصل من المساحة؟",
+              "paragraphs": [
+                "لنفترض أن أبعاد العلبة الداخلية 240 × 160 × 60 مم. يشغل إطار الحامل 8 مم عند كل حافة. يمتد فاصل واحد بسماكة 4 مم عبر عرض العلبة فيقسّم طولها إلى خانتين متساويتين. أبعاد كل هدية مغلّفة 108 × 142 × 52 مم بالاتجاه الموضّح."
+              ],
+              "bullets": [
+                "طول الخانة الواحدة 110 مم بعد طرح 8 مم من كل طرف و4 مم للفاصل من أصل 240 مم، ثم قسمة الباقي على اثنين. إغفال الفاصل يزيد الطول المحسوب لكل خانة بمقدار 2 مم.",
+                "عرض الخانة 144 مم بعد طرح 8 مم من كل جانب من أصل 160 مم. يتبقى 2 مم إجمالاً في كل اتجاه أفقي، أي 1 مم عند كل جانب إذا توسّطت القطعة الخانة.",
+                "من ارتفاع العلبة البالغ 60 مم اطرح 6 مم للوسادة السفلية و3 مم للبطاقة والبطانة العلوية معاً. يتبقى 51 مم للقطعة، بينما يبلغ الارتفاع الإجمالي مع القطعة المغلّفة 61 مم."
+              ]
+            },
+            {
+              "title": "ماذا يتغيّر إذا قلّ ارتفاع القطعة المغلّفة بمقدار مليمتر؟",
+              "paragraphs": [
+                "جرّب [حاسبة الحامل الداخلي](#insert-clearance). غيّر ارتفاع القطعة وحده من 52 إلى 51 ثم إلى 50 مم. تتحوّل النتيجة من عجز بمقدار 1 مم إلى تلامس نظري بلا فراغ، ثم إلى فراغ بمقدار 1 مم. حتى مع وجود فراغ، اختبر العيّنة الفعلية وفق التفاوتات المتفق عليها.",
+                "إذا أعطاك المورّد مقاسات الخانة الصافية بعد التشطيب، فقارنها مباشرة بالقطعة المغلّفة. اطرح فقط سماكة الطبقات التي لم تكن موجودة عند القياس."
+              ]
+            },
+            {
+              "title": "كيف تختبر إغلاق العيّنة بعد التعبئة؟",
+              "paragraphs": [
+                "ضع القطعتين بتغليفهما والبطاقة النهائية وجميع الملحقات في أماكنها. أغلق الغطاء من دون ضغط وتحقّق من استواء الزوايا وعدم تقوّس الغطاء أو ظهور أثر ضغط على البطاقة. افتح العلبة مجدداً وجرّب رفع كل قطعة من دون تحريك الفاصل.",
+                "سجّل إصدار العيّنة وصوّر العلبة من الداخل فارغة ثم بعد التعبئة مع إظهار مسطرة في الصورتين. راجع [دليل التخصيص](/ar/guides/corporate-gift-customisation/) للاعتماد، ثم [أرسل إلى ميوز أبعاد القطع بعد التغليف](/ar/?journal=gift-box-insert-clearance-check#gift-brief) مع ترتيبها والكمية المطلوبة لمراجعة الحامل وإغلاق الغطاء."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "هل أقسم الطول المتاح على اثنين إذا كانت الهديتان مختلفتين؟",
+              "a": "تصح القسمة إذا كان الفاصل في المنتصف والخانتان متساويتين. إذا كان الفاصل أقرب إلى أحد الطرفين، فقِس كل خانة على حدة وجرّب الهدية المخصّصة لها."
+            },
+            {
+              "q": "هل يكفي فراغ قدره 1 مم عند كل جانب؟",
+              "a": "هذا الفراغ ناتج عن أبعاد المثال. اتفق مع المورّد على مدى ثبات القطعة وسهولة إخراجها، ثم اختبر الحامل الفعلي مع القطع المغلّفة."
+            }
+          ],
+          "sources": [
+            {
+              "title": "ميوز · رسم قياسات علبة الهدايا فارغة وبعد التعبئة بالمليمتر",
+              "url": "https://gifts.aimuse.ae/images/corporate-gifts/v2/gift-box-insert-clearance-check.webp"
+            }
+          ]
+        }
+      },
+      "published_at": "2026-12-23T08:02:23+04:00"
     }
   ]
 }

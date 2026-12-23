@@ -101,6 +101,7 @@
   <figure class="gk-hero{{ if eq .Params.imageFit "contain" }} gk-hero--contain{{ end }}"><img src="{{ .Params.image }}" alt="{{ .Params.imageAlt | default .Description }}" width="{{ .Params.imageWidth | default 1536 }}" height="{{ .Params.imageHeight | default 1024 }}" fetchpriority="high"></figure>
   {{ end }}
   {{ if .Params.occasionIndex }}{{ partial "gift-occasion-matrix.html" . }}{{ end }}
+  {{ if eq .Params.knowledgeId "gift-box-insert-clearance-check" }}{{ partial "insert-clearance.html" . }}{{ end }}
   <div class="gk-reading"><aside class="gk-toc"><p>{{ if eq $lang "ar" }}في هذا الدليل{{ else }}In this guide{{ end }}</p>{{ .TableOfContents }}</aside><div class="gk-body">{{ .Content }}</div></div>
   {{ if not (in (slice "corporate-gift-moq-calculator-uae" "corporate-gift-sets-dubai") .Params.knowledgeId) }}{{ partial "gift-team.html" . }}{{ end }}
   {{ if in (slice "corporate-gift-selection" "corporate-gift-customisation" "vip-corporate-gifts-dubai" "premium-technology-gifts" "coffee-gifts-picopresso-timemore-qahwa") .Params.knowledgeId }}

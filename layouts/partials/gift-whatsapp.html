@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "gift-box-insert-clearance-check" -}}
+  {{- $intro = "Hello MUSE, please quote a fitted gift box and a packed sample." -}}
+  {{- $fields = "Wrapped item dimensions in mm (L × W × H): __\nItems per box and layout: __\nInternal box dimensions with lid closed, if known: __\nInsert, divider, lining and card: __\nQuantity, city and date: __\nPlease check each compartment and show the closed sample with all contents in place." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أودّ تسعير علبة هدايا بحامل داخلي وعيّنة معبّأة." -}}
+    {{- $fields = "أبعاد كل قطعة بعد تغليفها بالملم (الطول × العرض × الارتفاع): __\nعدد القطع في العلبة وترتيبها: __\nأبعاد العلبة الداخلية والغطاء مغلق إن عُرفت: __\nالحامل والفاصل والبطانة والبطاقة: __\nالكمية والمدينة والموعد: __\nيرجى التحقق من أبعاد كل حجرة وإرسال صورة للعيّنة المغلقة بكامل محتوياتها." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "dubai-event-gifts-split-delivery" -}}
   {{- $intro = "Hello MUSE, please quote two-day exhibition gift delivery in Dubai." -}}
   {{- $fields = "Venue and handover points: __\nDay 1 date, time slots and cartons per stop: __\nDay 2 date, time slots and cartons per stop: __\nCarton dimensions and weight: __\nPlease compare a per-trip quote with a per-stop quote for the same route. Include repeat visits, waiting, handling, venue access and the full delivered total for each option." -}}
