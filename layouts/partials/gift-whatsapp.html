@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "onboarding-gifts-late-starters" -}}
+  {{- $intro = "Hello MUSE, please quote welcome kits for staggered start dates." -}}
+  {{- $fields = "Total kits and shared branded items: __\nCards approved now / on hold / blank spares (counts only, no names): __\nLatest approval version and next print date: __\nDelivery city and dates by batch: __\nPlease separate the cost of the kits, each card print run, storage and each delivery." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أودّ عرض سعر لأطقم ترحيب بموظفين يباشرون العمل في مواعيد مختلفة." -}}
+    {{- $fields = "إجمالي الأطقم والقطع المشتركة التي تحمل الشعار: __\nعدد البطاقات المعتمدة الآن والمؤجلة والاحتياطية الفارغة (من دون أسماء): __\nرقم آخر نسخة معتمدة وموعد الطباعة المقبل: __\nمدينة التسليم وموعد كل دفعة: __\nيرجى تفصيل تكلفة الأطقم وكل دفعة طباعة للبطاقات والتخزين وكل عملية توصيل." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "gift-box-insert-clearance-check" -}}
   {{- $intro = "Hello MUSE, please quote a fitted gift box and a packed sample." -}}
   {{- $fields = "Wrapped item dimensions in mm (L × W × H): __\nItems per box and layout: __\nInternal box dimensions with lid closed, if known: __\nInsert, divider, lining and card: __\nQuantity, city and date: __\nPlease check each compartment and show the closed sample with all contents in place." -}}

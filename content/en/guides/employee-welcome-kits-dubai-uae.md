@@ -20,7 +20,7 @@ imageFit: "contain"
 seoTitle: "Employee Welcome Kits Dubai | UAE Onboarding Planner | MUSE"
 imageAlt: "Brown zip-around folio with stationery pockets and a matching card holder"
 date: "2026-12-12T17:24:50+04:00"
-lastmod: "2026-12-12T17:24:50+04:00"
+lastmod: "2026-12-24T08:03:57+04:00"
 ---
 
 ## What goes in the box on day one?
@@ -37,7 +37,7 @@ Pack **20 kits for Dubai** with 16 named and four blank cards. Pack **13 kits fo
 
 ## What if someone changes their start date?
 
-Keep the company logo on a common sleeve and the employee name on a card that slides out. If a starter moves from one office to another, transfer their kit and card together. Update both office counts before closing the cartons.
+Keep the company logo on a common sleeve and the employee name on a card that slides out. If a start date slips, [check which cards to print in each batch](/blog/onboarding-gifts-late-starters/). If a starter moves from one office to another, transfer their kit and card together. Update both office counts before closing the cartons.
 
 For Arabic and English names, ask the employee to approve the spelling and display order. Use a sample name to check the layout before printing. [Check the bilingual name proof](/blog/arabic-english-name-personalisation-gifts/).
 

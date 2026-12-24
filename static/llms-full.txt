@@ -471,7 +471,7 @@ Suppose 18 people start in Dubai and 12 in Abu Dhabi. Dubai needs two spare kits
 Pack **20 kits for Dubai** with 16 named and four blank cards. Pack **13 kits for Abu Dhabi** with 11 named and two blank cards. The full order is **33 kits, 27 named cards and six blanks**. This example uses one card per box.
 
 ### What if someone changes their start date?
-Keep the company logo on a common sleeve and the employee name on a card that slides out. If a starter moves from one office to another, transfer their kit and card together. Update both office counts before closing the cartons.
+Keep the company logo on a common sleeve and the employee name on a card that slides out. If a start date slips, [check which cards to print in each batch](/blog/onboarding-gifts-late-starters/). If a starter moves from one office to another, transfer their kit and card together. Update both office counts before closing the cartons.
 For Arabic and English names, ask the employee to approve the spelling and display order. Use a sample name to check the layout before printing. [Check the bilingual name proof](/blog/arabic-english-name-personalisation-gifts/).
 
 ### How to compare supplier quotes
@@ -503,7 +503,7 @@ https://gifts.aimuse.ae/ar/guides/employee-welcome-kits-dubai-uae/
 جهّز **٢٠ طقماً لدبي** مع ١٦ بطاقة بالاسم وأربع بطاقات فارغة، و**١٣ طقماً لأبوظبي** مع ١١ بطاقة بالاسم وبطاقتين فارغتين. يصبح الإجمالي **٣٣ طقماً و٢٧ بطاقة بالاسم وست بطاقات فارغة** بواقع بطاقة واحدة لكل علبة.
 
 ### ماذا لو تغيّر موعد المباشرة؟
-استخدم غلافاً موحّداً يحمل شعار الشركة وضع اسم الموظف على بطاقة يسهل سحبها. إذا انتقل الموظف إلى مكتب آخر، انقل الطقم والبطاقة معاً وعدّل العدد في المكتبين قبل إغلاق كراتين الشحن.
+استخدم غلافاً موحّداً يحمل شعار الشركة وضع اسم الموظف على بطاقة يسهل سحبها. إذا تأجّلت المباشرة، [راجع البطاقات المطلوب طبعها في كل دفعة](/ar/blog/onboarding-gifts-late-starters/). إذا انتقل الموظف إلى مكتب آخر، انقل الطقم والبطاقة معاً وعدّل العدد في المكتبين قبل إغلاق كراتين الشحن.
 للبطاقات بالعربية والإنجليزية، اطلب من الموظف اعتماد تهجئة الاسم وترتيبه. جرّب اسماً افتراضياً عند مراجعة التنسيق قبل الطباعة. [راجع خطوات اعتماد الأسماء باللغتين](/ar/blog/arabic-english-name-personalisation-gifts/).
 
 ### كيف تقارن عروض الأسعار؟
@@ -2793,6 +2793,80 @@ https://gifts.aimuse.ae/ar/blog/gift-box-insert-clearance-check/
 
 ### مراجع
 - [ميوز · رسم قياسات علبة الهدايا فارغة وبعد التعبئة بالمليمتر](https://gifts.aimuse.ae/images/corporate-gifts/v2/gift-box-insert-clearance-check.webp)
+
+## Which parts of a welcome kit can we print if a start date changes?
+https://gifts.aimuse.ae/blog/onboarding-gifts-late-starters/
+Print the company sleeves first if the design and quantity are approved and the sleeves carry no names or dates. Print cards only for starters whose names and start dates HR has confirmed for this batch. Keep a blank card with each deferred kit and leave the box unsealed.
+
+### Can the same card go through the printer twice?
+Ask the printer to test adding a name to the finished card stock. If the coating or format rules that out, reserve unprinted stock for the later run. Keep dates off shared items so a change of week leaves the sleeve usable.
+In this worked example, HR approves 12 identical sleeves and one card per kit. Eight people are ready to start and four have postponed. The printer can add names later. All changes below affect only the four unprinted cards.
+
+### How many new cards does each list authorise?
+Print the quantity in **Print now** once per approved version. The last three columns show the balance after each run. Held blanks belong to deferred starters. Spare blanks are free for future use.
+| List | Print now | Named | Held | Spare |
+| --- | ---: | ---: | ---: | ---: |
+| V1 | **8** | 8 | 4 | 0 |
+| V2 | **1** | 9 | 2 | 1 |
+| V3 | **2** | 11 | 0 | 1 |
+At V2 the printer needs one new name. The eight cards from V1 still count. Nine named cards plus two held blanks and one spare account for all 12 kits.
+
+### What happened to the four delayed starts?
+At V2, HR reviews all four places before sending the next instruction.
+- **Two postponements.** Keep two kits reserved. Set the next review date and leave both cards blank.
+- **One cancellation.** Nobody takes this place. Move the kit and its blank card into spare stock.
+- **One replacement.** Close the original entry and reuse that kit. Once HR approves the replacement’s name and start date, print one card.
+- **Final release at V3.** Both postponed starters confirm. Print two more cards. The three runs add up to 8 + 1 + 2 = 11, leaving one blank spare.
+
+### What should HR send with each revision?
+Use the [bilingual print release sheet](/downloads/onboarding-release-sheet.txt) to record the version it replaces, the cut-off, the new print quantity and the next review. Ask the printer to confirm what has already been printed before releasing the next batch. Approve dispatch separately.
+For the delivery split, use the [employee welcome kit guide](/guides/employee-welcome-kits-dubai-uae/). To compare quotes, [send MUSE the fixed sleeve count, cards to print now, pending quantity and required dates](/?journal=onboarding-gifts-late-starters#gift-brief). Ask about minimum quantities and setup charges for later runs. Leave employee details out of the enquiry.
+
+### What if a start date moves after the card is printed?
+If the card still applies and carries no old date, hold it with the kit. If it must be replaced, set it aside and record the replacement separately. Check the blank stock again before authorising another run.
+
+### Does a replacement always need an extra kit?
+A replacement can use the original kit if it is still available and the contents suit the new starter. Check any personalised items before you reassign it.
+
+### References
+- [MUSE · Blank HR print release sheet in English and Arabic](https://gifts.aimuse.ae/downloads/onboarding-release-sheet.txt)
+
+## ماذا نطبع من طقم الترحيب إذا تأجّل موعد مباشرة الموظف؟
+https://gifts.aimuse.ae/ar/blog/onboarding-gifts-late-starters/
+اطبع أولاً الأغلفة التي تحمل شعار الشركة وحده إذا اعتُمد التصميم والعدد وخلت الأغلفة من الأسماء والتواريخ. اطبع بطاقات هذه الدفعة لمن أكّدت الموارد البشرية أسماءهم ومواعيد مباشرتهم فقط. اترك بطاقة فارغة مع كل طقم مؤجّل وأبقِ العلبة مفتوحة.
+
+### هل يمكن إضافة الاسم إلى البطاقة في دفعة لاحقة؟
+اطلب من المطبعة تجربة طباعة اسم على البطاقة بعد تشطيبها. إذا كان الطلاء أو المقاس لا يسمح بذلك، فاحجز ورقاً غير مطبوع للدفعة التالية. اترك التاريخ خارج التصميم الموحّد ليظل الغلاف صالحاً إذا تغيّر أسبوع المباشرة.
+في هذا المثال الافتراضي، اعتمدت الموارد البشرية 12 غلافاً موحّداً وبطاقة واحدة لكل طقم. تأكّدت مباشرة ثمانية موظفين وتأجّلت مباشرة أربعة. يمكن للمطبعة إضافة الأسماء لاحقاً، وجميع التغييرات الآتية تخصّ البطاقات الأربع الفارغة فقط.
+
+### كم بطاقة جديدة نطبع مع كل نسخة من القائمة؟
+اطبع الكمية في عمود **اطبع الآن** مرّة واحدة لكل نسخة معتمدة. تبيّن الأعمدة الثلاثة الأخيرة الرصيد بعد الطباعة. البطاقة المحجوزة فارغة وتخصّ موظفاً تأجّلت مباشرته، أمّا الاحتياطية فمتاحة للاستخدام لاحقاً.
+| النسخة | اطبع الآن | بالاسم | محجوزة | احتياطية |
+| --- | ---: | ---: | ---: | ---: |
+| V1 | **8** | 8 | 4 | 0 |
+| V2 | **1** | 9 | 2 | 1 |
+| V3 | **2** | 11 | 0 | 1 |
+في النسخة الثانية، تطبع المطبعة بطاقة واحدة فقط وتبقى البطاقات الثماني السابقة صالحة. بذلك يتوزّع مجموع الأطقم الاثني عشر بين تسع بطاقات بالاسم وبطاقتين محجوزتين وبطاقة احتياطية.
+
+### ماذا حدث للأطقم الأربعة المؤجّلة؟
+راجعت الموارد البشرية الحالات الأربع قبل اعتماد الدفعة الثانية.
+- **استمرار التأجيل لموظفَين.** احجز الطقمين وحدّد موعد المراجعة المقبلة واترك البطاقتين فارغتين.
+- **إلغاء دون بديل.** لم يشغل أحد هذا المقعد. انقل الطقم ببطاقته الفارغة إلى المخزون الاحتياطي.
+- **تعيين بديل.** أغلق القيد السابق وخصّص الطقم نفسه للبديل. اطبع بطاقة واحدة بعد اعتماد اسمه وموعد مباشرته.
+- **اعتماد الدفعة الثالثة.** تأكّدت مباشرة الموظفَين المؤجّلَين. اطبع بطاقتين إضافيتين. يصبح مجموع الدفعات 11 بطاقة بالاسم، وتبقى بطاقة احتياطية فارغة.
+
+### ما الذي ترسله الموارد البشرية مع كل تعديل؟
+استخدم [نموذج متابعة دفعات الطباعة باللغتين](/downloads/onboarding-release-sheet.txt) لتسجيل رقم النسخة السابقة وموعد إقفال القائمة والكمية الجديدة وتاريخ المراجعة المقبلة. تأكّد من المطبعة ممّا طُبع فعلاً قبل اعتماد الدفعة التالية. اعتمد الشحن بشكل منفصل.
+لتوزيع الشحنات على المكاتب، راجع [دليل أطقم الترحيب بالموظفين](/ar/guides/employee-welcome-kits-dubai-uae/). لمقارنة العروض، [أرسل إلى ميوز عدد الأغلفة الثابت وعدد البطاقات المطلوب طبعها الآن والعدد المعلّق والمواعيد المطلوبة](/ar/?journal=onboarding-gifts-late-starters#gift-brief). اسأل عن الحد الأدنى ورسوم تجهيز الدفعات اللاحقة. يكفي ذكر الأعداد دون بيانات الموظفين.
+
+### ماذا لو تأجّلت المباشرة بعد طباعة البطاقة؟
+إذا بقيت البطاقة صالحة وخلت من التاريخ السابق، فاحتفظ بها مع الطقم. إذا لزم تغييرها، فاعزل البطاقة وسجّل البديل على حدة. راجع رصيد البطاقات الفارغة قبل اعتماد دفعة أخرى.
+
+### هل يحتاج الموظف البديل دائماً إلى طقم إضافي؟
+يمكن تخصيص الطقم السابق له إذا كان ما زال متاحاً وكانت محتوياته تناسبه. راجع أولاً أي قطعة تحمل اسم الموظف السابق.
+
+### مراجع
+- [ميوز · نموذج فارغ لمتابعة دفعات طباعة البطاقات بالعربية والإنجليزية](https://gifts.aimuse.ae/downloads/onboarding-release-sheet.txt)
 
 ## What corporate gifts work for Ramadan in the UAE?
 https://gifts.aimuse.ae/#occasion-ramadan

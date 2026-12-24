@@ -1,0 +1,47 @@
+MUSE   /   Welcome kit print releases   /   دفعات طباعة بطاقات الترحيب
+
+Use batch counts only. Omit names, staff numbers and contact details.
+دوّن أعداد الدفعات فقط. لا تُدرج أسماء أو أرقاماً وظيفية أو بيانات اتصال.
+
+01   Common items   /   القطع الموحّدة
+Approved sleeve design version   /   نسخة تصميم الغلاف المعتمدة  _______
+Fixed kit count (one card each)   /   عدد الأطقم الثابت (بطاقة لكل طقم)  _______
+Sleeves already printed   /   الأغلفة المطبوعة سابقاً  _______
+Sleeves to print now   /   الأغلفة المطلوب طبعها الآن  _______
+Can the printer add names to blank cards later?   /   هل يمكن طبع الأسماء لاحقاً على البطاقات الفارغة؟  _______
+Minimum per run   /   الحد الأدنى لكل دفعة  _______
+Repeat setup charge confirmed?   /   هل تأكّدت رسوم التجهيز لكل دفعة إضافية؟  _______
+
+02   One row per list revision   /   صف لكل نسخة من القائمة
+Record changes among pending starters. Count a replacement once, separately from a cancellation without a replacement.
+سجّل التغييرات بين المنتظرين. احسب الاستبدال مرّة واحدة وافصله عن الإلغاء دون بديل.
+
+Version | Replaces | Cut-off (date, time, zone) | Still deferred | Cancelled without replacement | Replaced | Next review
+النسخة | النسخة السابقة | إقفال القائمة (التاريخ والوقت والمنطقة الزمنية) | ما زالوا مؤجّلين | إلغاء دون بديل | استبدال | المراجعة المقبلة
+____ | ____ | ____________________ | ____ | ____ | ____ | _______________
+____ | ____ | ____________________ | ____ | ____ | ____ | _______________
+____ | ____ | ____________________ | ____ | ____ | ____ | _______________
+
+03   Print instruction for each version   /   أمر الطباعة لكل نسخة
+Use only the latest approved list. Confirm the previous run with the printer first.
+استخدم أحدث قائمة معتمدة فقط. تأكّد أولاً من المطبعة ممّا طُبع في الدفعة السابقة.
+
+Version | A. Named before | B. Print now | C. Named total | D. Held blanks | E. Spare blanks | Run status
+النسخة | أ. طُبعت سابقاً | ب. تُطبع الآن | ج. إجمالي البطاقات بالاسم | د. فارغة محجوزة | هـ. فارغة احتياطية | حالة الدفعة
+____ | ____ | ____ | ____ | ____ | ____ | _____________
+____ | ____ | ____ | ____ | ____ | ____ | _____________
+____ | ____ | ____ | ____ | ____ | ____ | _____________
+
+C = A + B. Blanks = D + E. Fixed kits = C + D + E.
+إجمالي البطاقات بالاسم = المطبوع سابقاً + المطلوب الآن. الفارغة = المحجوزة + الاحتياطية.
+عدد الأطقم الثابت = إجمالي البطاقات بالاسم + الفارغة المحجوزة + الفارغة الاحتياطية.
+
+Send only B for new printing. After printing, confirm the count before carrying C into the next row.
+أرسل للطباعة الكمية في الخانة ب فقط. تحقّق من العدد المطبوع قبل نقل الإجمالي في الخانة ج إلى الصف التالي.
+If a printed card is withdrawn, stop and reconcile discarded cards and extra blanks separately before using this table again.
+إذا سُحبت بطاقة مطبوعة، أوقف الدفعة وراجع البطاقات المستبعدة والفارغة الإضافية في سجل منفصل قبل متابعة الجدول.
+
+04   Dispatch is a separate approval   /   اعتماد الشحن مستقل عن الطباعة
+Version   /   النسخة  _______     Kits cleared for this shipment   /   الأطقم المعتمدة لهذه الشحنة  _______
+Kits retained   /   الأطقم المتبقية  _______     Required arrival date   /   تاريخ الوصول المطلوب  ___________
+Printer confirmation reference   /   مرجع تأكيد المطبعة  ___________
