@@ -20,7 +20,7 @@ imageFit: "contain"
 seoTitle: "VIP Corporate Gifts Dubai | Hospitality Sets & Handover Sheet"
 imageAlt: "Open woven case with a lined lid and handle beside two small cups and a bowl"
 date: "2026-12-12T20:51:00+04:00"
-lastmod: "2026-12-12T20:51:00+04:00"
+lastmod: "2026-12-26T08:05:11+04:00"
 ---
 
 ## One gift for the host or one for each guest?
@@ -48,6 +48,12 @@ For [Arabic and English names](/blog/arabic-english-name-personalisation-gifts/)
 Use one code for each presentation. Print the [bilingual handover sheet](#handover), cut off the paired labels and keep the checklist at the desk. Place one label on the removable outer wrap and the other on the card envelope. Keep the guest list with the event lead.
 
 If the presentation order changes, move the matching pair together. Mark a gift as handed over only when the recipient or nominated host accepts it. Count returned boxes separately.
+
+## What if two guests swap seats before the ceremony?
+
+For identical gifts with different inscriptions, keep the seat number off the box. For example, the event lead’s seating list shows seat 12 → A03 and seat 14 → A04. If the guests swap, the lead updates the list to seat 12 → A04 and seat 14 → A03. The box and envelope labels stay together.
+
+Before the presentation, the usher reads the seat and expected code. The desk checks both labels and reads the code back against the revised seating list. If A04 still points to seat 14 on either copy, hold both gifts until the event lead confirms the change. Keep the seating list at the desk.
 
 ## What to send for a Dubai quotation
 

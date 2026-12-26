@@ -18,7 +18,7 @@ sources: []
 author: "MUSE Gift Team"
 seoTitle: "Corporate Gift MOQ Calculator UAE | Compare Order Quantities"
 date: "2026-12-12T20:15:00+04:00"
-lastmod: "2026-12-12T20:15:00+04:00"
+lastmod: "2026-12-26T08:04:39+04:00"
 ---
 
 ## How do you compare 80 gifts with a 100-piece minimum?
@@ -34,6 +34,8 @@ Imagine an event in Dubai for 80 guests. Supplier A requires 100 pieces and pack
 Suppose you need 83 gifts plus two planned spares. A minimum of 80 with a mandatory carton size of 12 gives eight cartons, or 96 pieces. You will have 13 gifts beyond the guest count. Two were planned and 11 came from rounding.
 
 Use a multiple of 1 if the supplier will split cartons. If a box holds six pieces but the supplier can send any quantity above the minimum, rounding up to six would overstate the order.
+
+For a gift with two matching cups, count both cups before applying the carton size. See [how to order the parts for 90 coffee gift sets](/blog/gift-set-moq-by-component/) and why the remaining cards limit you to six more gifts even with ten boxes left.
 
 ## Does the minimum apply to each logo or the full order?
 

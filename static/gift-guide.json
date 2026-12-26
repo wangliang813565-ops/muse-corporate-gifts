@@ -2061,7 +2061,7 @@
       "topic_key": "vip-delegation-hospitality-gift-presentation-paired-labels",
       "kind": "guide",
       "date": "2026-12-12",
-      "updated_at": null,
+      "updated_at": "2026-12-26T08:05:11+04:00",
       "products": [
         "ceramic-qahwa",
         "glass-hospitality",
@@ -2105,6 +2105,13 @@
               "paragraphs": [
                 "Use one code for each presentation. Print the [bilingual handover sheet](#handover), cut off the paired labels and keep the checklist at the desk. Place one label on the removable outer wrap and the other on the card envelope. Keep the guest list with the event lead.",
                 "If the presentation order changes, move the matching pair together. Mark a gift as handed over only when the recipient or nominated host accepts it. Count returned boxes separately."
+              ]
+            },
+            {
+              "title": "What if two guests swap seats before the ceremony?",
+              "paragraphs": [
+                "For identical gifts with different inscriptions, keep the seat number off the box. For example, the event lead’s seating list shows seat 12 → A03 and seat 14 → A04. If the guests swap, the lead updates the list to seat 12 → A04 and seat 14 → A03. The box and envelope labels stay together.",
+                "Before the presentation, the usher reads the seat and expected code. The desk checks both labels and reads the code back against the revised seating list. If A04 still points to seat 14 on either copy, hold both gifts until the event lead confirms the change. Keep the seating list at the desk."
               ]
             },
             {
@@ -2170,6 +2177,13 @@
               ]
             },
             {
+              "title": "ماذا لو تبادل ضيفان مقعديهما قبل الحفل؟",
+              "paragraphs": [
+                "إذا تطابقت الهدايا واختلف الإهداء، فلا تكتب رقم المقعد على العلبة. لنفترض أنّ كشف مسؤول الفعالية يخصّص الهدية A03 للمقعد 12 والهدية A04 للمقعد 14. إذا تبادل الضيفان مقعديهما، يعدّل المسؤول الكشف ليصبح الرمز A04 للمقعد 12 والرمز A03 للمقعد 14. تبقى كل علبة مع ظرفها من دون تغيير الملصقات.",
+                "قبل التقديم، يقرأ المنظّم رقم المقعد والرمز المتوقّع. يطابق موظّف مكتب التسليم الملصقين، ثم يقرأ الرمز ويؤكّد رقم المقعد من الكشف المحدّث. إذا ظلّ الرمز A04 مرتبطاً بالمقعد 14 في أيّ من النسختين، يعلّق تسليم الهديتين حتى يؤكّد مسؤول الفعالية التعديل. احتفظ بكشف المقاعد في المكتب."
+              ]
+            },
+            {
               "title": "ماذا ترسل لطلب عرض سعر في دبي؟",
               "paragraphs": [
                 "أرسل إلى ميوز عدد الهدايا المشتركة والفردية ومحتويات كل طقم وموضع الشعار والحد الأقصى لأبعاد العلبة إن وجد وموقع التوصيل وآخر موعد للوصول. اطلب عيّنة مغلّفة مع أبعادها ووزنها وتفصيل تكلفة القطع والتغليف والتوصيل. تكفي الأعداد وصفات المستلمين في البداية."
@@ -2199,7 +2213,7 @@
       "topic_key": "uae-gift-order-minimum-pack-multiple-unit-discount",
       "kind": "guide",
       "date": "2026-12-12",
-      "updated_at": null,
+      "updated_at": "2026-12-26T08:04:39+04:00",
       "products": [
         "leather-folio",
         "anker-powerbank",
@@ -2231,7 +2245,8 @@
               "title": "How do carton sizes change the quantity?",
               "paragraphs": [
                 "Suppose you need 83 gifts plus two planned spares. A minimum of 80 with a mandatory carton size of 12 gives eight cartons, or 96 pieces. You will have 13 gifts beyond the guest count. Two were planned and 11 came from rounding.",
-                "Use a multiple of 1 if the supplier will split cartons. If a box holds six pieces but the supplier can send any quantity above the minimum, rounding up to six would overstate the order."
+                "Use a multiple of 1 if the supplier will split cartons. If a box holds six pieces but the supplier can send any quantity above the minimum, rounding up to six would overstate the order.",
+                "For a gift with two matching cups, count both cups before applying the carton size. See [how to order the parts for 90 coffee gift sets](/blog/gift-set-moq-by-component/) and why the remaining cards limit you to six more gifts even with ten boxes left."
               ]
             },
             {
@@ -2290,7 +2305,8 @@
               "title": "كيف يؤثر عدد القطع في الكرتون على الكمية؟",
               "paragraphs": [
                 "لنفترض أنك تحتاج إلى 83 هدية وقطعتين احتياطيتين. إذا كان الحد الأدنى 80 قطعة واشترط المورّد كراتين كاملة من 12 قطعة، فستطلب ثمانية كراتين، أي 96 قطعة. يزيد العدد عن المستلمين بمقدار 13 قطعة، منها قطعتان مخطط لهما و11 قطعة بسبب التقريب.",
-                "أدخل 1 في خانة مضاعف الطلب إذا سمح المورّد بتجزئة الكراتين. وجود ست قطع في العبوة لا يفرض طلب مضاعفات الستة إذا كان المورّد يقبل أي كمية فوق الحد الأدنى."
+                "أدخل 1 في خانة مضاعف الطلب إذا سمح المورّد بتجزئة الكراتين. وجود ست قطع في العبوة لا يفرض طلب مضاعفات الستة إذا كان المورّد يقبل أي كمية فوق الحد الأدنى.",
+                "إذا ضمّت الهدية فنجانين متماثلين، فاحسب عدد الفناجين أولاً ثم عدد الكراتين. يوضّح [مثال شراء مكوّنات 90 طقم قهوة](/ar/blog/gift-set-moq-by-component/) لماذا لا يكفي الفائض إلا لست هدايا إضافية رغم وجود عشر علب فارغة."
               ]
             },
             {
@@ -6991,6 +7007,120 @@
             {
               "title": "ميوز · نموذج فارغ لمتابعة دفعات طباعة البطاقات بالعربية والإنجليزية",
               "url": "https://gifts.aimuse.ae/downloads/onboarding-release-sheet.txt"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gift-set-moq-by-component",
+      "topic_key": "coffee-gift-set-component-minimums-surplus-ownership-reuse",
+      "kind": "blog",
+      "date": "2026-12-26",
+      "updated_at": null,
+      "products": [],
+      "translations": {
+        "en": {
+          "url": "https://gifts.aimuse.ae/blog/gift-set-moq-by-component/",
+          "title": "Does the minimum order apply to the gift box or the items inside?",
+          "answer": "The minimum order quantity (MOQ) can apply to both the box and its contents. If you can buy them separately, ask for the minimum and order multiple for each item. If the supplier only sells complete sets, use the minimum and multiple for the finished set. A minimum of 100 empty boxes alone does not commit you to buying 100 filled gifts.",
+          "sections": [
+            {
+              "title": "What would we order for 90 coffee gifts?",
+              "paragraphs": [
+                "Suppose you need 90 sets for a reception in Dubai, with no planned spares. Each set takes one box, two identical coffee cups and one greeting card. You can order each item separately. The figures below are illustrative, with one design per item.",
+                "| Item | Need | MOQ | Multiple | Order | Left |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| Boxes | 90 | 100 | 20 | **100** | 10 |\n| Cups | 180 | 200 | 24 | **216** | 36 |\n| Cards | 90 | 50 | 12 | **96** | 6 |",
+                "Start with the cups. You need 90 × 2 = 180. Eight cartons of 24 give you 192 cups, which falls short of the 200-piece minimum. Nine cartons give you 216. After packing the 90 sets, you have 36 cups left."
+              ]
+            },
+            {
+              "title": "How can we check each line?",
+              "paragraphs": [
+                "Open the [MUSE order quantity calculator](/guides/corporate-gift-moq-calculator-uae/#quantities) once per item. It assumes one piece per person, so enter the **Need** column under **Recipients** for this check. Use 90 for boxes, 180 for cups and 90 for cards. Set **Planned spares** to 0.",
+                "In **Quote A**, enter the row’s MOQ and multiple. Read **Pieces to order** and **Extra above plan**. For the cups, try a second offer in **Quote B** with the same minimum of 200 and a multiple of 1. If the supplier can split cartons, you would order 200 cups and have 20 left."
+              ]
+            },
+            {
+              "title": "Do ten spare boxes give us ten more gifts?",
+              "paragraphs": [
+                "With full cartons, the 36 spare cups make 18 pairs. The ten boxes can hold ten pairs, but only six cards remain. If all three items are yours to reuse, you can pack **six more complete sets**. That leaves four empty boxes, 24 cups and no cards.",
+                "For comparison, suppose another supplier sells only finished sets with a minimum of 100 sets in multiples of ten. For the same 90 guests, you would buy 100 complete sets and have ten ready to hand out. Ask for the total including assembly, storage and delivery for each option."
+              ]
+            },
+            {
+              "title": "Who keeps the unused pieces?",
+              "paragraphs": [
+                "Ask the supplier to list the balance by item on the quote and confirm who owns it. For stock held on your behalf, agree where it stays, any storage fee, the collection deadline and who may authorise reuse. Check the remaining count against the packing record before deducting it from a repeat order.",
+                "[Send MUSE your set count, pieces per set and delivery date](/?journal=gift-set-moq-by-component#gift-brief). Ask which items you can buy separately, the minimum and multiple for each, and whether you can take delivery of the surplus."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "What if the two cups have different logos?",
+              "a": "Check whether the supplier can combine the two designs for the minimum and carton size. If each logo needs a separate run, calculate two lines of 90 cups using the terms for each design."
+            },
+            {
+              "q": "Can we reuse all six spare cards for a later event?",
+              "a": "Check the wording, date and branding first. If the six cards name the original event, count replacement cards separately and ask about the minimum for a new print run."
+            }
+          ],
+          "sources": [
+            {
+              "title": "MUSE · Order quantity calculator and rounding method",
+              "url": "https://gifts.aimuse.ae/guides/corporate-gift-moq-calculator-uae/#quantities"
+            }
+          ]
+        },
+        "ar": {
+          "url": "https://gifts.aimuse.ae/ar/blog/gift-set-moq-by-component/",
+          "title": "هل ينطبق الحد الأدنى للطلب على علبة الهدية أم على محتوياتها؟",
+          "answer": "قد ينطبق الحد الأدنى للطلب على العلبة وعلى كل صنف بداخلها. إذا أمكن شراء المكوّنات منفردة، فاطلب الحد الأدنى ومضاعف الطلب لكل صنف. وإذا كان المورّد يبيع أطقمًا كاملة فقط، فاعتمد الحد الأدنى ومضاعف الطلب للطقم الجاهز. اشتراط شراء 100 علبة فارغة وحده لا يُلزمك بشراء 100 هدية بمحتوياتها.",
+          "sections": [
+            {
+              "title": "ماذا نطلب لتجهيز 90 طقم قهوة؟",
+              "paragraphs": [
+                "لنفترض أنك تحتاج إلى 90 طقماً لحفل استقبال في دبي، من دون احتياطي مخطّط. يضمّ كل طقم علبة واحدة وفنجانَي قهوة متماثلين وبطاقة تهنئة واحدة. يمكنك شراء كل صنف على حدة. الأرقام افتراضية ولكل صنف تصميم واحد.",
+                "| الصنف | الحاجة | الحد الأدنى | المضاعف | الطلب | الفائض |\n| --- | ---: | ---: | ---: | ---: | ---: |\n| علب | 90 | 100 | 20 | **100** | 10 |\n| فناجين | 180 | 200 | 24 | **216** | 36 |\n| بطاقات | 90 | 50 | 12 | **96** | 6 |",
+                "تحتاج إلى فنجانين لكل طقم، أي 180 فنجاناً. في كل كرتون 24 فنجاناً، فتحتوي ثمانية كراتين على 192 فنجاناً، وهو عدد يقل عن الحد الأدنى البالغ 200. لذلك تطلب تسعة كراتين تضمّ 216 فنجاناً، ويتبقى 36 فنجاناً بعد تجهيز الأطقم التسعين."
+              ]
+            },
+            {
+              "title": "كيف نراجع حساب كل صنف؟",
+              "paragraphs": [
+                "استخدم [حاسبة كميات الطلب من ميوز](/ar/guides/corporate-gift-moq-calculator-uae/#quantities) لكل صنف على حدة. تفترض الحاسبة قطعة واحدة لكل شخص، لذا أدخل رقم عمود **الحاجة** في خانة **عدد المستلمين** عند مراجعة كل صف. أدخل 90 للعلب و180 للفناجين و90 للبطاقات. اجعل **الاحتياطي المخطّط** صفراً.",
+                "أدخل الحد الأدنى والمضاعف الواردين في الصف تحت **العرض أ**. راجع **عدد القطع المطلوبة** و**الزائد عن الخطة**. لمقارنة عرض آخر للفناجين، أدخل في **العرض ب** الحد الأدنى نفسه وهو 200، واجعل المضاعف 1. إذا سمح المورّد بتجزئة الكراتين، فستطلب 200 فنجان ويتبقى 20."
+              ]
+            },
+            {
+              "title": "هل تكفي عشر علب فائضة لتجهيز عشر هدايا أخرى؟",
+              "paragraphs": [
+                "عند شراء كراتين كاملة يتبقى 36 فنجاناً، أي 18 زوجاً. تتّسع العلب العشر لعشرة أزواج، لكن المتبقي ست بطاقات فقط. إذا كان الفائض من الأصناف الثلاثة ملكاً لك ويمكنك إعادة استخدامه، فبإمكانك تجهيز **ستة أطقم إضافية كاملة**. يتبقى بعدها أربع علب فارغة و24 فنجاناً وتنفد البطاقات.",
+                "للمقارنة، لنفترض أن مورّداً آخر يبيع الأطقم الجاهزة فقط بحد أدنى 100 طقم وبمضاعفات العشرة. لضيوفك التسعين تشتري 100 طقم كامل وتتبقى عشرة أطقم جاهزة للتوزيع. اطلب إجمالي تكلفة كل خيار شاملاً التجميع والتخزين والتوصيل."
+              ]
+            },
+            {
+              "title": "لمن تعود ملكية القطع الفائضة؟",
+              "paragraphs": [
+                "اطلب من المورّد أن يبيّن في عرض السعر فائض كل صنف ومن يملكه. إذا احتفظ به لحسابك، فاتفقا على مكان التخزين ورسومه وآخر موعد للاستلام ومن يملك صلاحية الموافقة على إعادة الاستخدام. طابق الرصيد مع سجلّ التعبئة قبل خصمه من الطلب التالي.",
+                "[أرسل إلى ميوز عدد الأطقم وعدد القطع من كل صنف في الطقم وموعد التسليم](/ar/?journal=gift-set-moq-by-component#gift-brief). اسأل عن الأصناف المتاحة للشراء منفردة والحد الأدنى ومضاعف الطلب لكل منها وإمكانية استلام الفائض."
+              ]
+            }
+          ],
+          "faq": [
+            {
+              "q": "ماذا لو حمل كل فنجان شعاراً مختلفاً؟",
+              "a": "اسأل المورّد إن كان يمكن جمع التصميمين عند تطبيق الحد الأدنى وتحديد عدد القطع في الكرتون. إذا احتاج كل شعار إلى دفعة منفصلة، فاحسب 90 فنجاناً لكل تصميم وفق شروطه."
+            },
+            {
+              "q": "هل تصلح البطاقات الست الفائضة لمناسبة لاحقة؟",
+              "a": "راجع نصّ التهنئة والتاريخ والشعار أولاً. إذا كانت البطاقات تحمل اسم المناسبة السابقة، فاحسب البطاقات البديلة على حدة واسأل عن الحد الأدنى لدفعة طباعة جديدة."
+            }
+          ],
+          "sources": [
+            {
+              "title": "ميوز · حاسبة كميات الطلب وطريقة التقريب",
+              "url": "https://gifts.aimuse.ae/ar/guides/corporate-gift-moq-calculator-uae/#quantities"
             }
           ]
         }
