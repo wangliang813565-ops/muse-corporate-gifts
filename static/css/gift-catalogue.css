@@ -1,4 +1,28 @@
 /* Shared colour and type tokens come from the site's base template. */
+/* Only the catalogue loads this stylesheet. Keep the menu in flow on short screens. */
+body:has([data-gift-catalogue]) > header {column-gap:24px}
+body:has([data-gift-catalogue]) > header .brand {flex:none}
+body:has([data-gift-catalogue]) #site-navigation {flex-wrap:wrap;justify-content:flex-end}
+body:has([data-gift-catalogue]) #site-navigation a {white-space:nowrap}
+@media(min-width:1251px) and (max-width:1380px) {
+ body:has([data-gift-catalogue]) #site-navigation {gap:1.15rem}
+ body:has([data-gift-catalogue]) #site-navigation a {letter-spacing:1.3px}
+}
+@media(max-width:1250px) {
+ body:has([data-gift-catalogue]) > header {flex-wrap:wrap;padding:.8rem clamp(1rem,4vw,2rem)}
+ body:has([data-gift-catalogue]) > header .menu-toggle {display:grid;place-items:center;min-width:44px;min-height:44px}
+ body:has([data-gift-catalogue]) > header .menu-toggle:focus-visible {outline:2px solid var(--sand);outline-offset:2px}
+ body:has([data-gift-catalogue]) #site-navigation {
+   position:static;display:none;flex:0 0 100%;flex-flow:column nowrap;align-items:stretch;
+   gap:0;margin-top:.6rem;padding:0;border-top:1px solid #c2a87d55
+ }
+ body:has([data-gift-catalogue]) #site-navigation.open {display:flex}
+ body:has([data-gift-catalogue]) #site-navigation a {
+   min-height:46px;padding:.7rem 0;text-align:start;font-size:.9rem;
+   white-space:normal;border-bottom:1px solid #c2a87d33
+ }
+ body:has([data-gift-catalogue]) #site-navigation a:last-child {border-bottom:0}
+}
 body.gift-dialog-open {overflow:hidden}
 .mc {
   --paper:#fcf9f4; --ink:#30251f; --wine:#62313c; --rule:#dfd5c7;
