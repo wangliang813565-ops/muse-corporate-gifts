@@ -279,6 +279,7 @@ A removable card lets you vary names without changing the folio. If the card car
 Start with one box per family. For 24 families, request 24 receiving blankets, 24 pairs of washcloths and 24 greeting cards. Compare blanket samples by fabric, finished size and washing instructions.
 Ask for a separate price for an optional toiletries kit. Confirm the products, pack sizes and number of families opting in before adding it to the order. If eight families choose it, pack 16 standard boxes and eight with toiletries. The total stays at 24 boxes.
 Approve one packed sample of each version. On receipt, check the two counts against the carton labels and compare one box of each type with its sample. Record collection once per family reference, even if both parents work for the company.
+Already have both samples? [Check whether 22, 23 or 24 boxes are still due](/blog/welcome-gift-samples-count-toward-order/) and record any credit for sample fees separately.
 
 ### How to check a mixed delivery
 Ask for one packed sample of each selected combination. Verify that the card is visible on opening, the charger box stays in place and each cup has its own recess. Agree whether the samples count towards the order.
@@ -313,6 +314,7 @@ https://gifts.aimuse.ae/ar/guides/corporate-gift-sets-dubai/
 خصّص علبة واحدة لكل أسرة. إذا كان العدد 24 أسرة، فاطلب 24 غطاءً للفّ المولود و48 منشفة صغيرة، بواقع منشفتين لكل علبة، و24 بطاقة تهنئة. قارن عيّنات الأغطية من حيث نوع القماش والمقاس النهائي وتعليمات الغسل.
 اطلب سعراً منفصلاً لمجموعة اختيارية من مستحضرات الاستحمام والعناية. حدّد المنتجات وأحجام العبوات وعدد الأسر التي اختارتها قبل إضافتها إلى الطلب. إذا اختارتها ثماني أسر، فجهّز 16 علبة أساسية وثماني علب مع المستحضرات. يظلّ الإجمالي 24 علبة.
 اعتمد عيّنة مغلّفة من كل نسخة. عند الاستلام، طابق عدد العلب من كل نوع مع بيانات الكراتين وقارن علبة من كل نوع بالعيّنة المعتمدة. سجّل التسليم مرة واحدة لكل رقم أسرة حتى لو كان الوالدان يعملان في الشركة.
+هل استلمت العيّنتين؟ [تحقّق ممّا إذا كان المتبقي للتسليم 22 أو 23 أو 24 علبة](/ar/blog/welcome-gift-samples-count-toward-order/) وسجّل أي خصم من رسوم العيّنات بشكل مستقل.
 
 ### كيف نراجع الطلب قبل التسليم؟
 اطلب عيّنة مغلّفة من كل طقم اخترته. تأكّد من ظهور البطاقة عند الفتح وثبات علبة الشاحن ووجود تجويف مستقل لكل فنجان. اتفق مسبقاً على احتساب العيّنات ضمن الكمية أو خارجها.
@@ -2578,6 +2580,10 @@ Dubai Electricity and Water Authority (DEWA) issued public RFQ 2322600003 on 15 
 - Dates: 7,500 × 3 = 22,500 pieces. Check that each date has its own poly bag and that the quote covers individual packing.
 - Prayer beads and digital counters: assuming one strand, one canvas pouch and one counter per box, allow 7,500 of each. Confirm those counts and the counter model before ordering.
 
+### Would one bag of three dates meet the same requirement?
+No. Both versions contain three dates, but only one wraps each date separately. For a smaller example of 120 boxes, one shared bag per box takes 120 bags. Individual wrapping takes 360 bags for the same 360 dates. Ask to see all three sealed bags in an open sample box.
+Use the [packaging calculator](#ramadan-pack-count) with your own box count. Ask the supplier to state the number of bags per box and whether the dates arrive wrapped. Count the packaging charge once.
+
 ### What needs an answer before the sample is made?
 The stated size is 15 × 6 × 10. The request gives no unit. Ask the buyer to confirm the unit, the order of the dimensions and whether they describe the outside of the box or the usable space inside.
 Ask for a sample with the selected date size, all three bags, the filled pouch and the counter in place. Close the lid and reopen it. Check whether a bag catches under a divider or the counter shifts into the next compartment.
@@ -2605,6 +2611,10 @@ https://gifts.aimuse.ae/ar/blog/ramadan-gift-boxes-dubai-7500-rfq/
 - التغليف يتطلب 7,500 علبة ورقية مقسّمة من الداخل. حدّد الطلب وزن الورق بمقدار 1,000 غرام للمتر المربع. اسأل إن كان سعر العلبة يشمل الفواصل.
 - تحتاج إلى ثلاث تمرات لكل علبة، أي 22,500 تمرة. تحقّق من تخصيص كيس بلاستيكي لكل تمرة ومن شمول السعر أجرة التغليف الفردي.
 - إذا خصّصت لكل علبة مسبحة واحدة وكيساً من قماش الكانفاس وعدّاد تسبيح رقمياً واحداً، فستحتاج إلى 7,500 قطعة من كل صنف. أكّد هذه الكميات وطراز العدّاد قبل الطلب.
+
+### هل يفي كيس واحد يضم ثلاث تمرات بالشرط نفسه؟
+لا. العدد واحد في الحالتين، لكن المواصفة تشترط تغليف كل تمرة على حدة. في مثال أصغر من 120 علبة، تحتاج إلى 120 كيساً إذا جمعت التمرات الثلاث في كيس واحد لكل علبة. أمّا التغليف الفردي فيحتاج إلى 360 كيساً للكمية نفسها البالغة 360 تمرة. اطلب رؤية الأكياس الثلاثة المغلقة داخل علبة العيّنة المفتوحة.
+أدخل عدد علبك في [حاسبة التغليف](#ramadan-pack-count). اطلب من المورّد تحديد عدد الأكياس في كل علبة وهل يصلك التمر مغلّفاً، واحسب رسوم التغليف مرة واحدة.
 
 ### ما الذي ينبغي توضيحه قبل إعداد العيّنة؟
 وردت الأبعاد في الطلب بصيغة 15 × 6 × 10 من دون وحدة قياس. اطلب من المشتري تحديد الوحدة وترتيب الطول والعرض والارتفاع، وتوضيح ما إذا كانت الأبعاد تخصّ العلبة من الخارج أم المساحة المتاحة داخلها.
@@ -2945,6 +2955,74 @@ https://gifts.aimuse.ae/ar/blog/gift-set-moq-by-component/
 
 ### مراجع
 - [ميوز · حاسبة كميات الطلب وطريقة التقريب](https://gifts.aimuse.ae/ar/guides/corporate-gift-moq-calculator-uae/#quantities)
+
+## Do our two approved samples count towards 24 family gifts?
+https://gifts.aimuse.ae/blog/welcome-gift-samples-count-toward-order/
+Only if you and the supplier agree that the actual sample boxes can go to families as part of the order. If both qualify and you already have them, 22 more boxes are due. If both stay with the buyer or supplier for reference, all 24 are still due. If only one counts, you need 23 more. Agree any credit for sample fees separately.
+
+### Which boxes can we hand out?
+Take the [family welcome box example in our gift sets guide](/guides/corporate-gift-sets-dubai/). Suppose 16 families need a standard box and 8 have chosen the same box with a toiletries kit. You have received and approved one packed sample of each version. The main shipment has yet to arrive.
+Check each sample against the agreed packing list. Is the blanket there, along with two washcloths and the right card? Is the packaging intact? For the box with toiletries, check the kit and its seals. Record which boxes both sides accept for distribution and who will keep any reference samples.
+
+### How many of each version are still due?
+Subtract only the samples accepted for distribution from the matching version. Keep a sample out of the count while its status is undecided.
+| Samples counted | Standard due | With toiletries due | Total due |
+| --- | ---: | ---: | ---: |
+| Both | 15 | 7 | **22** |
+| Neither | 16 | 8 | **24** |
+| Standard only | 15 | 8 | **23** |
+In the last row, suppose you keep the box with toiletries for comparison. The standard sample covers one of 16 families, leaving 15 standard boxes. You still need all 8 boxes with toiletries. A shipment of 16 standard boxes and 7 with toiletries would also total 23, but one family would be missing its kit.
+
+### If the supplier credits both sample fees, do we still need 24 boxes?
+Yes, if both samples stay with the buyer or supplier for reference. A credit changes the amount payable. It leaves the quantity available for families unchanged.
+Ask for the number of boxes billed by version, whether that includes the samples, the fee for each sample, what you have paid and any agreed credit. Check the conditions and the invoice line where the credit will appear. Approving a sample alone does not make it free.
+
+### What should we confirm before dispatch?
+[Download the blank English and Arabic sample and delivery record](/downloads/gift-sample-balance.txt). Mark each sample once, then check that the boxes still due plus the samples counted match the target for each version.
+[Send MUSE the two target quantities, samples received, delivery city and date](/?journal=welcome-gift-samples-count-toward-order#gift-brief). Ask for separate lines for retained samples, boxes still due, sample fees and any agreed credit. Leave out family names.
+
+### What if only the sample with toiletries counts?
+You still need 16 standard boxes and 7 with toiletries. That makes 23 more boxes. Check both quantities on the packing list.
+
+### Can we use a sample after opening it for inspection?
+Keep it on hold until both parties confirm its contents, packaging and condition are acceptable for distribution. If a replacement is needed, agree who supplies it and any cost before reducing the quantity due.
+
+### References
+- [MUSE · Welcome gifts for 16 families choosing standard boxes and 8 choosing toiletries](https://gifts.aimuse.ae/guides/corporate-gift-sets-dubai/)
+
+## هل نحتسب العيّنتين المعتمدتين ضمن هدايا 24 أسرة؟
+https://gifts.aimuse.ae/ar/blog/welcome-gift-samples-count-toward-order/
+نعم، إذا اتفقت مع المورّد على أن العيّنتين اللتين استلمتهما تصلحان للتوزيع على الأسر وتدخلان ضمن الطلب. عندها يتبقى تسليم 22 علبة. إذا بقيت العيّنتان للمقارنة، يبقى المطلوب 24 علبة كاملة. وإذا احتسبت عيّنة واحدة، يتبقى 23 علبة. اتفق مع المورّد على أي خصم من رسوم العيّنات بشكل مستقل.
+
+### أيّ العيّنات يمكن توزيعها على الأسر؟
+لنأخذ [مثال هدايا المواليد في دليل أطقم الهدايا](/ar/guides/corporate-gift-sets-dubai/). لنفترض أن 16 أسرة طلبت العلبة الأساسية واختارت 8 أسر العلبة نفسها مع مجموعة مستحضرات العناية. استلمت عيّنة مغلّفة من كل نوع واعتمدت العيّنتين، ولم تصل الشحنة الرئيسية بعد.
+طابق كل عيّنة مع قائمة التعبئة المتفق عليها. هل تضمّ العلبة غطاءً للفّ المولود ومنشفتين صغيرتين وبطاقة التهنئة الصحيحة؟ هل التغليف سليم؟ في العلبة التي تضمّ مستحضرات العناية، تحقّق من اكتمال المجموعة وسلامة أختام العبوات. سجّل ما اتفق الطرفان على توزيعه ومن سيحتفظ بكل عيّنة للمقارنة.
+
+### كم علبة يتبقى تسليمها من كل نوع؟
+لكل نوع، اطرح من الكمية المطلوبة عدد العيّنات من النوع نفسه التي اتفقت مع المورّد على توزيعها. إذا لم تتفقا بعد على مصير عيّنة، فلا تطرحها من المطلوب.
+| العيّنات المحتسبة | أساسية | مع مستحضرات العناية | إجمالي المتبقي |
+| --- | ---: | ---: | ---: |
+| العيّنتان | 15 | 7 | **22** |
+| لا تُحتسب أيّ عيّنة | 16 | 8 | **24** |
+| الأساسية فقط | 15 | 8 | **23** |
+في الحالة الأخيرة، لنفترض أنك احتفظت بعيّنة مستحضرات العناية للمقارنة. تغطّي العيّنة الأساسية احتياج أسرة واحدة من أصل 16، فتتبقى 15 علبة أساسية. وما زلت بحاجة إلى العلب الثماني التي تضمّ مستحضرات العناية. لو أرسل المورّد 16 علبة أساسية و7 مع المستحضرات لوصل المجموع أيضاً إلى 23 علبة، لكن أسرة واحدة لن تحصل على المجموعة التي اختارتها.
+
+### إذا خصم المورّد رسوم العيّنتين، فهل نحتاج إلى 24 علبة؟
+نعم، إذا بقيت العيّنتان لدى المشتري أو المورّد للمقارنة. يتغيّر المبلغ المستحق عند تطبيق الخصم، ويبقى عدد العلب المتاحة للأسر كما هو.
+اطلب بيان عدد العلب المفوترة من كل نوع وما إذا كان يشمل العيّنتين، ورسوم كل عيّنة وما دفعته وأي خصم متفق عليه. راجع شروط الخصم والبند الذي سيظهر فيه على الفاتورة. اعتماد العيّنة وحده لا يعني أنها مجانية.
+
+### ما الذي نؤكّده قبل الشحن؟
+[نزّل نموذج سجلّ العيّنات والتسليم الفارغ بالعربية والإنجليزية](/downloads/gift-sample-balance.txt). سجّل كل عيّنة مرة واحدة، ثم اجمع عدد العلب المتبقية والعيّنات المحتسبة لكل نوع وتحقّق من مطابقة المجموع للكمية المطلوبة من ذلك النوع.
+[أرسل إلى ميوز الكمية المطلوبة من كل نوع وعدد العيّنات المستلمة ومدينة التسليم وموعده](/ar/?journal=welcome-gift-samples-count-toward-order#gift-brief). اطلب بنوداً منفصلة للعيّنات المحفوظة للمقارنة والعلب المتبقي تسليمها ورسوم العيّنات وأي خصم متفق عليه. لا حاجة إلى ذكر أسماء الأسر.
+
+### ماذا لو احتسبنا فقط العيّنة التي تضمّ مستحضرات العناية؟
+يتبقى تسليم 16 علبة أساسية و7 علب مع مستحضرات العناية، أي 23 علبة. راجع العددين في قائمة التعبئة.
+
+### هل يمكن توزيع عيّنة فُتحت للفحص؟
+أبقِ العيّنة جانباً إلى أن يتّفق الطرفان على أن محتوياتها وتغليفها وحالتها تسمح بتوزيعها. وإذا احتاجت إلى بديل، فاتّفقا على من يوفّره وتكلفته قبل خفض الكمية المتبقية.
+
+### مراجع
+- [ميوز · مثال هدايا المواليد وتعبئة 16 علبة أساسية و8 مع مستحضرات العناية](https://gifts.aimuse.ae/ar/guides/corporate-gift-sets-dubai/)
 
 ## What corporate gifts work for Ramadan in the UAE?
 https://gifts.aimuse.ae/#occasion-ramadan

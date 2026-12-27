@@ -19,7 +19,7 @@ author: "MUSE Gift Team"
 seoTitle: "7,500 Ramadan Gift Boxes | Dubai RFQ Packing Checklist"
 imageAlt: "Illustrated packing plan showing 7,500 boxes times three individually bagged dates per box, totalling 22,500 dates."
 date: "2026-12-20T03:18:00+04:00"
-lastmod: "2026-12-20T03:18:00+04:00"
+lastmod: "2026-12-27T08:02:31+04:00"
 ---
 
 ## What does one finished box include?
@@ -29,6 +29,12 @@ Dubai Electricity and Water Authority (DEWA) issued public RFQ 2322600003 on 15 
 - Packaging: 7,500 divided paper boxes. The request specifies 1,000 g/m². Ask whether the quoted box price includes the partitions.
 - Dates: 7,500 × 3 = 22,500 pieces. Check that each date has its own poly bag and that the quote covers individual packing.
 - Prayer beads and digital counters: assuming one strand, one canvas pouch and one counter per box, allow 7,500 of each. Confirm those counts and the counter model before ordering.
+
+## Would one bag of three dates meet the same requirement?
+
+No. Both versions contain three dates, but only one wraps each date separately. For a smaller example of 120 boxes, one shared bag per box takes 120 bags. Individual wrapping takes 360 bags for the same 360 dates. Ask to see all three sealed bags in an open sample box.
+
+Use the [packaging calculator](#ramadan-pack-count) with your own box count. Ask the supplier to state the number of bags per box and whether the dates arrive wrapped. Count the packaging charge once.
 
 ## What needs an answer before the sample is made?
 

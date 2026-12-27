@@ -1,0 +1,54 @@
+MUSE   /   Welcome gifts for families   /   هدايا الترحيب للأسر
+Sample and delivery record   /   سجلّ العيّنات والتسليم
+
+Order reference   /   مرجع الطلب  __________    Date   /   التاريخ  __________
+Delivery date   /   موعد التسليم  __________    Packing list version   /   نسخة قائمة التعبئة  __________
+Use quantities and order references only. Leave out personal details.
+استخدم الكميات ومراجع الطلب فقط. لا تُدرج بيانات شخصية.
+
+01   Samples already received   /   العيّنات المستلمة
+Use one line per sample. Select one status only.
+خصّص سطراً لكل عيّنة واختر حالة واحدة فقط.
+
+Sample ref. | Box type | Contents, seals and packaging checked? | Status | Held by | Agreement ref.
+مرجع العيّنة | نوع العلبة | هل فُحصت المحتويات والأختام والتغليف؟ | الحالة | جهة الحفظ | مرجع الاتفاق
+__________ | __________ | __________ | ___ | __________ | __________
+__________ | __________ | __________ | ___ | __________ | __________
+
+A   Both parties accept this complete box for distribution as part of the order.
+    وافق الطرفان على احتساب هذه العلبة المكتملة ضمن الطلب وتوزيعها.
+B   Retained as a reference by the buyer or supplier.
+    يحتفظ المشتري أو المورّد بالعيّنة للمقارنة.
+C   Other or pending. Record the reason and next review date below.
+    حالة أخرى أو قرار معلّق. دوّن السبب وموعد المراجعة أدناه.
+Reason and review date   /   السبب وموعد المراجعة  ______________________________________
+
+02   Boxes still due   /   العلب المتبقي تسليمها
+Use this before the main shipment. Subtract only A from the target for the same type.
+استخدم الجدول قبل الشحنة الرئيسية. اطرح من المطلوب لكل نوع عدد العيّنات من الفئة A من النوع نفسه فقط.
+
+Type | Target | Samples received | A | B | C | Still due
+النوع | المطلوب | العيّنات المستلمة | A | B | C | المتبقي
+Standard / أساسية                 | ____ | ____ | ____ | ____ | ____ | ____
+With toiletries / مع مستحضرات العناية | ____ | ____ | ____ | ____ | ____ | ____
+Total / المجموع                   | ____ | ____ | ____ | ____ | ____ | ____
+
+Check each type. A + B + C must equal samples received. A plus boxes still due must equal the target.
+راجع كل نوع. يجب أن يساوي مجموع الفئات الثلاث عدد العيّنات المستلمة، وأن يساوي عدد العيّنات من الفئة A مع العلب المتبقية العدد المطلوب.
+
+03   Charges   /   الرسوم
+Currency   /   العملة  __________    Quote reference   /   مرجع عرض السعر  __________
+Use one line per sample. Mark unconfirmed amounts as pending.
+خصّص سطراً لكل عيّنة واكتب «قيد التأكيد» أمام أي مبلغ غير متفق عليه.
+
+Sample ref. | Fee | Amount already paid | Credit agreed | Conditions | Invoice line for credit
+مرجع العيّنة | الرسوم | المدفوع سابقاً | مبلغ الخصم المتفق عليه | الشروط | بند الخصم في الفاتورة
+__________ | ______ | ______ | ______ | __________ | __________
+__________ | ______ | ______ | ______ | __________ | __________
+
+Boxes billed by type   /   عدد العلب في الفاتورة حسب النوع  _____________________________
+Does the billed quantity include any samples? Which ones?   /   هل تشمل الكمية المفوترة عيّنات؟ حدّدها.  __________
+Buyer confirmation ref.   /   مرجع موافقة المشتري  __________
+Supplier confirmation ref.   /   مرجع موافقة المورّد  __________
+Record each credit once. Keep the delivery count in section 02 unchanged when applying a credit.
+سجّل كل خصم مرة واحدة. عند تطبيق الخصم أبقِ كميات التسليم الواردة في القسم الثاني كما هي.

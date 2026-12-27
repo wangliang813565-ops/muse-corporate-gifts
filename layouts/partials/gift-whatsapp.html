@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "welcome-gift-samples-count-toward-order" -}}
+  {{- $intro = "Hello MUSE, please quote welcome gifts and confirm the balance after sampling." -}}
+  {{- $fields = "Target quantities by version: __\nSamples already received by version: __\nSamples approved for handover / kept for reference: __\nDelivery city and date: __\nPlease show the remaining delivery by version, sample fees already paid, any agreed credit and the balance payable. No recipient names needed." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أودّ عرض سعر لهدايا الترحيب وتأكيد الكميات المتبقية بعد استلام العيّنات." -}}
+    {{- $fields = "الكمية المطلوبة من كل نوع: __\nالعيّنات المستلمة من كل نوع: __\nالعيّنات المعتمدة للتوزيع والمحفوظة للمراجعة: __\nمدينة التسليم وموعده: __\nيرجى تفصيل الكمية المتبقية للتسليم من كل نوع ورسوم العيّنات المدفوعة وأي مبلغ متفق على خصمه والرصيد المستحق. لا حاجة إلى أسماء المستلمين." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "gift-set-moq-by-component" -}}
   {{- $intro = "Hello MUSE, please compare ordering complete gift sets with buying the components separately." -}}
   {{- $fields = "Sets needed including planned spares: __\nItems and pieces per set: __\nPackaging, print and number of designs: __\nDelivery city and date: __\nPlease list the minimum, order multiple, quantity ordered and surplus for each component. Who owns the extras, and what would storage or return cost? Include assembly and delivery in both totals." -}}

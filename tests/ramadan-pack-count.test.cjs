@@ -17,7 +17,9 @@ function mount(lang = 'en') {
   });
   const boxes = input('boxes'), each = input('each'), dates = {}, pouches = {}, error = {};
   const link = { href: 'https://wa.me/123?text=example', removeAttribute(key) { delete this[key]; } };
-  const nodes = { '[data-boxes]': boxes, '[data-each]': each, '[data-dates]': dates,
+  const shared = {}, extra = {};
+  const nodes = { '[data-shared]': shared, '[data-extra]': extra,
+    '[data-boxes]': boxes, '[data-each]': each, '[data-dates]': dates,
     '[data-pouches]': pouches, '#rpc-error': error, '[data-send-link]': link };
   const source = 'https://gifts.aimuse.ae/blog/example/';
   const template = [...html.matchAll(/\$draft :?= (".*?") }}/g)][lang === 'ar' ? 1 : 0];
@@ -25,7 +27,7 @@ function mount(lang = 'en') {
     dataset: { draft: JSON.parse(template[1]), source } };
   const documentElement = { lang, dataset: {} };
   vm.runInNewContext(script, { URL, document: { getElementById: () => root, documentElement, addEventListener: listen } });
-  return { boxes, each, dates, pouches, link, error, source,
+  return { boxes, each, dates, pouches, shared, extra, link, error, source,
     draft: () => new URL(link.href).searchParams.get('text'),
     set(a, b) { boxes.value = a; each.value = b; handlers.input(); },
     ref(code) { documentElement.dataset.enquiryReference = code; handlers['gift-enquiry-reference-changed'](); } };
@@ -50,10 +52,25 @@ test('default counts, editable draft, static fallback and consent updates', () =
   assert.equal(new URL(ui.link.href).pathname, '/123');
 });
 
+test('one shared bag per box is a comparison only, never the order quantity', () => {
+  const ui = mount();
+  assert.equal(ui.shared.textContent, '7,500');
+  assert.equal(ui.extra.textContent, '15,000');
+  ui.set('120', '4');
+  assert.equal(ui.extra.textContent, '360');
+  assert.match(ui.draft(), /Individual pouches: 480/);
+  ui.set('120', '1');
+  assert.equal(ui.extra.textContent, '0');
+  ui.set('', '3');
+  assert.equal(ui.shared.textContent, '—');
+  assert.equal(ui.extra.textContent, '—');
+});
+
 test('Arabic and Persian digits, grouping and inclusive upper limits', () => {
   const ui = mount('ar');
   ui.set('٧٬٥٠٠', '۴');
   assert.equal(ui.dates.textContent, '٣٠٬٠٠٠');
+  assert.equal(ui.extra.textContent, '٢٢٬٥٠٠');
   assert.match(ui.draft(), /الأكياس الفردية: 30000/);
   ui.set('9,999,999', '999');
   assert.match(ui.draft(), /9989999001/);

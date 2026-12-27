@@ -26,6 +26,8 @@
     const display = total ? format.format(total) : '—';
     find('[data-dates]').textContent = display;
     find('[data-pouches]').textContent = display;
+    find('[data-shared]').textContent = total ? format.format(outer) : '—';
+    find('[data-extra]').textContent = total ? format.format(total - outer) : '—';
     find('#rpc-error').textContent = total ? '' : ar
       ? 'أدخل أعداداً صحيحة من ١ إلى ٩٬٩٩٩٬٩٩٩ للعلب ومن ١ إلى ٩٩٩ للتمرات في العلبة.'
       : 'Enter whole numbers from 1 to 9,999,999 for boxes and 1 to 999 for dates per box.';

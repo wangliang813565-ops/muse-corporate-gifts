@@ -34,6 +34,7 @@
     <div>{{ if $ar }}إجمالي التمرات{{ else }}Total dates{{ end }}<bdi data-dates dir="ltr">22,500</bdi></div>
     <div>{{ if $ar }}الأكياس الفردية{{ else }}Individual pouches{{ end }}<bdi data-pouches dir="ltr">22,500</bdi></div>
   </div>
+  <p aria-live="polite" aria-atomic="true">{{ if $ar }}إذا وُضعت تمرات كل علبة في كيس واحد يصبح عدد الأكياس <bdi data-shared dir="ltr">٧٬٥٠٠</bdi>. ويزيد العدد بمقدار <bdi data-extra dir="ltr">١٥٬٠٠٠</bdi> عند تغليف كل تمرة على حدة. طلب التسعير أدناه يعتمد التغليف الفردي.{{ else }}One shared bag per box would use <bdi data-shared dir="ltr">7,500</bdi> bags. Wrapping each date separately takes <bdi data-extra dir="ltr">15,000</bdi> more. The quote request below uses individual wrapping.{{ end }}</p>
   <div id="rpc-error" role="status"></div>
   <div class="rpc-action">
     <span>{{ if $ar }}كيس لكل تمرة. الكميات للتخطيط فقط. راجع الأعداد وأضف المدينة والتاريخ في واتساب قبل الإرسال.{{ else }}One pouch per date. Planning quantities only. Check the counts and add your city and delivery date in WhatsApp before sending.{{ end }}</span>

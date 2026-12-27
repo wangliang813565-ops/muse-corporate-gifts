@@ -20,7 +20,7 @@ imageFit: "contain"
 seoTitle: "Corporate Gift Sets Dubai | Plan Quantities & Get a Quote"
 imageAlt: "MUSE personalised leather folio for desk and travel sets"
 date: "2026-12-12T21:59:00+04:00"
-lastmod: "2026-12-14T17:36:23+04:00"
+lastmod: "2026-12-27T08:02:00+04:00"
 ---
 
 ## What goes into each gift set?
@@ -44,6 +44,8 @@ Start with one box per family. For 24 families, request 24 receiving blankets, 2
 Ask for a separate price for an optional toiletries kit. Confirm the products, pack sizes and number of families opting in before adding it to the order. If eight families choose it, pack 16 standard boxes and eight with toiletries. The total stays at 24 boxes.
 
 Approve one packed sample of each version. On receipt, check the two counts against the carton labels and compare one box of each type with its sample. Record collection once per family reference, even if both parents work for the company.
+
+Already have both samples? [Check whether 22, 23 or 24 boxes are still due](/blog/welcome-gift-samples-count-toward-order/) and record any credit for sample fees separately.
 
 ## How to check a mixed delivery
 
