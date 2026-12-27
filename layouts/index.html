@@ -1,4 +1,5 @@
 {{ define "pagehead" }}
+{{ with .Site.GetPage "/gift-catalogue" }}{{ partial "catalogue-bar-css.html" . }}{{ end }}
 <link rel="stylesheet" href="{{ "css/corporate-gifts.css" | relURL }}">
 {{ $atelierStyle := resources.FromString "css/gift-atelier.css" (readFile "static/css/gift-atelier.css") | fingerprint }}
 <link rel="stylesheet" href="{{ $atelierStyle.RelPermalink }}">
@@ -16,6 +17,7 @@
 {{ end }}
 <script type="application/json" id="gift-journal-links">{{ $journal | jsonify | safeJS }}</script>
 <a class="cg-skip" href="#gift-selection">{{ $v.browse }}</a>
+{{ partial "catalogue-link.html" . }}
 <section class="vg-hero vg-wrap" aria-labelledby="gift-heading">
   <div class="vg-hero-copy"><p class="vg-kicker">{{ $v.heroKicker }}</p><h1 id="gift-heading">{{ $v.heroOne }}<br><em>{{ $v.heroTwo }}</em></h1><p class="vg-lede">{{ $v.heroText }}</p><div class="vg-actions"><a href="#gift-selection" class="vg-button">{{ $v.browse }} <span aria-hidden="true">↗</span></a><a href="#gift-brief" class="vg-link">{{ $v.start }} <span aria-hidden="true">→</span></a></div><div class="vg-hero-tags">{{ range $v.heroTags }}<span>{{ . }}</span>{{ end }}</div><p class="vg-company-intro">{{ if eq $lang "ar" }}تدير الخدمة{{ else }}Operated by{{ end }} <bdi>{{ .Site.Params.company }}</bdi> · {{ if eq $lang "ar" }}دبي{{ else }}Dubai{{ end }}. <a href="{{ "about/" | relLangURL }}">{{ if eq $lang "ar" }}تعرّف إلى ميوز{{ else }}Meet MUSE{{ end }} ↗</a></p></div>
   <figure class="vg-hero-image"><img src="{{ "images/corporate-gifts/v2/hero-v2.webp" | relURL }}" alt="{{ $v.heroAlt }}" width="1536" height="1024" decoding="async" fetchpriority="high"><figcaption><span>MUSE / THE GIFT EDIT</span>{{ $v.heroCaption }}</figcaption></figure>

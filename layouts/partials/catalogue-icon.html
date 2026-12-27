@@ -1,0 +1,10 @@
+<svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none" focusable="false" aria-hidden="true">
+  {{ if eq . "pick" }}<path class="mc-plus" d="M5 12h14M12 5v14"/><path class="mc-check" d="m4 12 5 5 11-11"/>
+  {{ else if eq . "download" }}<path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/>
+  {{ else if eq . "open" }}<path d="M4 10V4h6m4 0h6v6m0 4v6h-6M4 14v6h6"/>
+  {{ else if eq . "zoom" }}<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5M7.5 10.5h6"/><path class="mc-zplus" d="M10.5 7.5v6"/>
+  {{ else if eq . "close" }}<path d="M5 5l14 14M5 19 19 5"/>
+  {{ else if eq . "back" }}<path d="m15 5-7 7 7 7"/>
+  {{ else if eq . "next" }}<path d="m9 5 7 7-7 7"/>
+  {{ end }}
+</svg>

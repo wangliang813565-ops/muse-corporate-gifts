@@ -11,6 +11,18 @@
   {{ $page = merge $page (dict $relation (dict "@id" (printf "%s#webpage" .Permalink) "inLanguage" .Lang "url" .Permalink)) }}
 {{ end }}
 {{ $graph := slice $org $site $page }}
+{{ if eq .Type "catalogue" }}
+  {{ $items := slice }}
+  {{ range hugo.Data.gift_catalogue.groups }}
+    {{ range .items }}
+      {{ $entry := dict "@type" "ListItem" "position" (add 1 (len $items)) "name" (index .name $.Lang) "url" (printf "%s#piece-%s" $.Permalink .id) "image" (absURL .image) }}
+      {{ $items = $items | append $entry }}
+    {{ end }}
+  {{ end }}
+  {{ $list := dict "@type" "ItemList" "@id" (printf "%s#collection" .Permalink) "name" .Title "numberOfItems" (len $items) "itemListElement" $items }}
+  {{ $page = merge $page (dict "mainEntity" (dict "@id" (index $list "@id")) "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "associatedMedia" (dict "@type" "MediaObject" "contentUrl" (absURL hugo.Data.gift_catalogue.pdf) "encodingFormat" "application/pdf")) }}
+  {{ $graph = slice $org $site $page $list }}
+{{ end }}
 {{ if .Params.originalWork }}
   {{ $page = merge $page (dict "@type" "AboutPage" "mainEntity" (dict "@id" $orgID)) }}
   {{ $graph = slice $org $site $page }}

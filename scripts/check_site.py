@@ -111,7 +111,7 @@ def check_image_maps(index, sampled):
         require(mapped_images(language_map, label) == expected, label + ": image or page mismatch")
         check_home_dates(index, language_map, lang)
     # Compare independently against visible content. Reuse the existing page and image cache.
-    selector = ".vg-product-photo img, .vg-hero-image img, .gk-design-grid img, .gk-hero img, .gk-products img"
+    selector = ".vg-product-photo img, .vg-hero-image img, .gk-design-grid img, .gk-hero img, .gk-products img, [data-gift-catalogue] [data-view] img"
     for path in sampled:
         visible = set()
         for img in html(path).select(selector):
@@ -145,6 +145,47 @@ def prefetch(pool, paths):
 def image_size(path):
     with Image.open(BytesIO(get(path))) as img:
         return img.size
+
+def check_gift_catalogue(paths):
+    book = json.loads((ROOT / "data/gift_catalogue.json").read_text(encoding="utf-8"))
+    route = "collections/corporate-gifts/"
+    if not book["groups"] and not book["pdf"]:
+        require(not any(path.endswith(route) for path in paths), "Unexpected empty collection")
+        return
+    pdf = book["pdf"]
+    require(pdf.startswith("/downloads/") and pdf.endswith(".pdf"), "Expected a local gift catalogue PDF")
+    raw = get(pdf)
+    require(raw.startswith(b"%PDF-") and b"%%EOF" in raw[-1024:], "Gift catalogue PDF response")
+    original = (ROOT / "static" / pdf.lstrip("/")).read_bytes()
+    require(sha256(raw).digest() == sha256(original).digest(), "Gift catalogue PDF differs from source")
+    products = [item for group in book["groups"] for item in group["items"]]
+    ids = [item["id"] for item in products]
+    require(bool(ids) and len(set(ids)) == len(ids), "Gift selection IDs must be unique")
+    for lang, home in (("en", ""), ("ar", "ar/")):
+        path = home + route
+        require(path in paths, path + ": missing from sitemap")
+        entry = html(home).select_one(".mc-entry")
+        require(entry and entry.select_one(f'a[href="/{path}"]'), path + ": missing homepage entry")
+        page = html(path)
+        for node in (entry, page.main):
+            require(node.select_one(f'a[download][href="{pdf}"]'), path + ": PDF link")
+        cards = page.select("[data-gift-catalogue] [data-item]")
+        require([card["data-item"] for card in cards] == ids, path + ": catalogue product order")
+        for card, item in zip(cards, products):
+            image = card.select_one("[data-view] img")
+            require(image and image.get("src") == item["image"] and image.get("alt") == item["alt"][lang]
+                    and card["data-name"] == card.h3.get_text(strip=True) == item["name"][lang]
+                    and card.find("button", attrs={"data-pick": True}), path + ": card mismatch " + item["id"])
+            if lang == "en":
+                asset = item["image"].lstrip("/")
+                require(sha256(get(asset)).digest() == sha256((ROOT / "static" / asset).read_bytes()).digest(),
+                        path + ": incorrect catalogue image " + item["id"])
+        alternate = ("" if home else "ar/") + route
+        other = "en" if home else "ar"
+        require(page.select_one(f'link[rel="alternate"][hreflang="{other}"][href="{CANONICAL}{alternate}"]'),
+                path + ": incorrect collection translation")
+        require(page.select_one("[data-enquiry] [data-send-link]") and page.select_one("[data-viewer]"),
+                path + ": missing enquiry or viewer")
 
 def inspect(path):
     raw = get(path).decode("utf-8")
@@ -340,6 +381,7 @@ try:
         try: inspect(path)
         except Exception as exc: issues.append(f"/{path}: {type(exc).__name__}: {exc}")
     result["image_sitemap"] = check_image_maps(index, sampled)
+    check_gift_catalogue(sampled)
     data = json.loads(get("gift-guide.json"))
     require(len(data["products"]) == 29 and len(data["occasions"]) == 9, "Product or occasion coverage changed")
     require(bool(data.get("articles")), "Articles missing from machine index")

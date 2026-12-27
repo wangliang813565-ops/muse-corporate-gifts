@@ -1,5 +1,8 @@
 {{- $updated := .Lastmod -}}
 {{- if .IsHome -}}
+  {{- with .Site.GetPage "/gift-catalogue" -}}
+    {{- if .Lastmod.After $updated }}{{ $updated = .Lastmod }}{{ end -}}
+  {{- end -}}
   {{- /* gift-resources.html renders guide routes and the latest journal cards. */ -}}
   {{- $routes := time.AsTime hugo.Data.gift_knowledge.guide_hub.updated_at -}}
   {{- if $routes.After $updated }}{{ $updated = $routes }}{{ end -}}

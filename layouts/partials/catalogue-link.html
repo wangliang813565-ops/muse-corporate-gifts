@@ -1,0 +1,17 @@
+{{ $ar := eq .Lang "ar" }}
+{{ with .Site.GetPage "/gift-catalogue" }}
+  {{ with hugo.Data.gift_catalogue.pdf }}
+    <div class="mc-entry">
+      <div class="vg-wrap">
+        <a href="{{ "collections/corporate-gifts/" | relLangURL }}" class="mc-browse">
+          {{ if $ar }}كتالوج هدايا الشركات{{ else }}Corporate gift catalogue{{ end }}
+          <span aria-hidden="true">{{ if $ar }}←{{ else }}→{{ end }}</span>
+        </a>
+        <a href="{{ . }}" class="mc-download" download>
+          {{ partial "catalogue-icon.html" "download" }}
+          {{ if $ar }}تحميل <bdi>PDF</bdi>{{ else }}Download PDF{{ end }}
+        </a>
+      </div>
+    </div>
+  {{ end }}
+{{ end }}

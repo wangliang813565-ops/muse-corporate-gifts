@@ -1,0 +1,233 @@
+{
+  "pdf": "/downloads/MUSE-Corporate-Gifts.pdf",
+  "groups": [
+    {
+      "id": "ramadan",
+      "title": {
+        "en": "Ramadan & fragrance",
+        "ar": "رمضان والعطور"
+      },
+      "items": [
+        {
+          "id": "ramadan",
+          "name": {
+            "en": "Prayer mat & tasbih",
+            "ar": "سجادة صلاة ومسبحة"
+          },
+          "image": "/images/corporate-gifts/collection/ramadan.webp",
+          "alt": {
+            "en": "An emerald prayer mat with pearl-effect beads in a matching gift box.",
+            "ar": "سجادة خضراء مع مسبحة بلون اللؤلؤ في علبة هدايا متناسقة."
+          }
+        },
+        {
+          "id": "mabkhara",
+          "name": {
+            "en": "Filigree mabkhara",
+            "ar": "مبخرة بتفاصيل مخرّمة"
+          },
+          "image": "/images/corporate-gifts/collection/mabkhara.webp",
+          "alt": {
+            "en": "A gold-tone incense burner with a pierced lid.",
+            "ar": "مبخرة بلون ذهبي وغطاء مزخرف."
+          }
+        },
+        {
+          "id": "oud",
+          "name": {
+            "en": "Electric oud burner · Design concept",
+            "ar": "مبخرة عود كهربائية · تصوّر تصميمي"
+          },
+          "image": "/images/corporate-gifts/collection/oud.webp",
+          "alt": {
+            "en": "A design concept with a faceted body and a teal finish.",
+            "ar": "تصوّر تصميمي لمبخرة بسطوح هندسية ولون أزرق مخضرّ."
+          }
+        }
+      ]
+    },
+    {
+      "id": "business",
+      "title": {
+        "en": "Business & travel",
+        "ar": "الأعمال والسفر"
+      },
+      "items": [
+        {
+          "id": "desk",
+          "name": {
+            "en": "Graphite desk set",
+            "ar": "طقم مكتب بلون الغرافيت"
+          },
+          "image": "/images/corporate-gifts/collection/desk.webp",
+          "alt": {
+            "en": "A pen, pen cup, card stand and tray in a fitted case.",
+            "ar": "قلم وحامل أقلام وحامل بطاقات وصينية في علبة أنيقة."
+          }
+        },
+        {
+          "id": "business",
+          "name": {
+            "en": "Executive trio",
+            "ar": "طقم أعمال من ثلاث قطع"
+          },
+          "image": "/images/corporate-gifts/collection/business.webp",
+          "alt": {
+            "en": "A card case, metal pen and key ring in one presentation box.",
+            "ar": "حافظة بطاقات وقلم معدني وميدالية مفاتيح في علبة واحدة."
+          }
+        },
+        {
+          "id": "passport",
+          "name": {
+            "en": "Navy passport cover",
+            "ar": "حافظة جواز سفر كحلية"
+          },
+          "image": "/images/corporate-gifts/collection/passport.webp",
+          "alt": {
+            "en": "A slim stitched cover with a matching elastic band.",
+            "ar": "حافظة رفيعة بحواف مخيّطة وشريط مطاطي متناسق."
+          }
+        },
+        {
+          "id": "travel",
+          "name": {
+            "en": "Executive travel case",
+            "ar": "حقيبة سفر لرجال الأعمال"
+          },
+          "image": "/images/corporate-gifts/collection/travel.webp",
+          "alt": {
+            "en": "A flask, passport wallet, luggage tag and travel accessories.",
+            "ar": "قارورة وحافظة جواز سفر وبطاقة للأمتعة وإكسسوارات للسفر."
+          }
+        }
+      ]
+    },
+    {
+      "id": "care",
+      "title": {
+        "en": "Personal care",
+        "ar": "العناية الشخصية"
+      },
+      "items": [
+        {
+          "id": "personal",
+          "name": {
+            "en": "Personal care gifts",
+            "ar": "هدايا العناية الشخصية"
+          },
+          "image": "/images/corporate-gifts/collection/personal.webp",
+          "alt": {
+            "en": "Three options in individual boxes. Choose a hair dryer, shaver or electric toothbrush.",
+            "ar": "ثلاثة خيارات بعلب منفصلة. مجفف شعر أو ماكينة حلاقة أو فرشاة أسنان كهربائية."
+          }
+        },
+        {
+          "id": "sleep",
+          "name": {
+            "en": "Satin sleep set",
+            "ar": "طقم نوم من الساتان"
+          },
+          "image": "/images/corporate-gifts/collection/sleep.webp",
+          "alt": {
+            "en": "A blush eye mask with matching hair accessories.",
+            "ar": "قناع نوم وردي مع إكسسوارات شعر متناسقة."
+          }
+        },
+        {
+          "id": "jewellery",
+          "name": {
+            "en": "Travel jewellery case",
+            "ar": "علبة مجوهرات للسفر"
+          },
+          "image": "/images/corporate-gifts/collection/jewellery.webp",
+          "alt": {
+            "en": "A compact zip case with a mirror and ring rolls.",
+            "ar": "علبة صغيرة بسحّاب ومرآة وحامل للخواتم."
+          }
+        },
+        {
+          "id": "cup",
+          "name": {
+            "en": "Glass & towel set",
+            "ar": "طقم كوب ومنشفة"
+          },
+          "image": "/images/corporate-gifts/collection/cup.webp",
+          "alt": {
+            "en": "A glass with a stitched sleeve and a soft hand towel.",
+            "ar": "كوب زجاجي بغلاف مخيّط ومنشفة يد ناعمة."
+          }
+        },
+        {
+          "id": "pouch",
+          "name": {
+            "en": "Quilted pouch & mirror",
+            "ar": "حقيبة مبطّنة ومرآة"
+          },
+          "image": "/images/corporate-gifts/collection/pouch.webp",
+          "alt": {
+            "en": "A quilted zip pouch with a choice of compact mirror finishes.",
+            "ar": "حقيبة مبطّنة بسحّاب ومرآة جيب بتشطيبات مختلفة."
+          }
+        }
+      ]
+    },
+    {
+      "id": "hala",
+      "title": {
+        "en": "Hala & friends",
+        "ar": "هلا والأصدقاء"
+      },
+      "items": [
+        {
+          "id": "hala-tote",
+          "name": {
+            "en": "Hala tote & notebook",
+            "ar": "حقيبة هلا ودفترها"
+          },
+          "image": "/images/corporate-gifts/collection/hala-tote.webp",
+          "alt": {
+            "en": "A matching canvas tote and notebook featuring Hala.",
+            "ar": "حقيبة قماشية ودفتر برسمة هلا."
+          }
+        },
+        {
+          "id": "hala-tumbler",
+          "name": {
+            "en": "Hala travel tumbler",
+            "ar": "كوب هلا للسفر"
+          },
+          "image": "/images/corporate-gifts/collection/hala-tumbler.webp",
+          "alt": {
+            "en": "A lidded tumbler with a steel rim and a wraparound illustration.",
+            "ar": "كوب بغطاء وحافة معدنية ورسمة هلا."
+          }
+        },
+        {
+          "id": "hala-charm",
+          "name": {
+            "en": "Hala bag charm",
+            "ar": "تعليقة هلا"
+          },
+          "image": "/images/corporate-gifts/collection/hala-charm.webp",
+          "alt": {
+            "en": "A miniature plush falcon with a metal key ring.",
+            "ar": "صقر صغير من القماش الناعم مع حلقة مفاتيح معدنية."
+          }
+        },
+        {
+          "id": "teddy",
+          "name": {
+            "en": "Doctor teddy",
+            "ar": "الدب الطبيب"
+          },
+          "image": "/images/corporate-gifts/collection/teddy.webp",
+          "alt": {
+            "en": "A soft bear in a white coat with red glasses and a stethoscope.",
+            "ar": "دب ناعم بمعطف أبيض ونظارة حمراء وسماعة طبيب."
+          }
+        }
+      ]
+    }
+  ]
+}

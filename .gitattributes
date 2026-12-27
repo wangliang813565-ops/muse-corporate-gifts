@@ -1,0 +1,5 @@
+# Preserve approved PDF bytes on Windows and skip text diffs for the catalogue.
+static/downloads/MUSE-Corporate-Gifts.pdf binary
+# Keep the fingerprinted catalogue resources stable after checkout.
+static/js/gift-catalogue.js text eol=lf
+static/css/gift-catalogue.css text eol=lf
