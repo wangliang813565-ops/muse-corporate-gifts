@@ -147,20 +147,20 @@ def image_size(path):
         return img.size
 
 def check_gift_catalogue(paths):
-    book = json.loads((ROOT / "data/gift_catalogue.json").read_text(encoding="utf-8"))
+    from gift_catalogue import CONFIG, PRODUCTS, IMAGES, CONCEPT, validate, load
+    book = load(CONFIG)
+    groups = validate(load(PRODUCTS), book, IMAGES)
     route = "collections/corporate-gifts/"
-    if not book["groups"] and not book["pdf"]:
-        require(not any(path.endswith(route) for path in paths), "Unexpected empty collection")
-        return
     pdf = book["pdf"]
-    require(pdf.startswith("/downloads/") and pdf.endswith(".pdf"), "Expected a local gift catalogue PDF")
-    raw = get(pdf)
-    require(raw.startswith(b"%PDF-") and b"%%EOF" in raw[-1024:], "Gift catalogue PDF response")
-    original = (ROOT / "static" / pdf.lstrip("/")).read_bytes()
-    require(sha256(raw).digest() == sha256(original).digest(), "Gift catalogue PDF differs from source")
-    products = [item for group in book["groups"] for item in group["items"]]
+    if pdf:
+        require(pdf.startswith("/downloads/") and pdf.endswith(".pdf"), "Expected a local gift catalogue PDF")
+        raw = get(pdf)
+        require(raw.startswith(b"%PDF-") and b"%%EOF" in raw[-1024:], "Gift catalogue PDF response")
+        original = (ROOT / "static" / pdf.lstrip("/")).read_bytes()
+        require(sha256(raw).digest() == sha256(original).digest(), "Gift catalogue PDF differs from source")
+    products = [item for _, items in groups for item in items]
     ids = [item["id"] for item in products]
-    require(bool(ids) and len(set(ids)) == len(ids), "Gift selection IDs must be unique")
+    categories = [key for key, _ in groups]
     for lang, home in (("en", ""), ("ar", "ar/")):
         path = home + route
         require(path in paths, path + ": missing from sitemap")
@@ -168,16 +168,32 @@ def check_gift_catalogue(paths):
         require(entry and entry.select_one(f'a[href="/{path}"]'), path + ": missing homepage entry")
         page = html(path)
         for node in (entry, page.main):
-            require(node.select_one(f'a[download][href="{pdf}"]'), path + ": PDF link")
+            downloads = node.select("a[download]")
+            require((bool(downloads) == bool(pdf)) and all(a.get("href") == pdf for a in downloads),
+                    path + ": PDF links do not match this edition")
+        require([f["data-filter"] for f in page.select("[data-filter]")] == ["all"] + categories
+                and [g["data-group"] for g in page.select("section[data-group]")] == categories,
+                path + ": filters and sections must match available items")
         cards = page.select("[data-gift-catalogue] [data-item]")
         require([card["data-item"] for card in cards] == ids, path + ": catalogue product order")
+        graph = [obj for tag in page.select('script[type="application/ld+json"]')
+                 for obj in json.loads(tag.string).get("@graph", [])]
+        listing = next(obj for obj in graph if obj.get("@type") == "ItemList")
+        require(listing["numberOfItems"] == len(ids) and
+                [li["url"] for li in listing["itemListElement"]] == [CANONICAL + path + "#piece-" + k for k in ids],
+                path + ": incorrect structured catalogue")
         for card, item in zip(cards, products):
             image = card.select_one("[data-view] img")
-            require(image and image.get("src") == item["image"] and image.get("alt") == item["alt"][lang]
-                    and card["data-name"] == card.h3.get_text(strip=True) == item["name"][lang]
+            asset = "images/corporate-gifts/collection/" + Path(item["image"]).name
+            concept = item["id"] in book["conceptIds"] or bool(CONCEPT.search(item["desc"] + " " + item["desc_ar"]))
+            require(image and image.get("src") == "/" + asset
+                    and image.get("alt") == item["desc" if lang == "en" else "desc_ar"]
+                    and card["data-name"] == card.h3.get_text(strip=True) == item[lang]
+                    and card.find_parent("section")["data-group"] == item["category"]
+                    and card["data-concept"] == str(concept).lower()
+                    and bool(card.select_one(".mc-concept")) == concept
                     and card.find("button", attrs={"data-pick": True}), path + ": card mismatch " + item["id"])
             if lang == "en":
-                asset = item["image"].lstrip("/")
                 require(sha256(get(asset)).digest() == sha256((ROOT / "static" / asset).read_bytes()).digest(),
                         path + ": incorrect catalogue image " + item["id"])
         alternate = ("" if home else "ar/") + route

@@ -7,7 +7,7 @@
     {{- $images = $images | append (printf "/images/corporate-gifts/v2/%s" .image) -}}
   {{- end -}}
 {{- else if eq .Type "catalogue" -}}
-  {{- range hugo.Data.gift_catalogue.groups -}}
+  {{- range partialCached "catalogue-groups.html" . -}}
     {{- range .items -}}{{- $images = $images | append .image -}}{{- end -}}
   {{- end -}}
 {{- else if .Params.knowledgeId -}}

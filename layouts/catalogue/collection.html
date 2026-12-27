@@ -5,20 +5,25 @@
 {{ define "main" }}
 {{ $catalogue := hugo.Data.gift_catalogue }}
 {{ $ar := eq .Lang "ar" }}
-{{ if or (not $catalogue.groups) (not (hasPrefix $catalogue.pdf "/downloads/")) (not (hasSuffix $catalogue.pdf ".pdf")) (not (fileExists (printf "static%s" $catalogue.pdf))) }}
-  {{ errorf "Corporate gift catalogue requires reviewed product photos and a local PDF" }}
+{{ $sections := partialCached "catalogue-groups.html" . }}
+{{ if and $catalogue.pdf (or (not (hasPrefix $catalogue.pdf "/downloads/")) (not (hasSuffix $catalogue.pdf ".pdf")) (not (fileExists (printf "static%s" $catalogue.pdf)))) }}
+  {{ errorf "The selected catalogue PDF must be a local download" }}
 {{ end }}
 <div class="mc" data-gift-catalogue data-phone="{{ .Site.Params.whatsapp }}" data-source="{{ .Permalink }}">
   <div class="mc-title">
     <div>
       <p class="mc-mark">{{ if $ar }}ميوز &nbsp; / &nbsp; دبي{{ else }}MUSE &nbsp; / &nbsp; DUBAI{{ end }}</p>
       <h1>{{ .Title }}</h1>
-      <p class="mc-note">{{ if $ar }}الصور للتوضيح. نعتمد المنتج النهائي وتفاصيل التخصيص بعد موافقتك على العيّنة.{{ else }}Images are illustrative. We confirm the final product and customisation once you approve a sample.{{ end }}</p>
+      <p class="mc-note">{{ if $ar }}الصور للتوضيح. نعتمد المنتج والتخصيص بعد موافقتك على العيّنة.{{ else }}Images are illustrative. Products and customisation are subject to sample approval.{{ end }}
+        <a href="{{ partial "gift-whatsapp.html" . }}" target="_blank" rel="noopener noreferrer">{{ if $ar }}استفسر عن التوفّر عبر واتساب{{ else }}Check availability on WhatsApp{{ end }}</a>
+      </p>
     </div>
+    {{ if $catalogue.pdf }}
     <a download class="mc-action" href="{{ $catalogue.pdf }}">
       {{ partial "catalogue-icon.html" "download" }}
       {{ if $ar }}تحميل الكتالوج <bdi>PDF</bdi>{{ else }}Download catalogue PDF{{ end }}
     </a>
+    {{ end }}
   </div>
   <aside class="mc-tray" data-tray hidden>
     <button type="button" data-review class="mc-action"><span data-count aria-live="polite">0</span>
@@ -26,35 +31,32 @@
     </button>
   </aside>
   <div class="mc-filters" data-enhance hidden role="group" aria-label="{{ if $ar }}تصفية الهدايا حسب الفئة{{ else }}Filter gifts by collection{{ end }}">
-    <button type="button" data-filter="all" aria-pressed="true">{{ if $ar }}الكل{{ else }}All gifts{{ end }}</button>
-    {{ range $catalogue.groups }}
-      <button type="button" aria-pressed="false" data-filter="{{ .id }}">{{ index .title $.Lang }}</button>
+    <button type="button" data-filter="all" aria-pressed="true">{{ if $ar }}الكل{{ else }}All gifts{{ end }} <bdi>{{ len hugo.Data.catalogue.products }}</bdi></button>
+    {{ range $sections }}
+      <button type="button" aria-pressed="false" data-filter="{{ .id }}">{{ index .title $.Lang }} <bdi>{{ len .items }}</bdi></button>
     {{ end }}
   </div>
-  {{ $ids := slice }}
-  {{ $groups := slice }}
-  {{ range $i, $group := $catalogue.groups }}
-    {{ if or (not .items) (not (findRE "^[a-z0-9-]+$" .id)) (in $groups .id) (eq .id "all") (not (index .title $.Lang)) }}{{ errorf "Invalid catalogue group %s" .id }}{{ end }}
-    {{ $groups = $groups | append .id }}
+  {{ range $i, $group := $sections }}
     <section data-group="{{ .id }}" aria-labelledby="section-{{ .id }}">
       <div class="mc-heading"><span aria-hidden="true"><bdi>{{ printf "%02d" (add $i 1) }}</bdi></span><h2 id="section-{{ .id }}">{{ index .title $.Lang }}</h2></div>
-      <div class="mc-grid{{ if eq $i 0 }} mc-lead{{ end }}">
+      <div class="mc-grid{{ if eq .id "heritage" }} mc-lead{{ end }}">
         {{ range $j, $item := .items }}
           {{ $name := index .name $.Lang }}
           {{ $alt := index .alt $.Lang }}
-          {{ if or (in $ids .id) (not (findRE "^[a-z0-9-]+$" .id)) (not $name) (not $alt) (not (hasPrefix .image "/images/corporate-gifts/")) }}
+          {{ if or (not $name) (not $alt) (not (hasPrefix .image "/images/corporate-gifts/")) }}
             {{ errorf "Missing or duplicate catalogue entry: %s" .id }}
           {{ end }}
-          {{ $ids = $ids | append .id }}
           {{ $size := images.Config (printf "static%s" .image) }}
-          <article id="piece-{{ .id }}" class="mc-piece" data-item="{{ .id }}" data-name="{{ $name }}" aria-labelledby="name-{{ .id }}">
+          {{ if or (ne $size.Width (int .width)) (ne $size.Height (int .height)) }}{{ errorf "Catalogue dimension mismatch: %s" .id }}{{ end }}
+          <article data-concept="{{ .concept }}" id="piece-{{ .id }}" class="mc-piece" data-item="{{ .id }}" data-name="{{ $name }}" aria-labelledby="name-{{ .id }}">
             <a class="mc-view" href="{{ .image }}" data-view aria-label="{{ if $ar }}تكبير صورة{{ else }}Enlarge{{ end }} {{ $name }}">
               <img src="{{ .image }}" width="{{ $size.Width }}" height="{{ $size.Height }}" alt="{{ $alt }}" decoding="async" {{ if and (eq $i 0) (lt $j 2) }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}>
               <span>{{ partial "catalogue-icon.html" "open" }}</span>
             </a>
             <div class="mc-details">
               <h3 id="name-{{ .id }}">{{ $name }}</h3>
-              {{ if and (eq $i 0) (eq $j 0) }}<p>{{ $alt }}</p>{{ end }}
+              {{ if and (eq $group.id "heritage") (eq $j 0) }}<p>{{ $alt }}</p>{{ end }}
+              {{ if .concept }}<p class="mc-concept">{{ if $ar }}تصميم مقترح · استفسر عن إمكانية طلب عيّنة.{{ else }}Design concept · Ask about a sample.{{ end }}</p>{{ end }}
               {{ if eq .id "personal" }}<p class="mc-choice">{{ $alt }}</p>{{ end }}
               {{ partial "catalogue-pick.html" $ }}
             </div>
@@ -65,7 +67,7 @@
   {{ end }}
   <div class="mc-end">
     <a href="{{ .Site.Home.RelPermalink }}#gift-brief">{{ if $ar }}خطّط لمشروعك{{ else }}Plan a project{{ end }} ↗</a>
-    <a download href="{{ $catalogue.pdf }}">{{ if $ar }}تحميل الكتالوج <bdi>PDF</bdi>{{ else }}Download catalogue PDF{{ end }} ↓</a>
+    {{ if $catalogue.pdf }}<a download href="{{ $catalogue.pdf }}">{{ if $ar }}تحميل الكتالوج <bdi>PDF</bdi>{{ else }}Download catalogue PDF{{ end }} ↓</a>{{ end }}
   </div>
   <dialog data-viewer aria-labelledby="mc-view-name">
     <div class="mc-controls">

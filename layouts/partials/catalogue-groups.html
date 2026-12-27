@@ -1,0 +1,23 @@
+{{- /* Shared ordering for the visible cards, ItemList and image sitemap. */ -}}
+{{- $config := hugo.Data.gift_catalogue -}}
+{{- $products := hugo.Data.catalogue.products -}}
+{{- $groups := slice -}}
+{{- $ids := slice -}}
+{{- range $config.categories -}}
+  {{- $items := slice -}}
+  {{- range where $products "category" .id -}}
+    {{- if or (not (findRE "^[a-z0-9][a-z0-9_-]*$" .id)) (in $ids .id) (eq .id "hala-charm") -}}
+      {{- errorf "Invalid, duplicate or retired catalogue item: %s" .id -}}
+    {{- end -}}
+    {{- if not (findRE "^images/[A-Za-z0-9_-]+[.](webp|jpg|jpeg|png)$" .image) -}}
+      {{- errorf "Catalogue image must be a local product asset for %s" .id -}}
+    {{- end -}}
+    {{- $ids = $ids | append .id -}}
+    {{- $image := printf "/images/corporate-gifts/collection/%s" (path.Base .image) -}}
+    {{- $concept := or (in $config.conceptIds .id) (gt (len (findRE "(?i)design concept|concept design|تصوّر تصميمي|تصور تصميمي|تصميم مقترح" (printf "%s %s" .desc .desc_ar))) 0) -}}
+    {{- $items = $items | append (dict "id" .id "image" $image "name" (dict "en" .en "ar" .ar) "alt" (dict "en" .desc "ar" .desc_ar) "concept" $concept "width" .width "height" .height) -}}
+  {{- end -}}
+  {{- if $items }}{{ $groups = $groups | append (dict "id" .id "title" .title "items" $items) }}{{ end -}}
+{{- end -}}
+{{- if or (not $groups) (ne (len $ids) (len $products)) }}{{ errorf "Missing or unsupported gift catalogue category" }}{{ end -}}
+{{- return $groups -}}

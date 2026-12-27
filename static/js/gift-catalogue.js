@@ -23,6 +23,12 @@
   let visible = cards;
   let current;
   let opener;
+  let pasteRequired = false;
+
+  function itemName(card) {
+    if (card.dataset.concept !== 'true') return card.dataset.name;
+    return card.dataset.name + (ar ? ' (تصميم مقترح)' : ' (Design concept)');
+  }
 
   filters.forEach(button => button.addEventListener('click', () => {
     const filter = button.dataset.filter;
@@ -78,7 +84,7 @@
     const link = card.querySelector('a[data-view]');
     large.src = link.href;
     large.alt = link.querySelector('img').alt || card.dataset.name;
-    find('[data-view-name]').textContent = card.dataset.name;
+    find('[data-view-name]').textContent = itemName(card);
     find('[data-position]').textContent = (visible.indexOf(card) + 1) + ' / ' + visible.length;
     find('[data-prev]').disabled = find('[data-next]').disabled = visible.length < 2;
     setZoom(false);
@@ -112,7 +118,7 @@
     const row = document.createElement('div');
     row.className = 'mc-line';
     const name = document.createElement('span');
-    name.textContent = card.dataset.name;
+    name.textContent = itemName(card);
     const qty = document.createElement('input');
     qty.type = 'text';
     qty.inputMode = 'numeric';
@@ -175,13 +181,19 @@
     const text = [ar ? 'مرحباً ميوز، أودّ الحصول على عرض سعر للهدايا التالية.' :
       'Hello MUSE, please send me a quote for the following gifts.', ''];
     let invalid = false;
+    let hasConcept = false;
     selected.forEach((qty, id) => {
       const value = qty.value.trim().replace(/[٠-٩۰-۹]/g, digit => String(digit.charCodeAt(0) & 15));
       const valid = !value || /^[1-9][0-9]{0,5}$/.test(value);
       qty.setAttribute('aria-invalid', String(!valid));
       if (!valid) invalid = true;
-      text.push('• ' + catalogue.get(id).dataset.name + (value ? ' × ' + value : ''));
+      const card = catalogue.get(id);
+      if (card.dataset.concept === 'true') hasConcept = true;
+      text.push('• ' + itemName(card) + (value ? ' × ' + value : ''));
     });
+    if (hasConcept) text.push('', ar
+      ? 'للتصاميم المقترحة، يُرجى تأكيد إمكانية إعداد عينات وتوريد المنتجات.'
+      : 'For design concepts, please confirm whether you can make samples and supply the items.');
     const city = find('[data-city]').value.trim();
     const when = find('[data-when]').value.trim();
     if (city) text.push((ar ? 'مدينة التسليم: ' : 'Delivery city: ') + city);
@@ -193,17 +205,19 @@
     copy.disabled = !preview.value;
     const url = new URL('https://wa.me/' + root.dataset.phone);
     url.searchParams.set('text', preview.value);
-    const long = url.href.length > 2000;
-    send.hidden = copy.disabled || long;
+    // Long encoded links can be truncated. Keep the full draft for a manual paste into a blank chat.
+    pasteRequired = url.href.length > 2000;
+    if (pasteRequired) url.search = '';
+    send.hidden = copy.disabled;
     if (send.hidden) send.removeAttribute('href');
     else send.href = url.href;
     feedback.textContent = '';
     if (invalid) feedback.textContent = ar
       ? 'أدخل عدداً صحيحاً من 1 إلى 999999 أو اترك خانة الكمية فارغة.'
       : 'Enter a whole number from 1 to 999999 or leave the quantity blank.';
-    else if (long) feedback.textContent = ar
-      ? 'الرسالة طويلة. انسخها والصقها في واتساب.'
-      : 'This message is too long for a link. Copy it and paste it into WhatsApp.';
+    else if (pasteRequired) feedback.textContent = ar
+      ? 'انسخ الرسالة أولاً، ثم افتح واتساب والصقها في المحادثة. لن تظهر القائمة الطويلة تلقائياً.'
+      : 'Copy the full message first, then open WhatsApp and paste it. Long lists won’t fill in automatically.';
   }
   preview.readOnly = true;
   review.addEventListener('click', () => {
@@ -213,14 +227,20 @@
   enquiry.addEventListener('input', draft);
   document.addEventListener('gift-enquiry-reference-changed', draft);
   copy.addEventListener('click', async () => {
+    const message = preview.value;
     try {
-      await navigator.clipboard.writeText(preview.value);
+      await navigator.clipboard.writeText(message);
+      if (preview.value !== message) return;
       feedback.textContent = ar ? 'تم نسخ الرسالة.' : 'Message copied.';
     } catch (_) {
+      if (preview.value !== message) return;
       preview.focus();
       preview.select();
       feedback.textContent = ar ? 'انسخ النص المحدد يدوياً.' : 'Copy the selected text manually.';
     }
+    if (pasteRequired) feedback.textContent += ar
+      ? ' افتح واتساب والصقها في المحادثة.'
+      : ' Open WhatsApp and paste it into the chat.';
   });
 
   root.querySelectorAll('[data-enhance]').forEach(node => node.removeAttribute('hidden'));

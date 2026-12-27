@@ -13,14 +13,16 @@
 {{ $graph := slice $org $site $page }}
 {{ if eq .Type "catalogue" }}
   {{ $items := slice }}
-  {{ range hugo.Data.gift_catalogue.groups }}
+  {{ range partialCached "catalogue-groups.html" . }}
     {{ range .items }}
       {{ $entry := dict "@type" "ListItem" "position" (add 1 (len $items)) "name" (index .name $.Lang) "url" (printf "%s#piece-%s" $.Permalink .id) "image" (absURL .image) }}
+      {{ if .concept }}{{ $entry = merge $entry (dict "description" (index .alt $.Lang)) }}{{ end }}
       {{ $items = $items | append $entry }}
     {{ end }}
   {{ end }}
   {{ $list := dict "@type" "ItemList" "@id" (printf "%s#collection" .Permalink) "name" .Title "numberOfItems" (len $items) "itemListElement" $items }}
-  {{ $page = merge $page (dict "mainEntity" (dict "@id" (index $list "@id")) "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "associatedMedia" (dict "@type" "MediaObject" "contentUrl" (absURL hugo.Data.gift_catalogue.pdf) "encodingFormat" "application/pdf")) }}
+  {{ $page = merge $page (dict "mainEntity" (dict "@id" (index $list "@id")) "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") ) }}
+  {{ with hugo.Data.gift_catalogue.pdf }}{{ $page = merge $page (dict "associatedMedia" (dict "@type" "MediaObject" "contentUrl" (absURL .) "encodingFormat" "application/pdf")) }}{{ end }}
   {{ $graph = slice $org $site $page $list }}
 {{ end }}
 {{ if .Params.originalWork }}

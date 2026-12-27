@@ -38,15 +38,17 @@ body.gift-dialog-open {overflow:hidden}
 .mc-title,.mc-end,.mc-details,.mc-heading,.mc-send,.mc-controls,.mc-under {display:flex;align-items:center;justify-content:space-between;gap:18px}
 .mc-title {margin-bottom:28px;align-items:flex-end}
 .mc .mc-note {color:#655950;margin-top:10px;font-size:14px}
+.mc .mc-note a {color:var(--wine);text-decoration:underline;text-underline-offset:3px}
 .mc-title .mc-action {flex-shrink:0}
 .mc .mc-mark {color:var(--wine);font-size:11px;font-weight:650;letter-spacing:.22em;margin-block-end:12px}
 .mc h1 {font-size:clamp(36px,4.5vw,72px);letter-spacing:-.035em}
 .mc .mc-action,.mc [data-copy] {display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--wine);padding:13px 21px;color:white;min-height:48px;font-size:14px;font-weight:600;line-height:1.35}
 .mc .mc-action:hover {background:#3e1e25}
-.mc-filters {display:flex;gap:clamp(19px,3vw,46px);border-block:1px solid var(--rule);overflow:auto;scrollbar-width:thin;overscroll-behavior-inline:contain}
+.mc-filters {display:flex;flex-wrap:wrap;gap:0 clamp(16px,2vw,32px);border-block:1px solid var(--rule)}
 .mc-filters button {white-space:nowrap;font-size:15px;min-height:54px;padding:0 1px;border-bottom:2px solid transparent;color:#655950}
 .mc-filters button:hover,.mc-filters [aria-pressed=true] {color:var(--wine);border-color:currentColor}
 .mc-filters [aria-pressed=true] {font-weight:650}
+.mc-filters bdi {font-size:.83em;font-variant-numeric:tabular-nums;color:#795847;margin-inline-start:2px}
 .mc-filters button:focus-visible {outline-offset:-4px}
 .mc section {margin:0;padding:0;scroll-margin-block-start:12px}
 .mc-heading {justify-content:flex-start;margin-block:clamp(36px,5vw,75px) 22px;gap:14px}
@@ -57,22 +59,22 @@ body.gift-dialog-open {overflow:hidden}
 .mc-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px clamp(15px,2vw,30px)}
 .mc-lead {grid-template-columns:repeat(2,minmax(0,1fr))}
 .mc-lead .mc-piece:first-child {grid-column:1/-1}
-.mc-lead .mc-piece:first-child .mc-view {aspect-ratio:auto}
-.mc-lead .mc-piece:first-child img {height:auto;transform:none}
+.mc-lead .mc-piece:first-child .mc-view {aspect-ratio:16/9}
 .mc-lead .mc-details p {color:#655950}
 .mc-details .mc-choice {margin-top:6px;color:#655950;font-size:14px;max-width:47ch}
-[data-group=care] .mc-piece:first-child {grid-column:span 2;grid-row:span 2}
+.mc-details .mc-concept {flex-basis:100%;color:var(--wine);font-size:14px;line-height:1.45}
+[data-group=wellness] .mc-grid:has(> :nth-child(5):last-child) .mc-piece:first-child {grid-column:span 2;grid-row:span 2}
 .mc-piece {min-width:0;scroll-margin-top:20px}
 .mc-piece:target {outline:1px solid #ac805a;outline-offset:5px}
 .mc-view {display:grid;place-items:center;position:relative;background:#f2ece4;isolation:isolate;overflow:hidden;aspect-ratio:1;cursor:zoom-in}
-.mc-view img {display:block;width:100%;height:100%;min-height:0;object-fit:contain;border-radius:0;transition:transform .4s ease}
+.mc-view img {display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;border-radius:0}
 .mc-view span {position:absolute;bottom:12px;inset-inline-end:12px;padding:9px;background:#fffdf8ec;display:grid;place-items:center;border-radius:50%}
-@media(hover:hover) and (prefers-reduced-motion:no-preference) {
- .mc-view:hover img {transform:scale(1.035)}
-}
+.mc-view:hover span {background:var(--wine);color:white}
 .mc-details {padding-top:10px;gap:10px;align-items:baseline;flex-wrap:wrap}
 .mc-details h3 {font-size:clamp(19px,1.65vw,26px);overflow-wrap:anywhere}
 @media(min-width:981px) {
+ .mc-grid:not(.mc-lead):has(> :nth-child(2):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mc-grid:not(.mc-lead):has(> :nth-child(3):last-child) {grid-template-columns:repeat(3,minmax(0,1fr))}
  .mc-lead .mc-piece:first-child {display:grid;grid-template-columns:2fr 1fr;background:#f5efe6}
  .mc-lead .mc-piece:first-child .mc-details {align-self:center;align-items:flex-start;flex-direction:column;gap:18px;padding:clamp(28px,4vw,62px)}
  .mc-lead .mc-piece:first-child h3 {font-size:clamp(34px,3.25vw,52px)}
@@ -124,7 +126,9 @@ body:has(#analytics-notice:not([hidden])) .mc-tray {
 [dir=rtl] .mc .mc-mark {font-size:13px}
 [dir=rtl] .mc-under svg {transform:scaleX(-1)}
 @media(max-width:980px) {
- .mc-lead .mc-details p {display:none}
+ /* The inline enquiry link keeps the floating button off product names and controls. */
+ body:has([data-gift-catalogue] .mc-note a) .vg-whatsapp-float {display:none}
+ .mc-lead .mc-details p:not(.mc-concept) {display:none}
  .mc-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
  .mc-title {flex-direction:column;align-items:flex-start;gap:15px}
  .mc-details {flex-direction:column;gap:0}
@@ -134,9 +138,9 @@ body:has(#analytics-notice:not([hidden])) .mc-tray {
  .mc-title {margin-bottom:18px}
  .mc .mc-mark {margin-bottom:6px}
  .mc .mc-action,.mc [data-copy] {padding:11px 13px}
- .mc-filters {display:grid;grid-template-columns:auto repeat(2,minmax(0,1fr));gap:0 10px}
+ .mc-filters {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 8px}
  .mc-filters button {min-height:44px;font-size:14px;white-space:normal;line-height:1.35;text-wrap:balance}
- .mc-filters [data-filter=all] {grid-row:span 2;padding-inline:4px}
+ .mc-filters:has(> :nth-child(8):last-child) {grid-template-columns:repeat(2,minmax(0,1fr))}
  .mc-grid {gap:20px 12px}
  .mc-lead {grid-template-columns:1fr}
  .mc-details {padding-top:9px}
