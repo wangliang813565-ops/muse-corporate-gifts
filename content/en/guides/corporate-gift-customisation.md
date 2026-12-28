@@ -18,7 +18,7 @@ sources: [{"title": "MUSE gift collection and customisation options", "url": "ht
 author: "MUSE Gift Team"
 seoTitle: "Corporate Gift Customisation Dubai | Packaging & Bespoke | MUSE"
 date: "2026-10-16"
-lastmod: "2026-12-23T08:02:23+04:00"
+lastmod: "2026-12-29T02:50:11+04:00"
 ---
 
 ## When is branded packaging the right choice?
@@ -29,6 +29,16 @@ The fit matters as much as the artwork. Confirm the exact retail box, included a
 
 - Best starting point: established branded products and coordinated employee or client campaigns.
 - Approve: box dimensions, insert fit, printed colours, Arabic text, greeting and the assembled sample.
+
+## How many travel gifts should you request for 60 delegates?
+
+For 60 delegates receiving one passport cover and one luggage tag each, request 60 sets or 60 covers and 60 tags. This example assumes no spares.
+
+Choose the [Leather travel pair](/collections/corporate-gifts/#piece-leather-duo) if you want a flap over the address card. Ask for 60 sets. On the sample, insert a blank card and check that the flap covers the address area when closed.
+
+For a logo on a round tag, select the [Navy passport cover](/collections/corporate-gifts/#piece-passport) and [Round luggage tag](/collections/corporate-gifts/#piece-tag) separately. Request 60 of each, packed as 60 pairs. Ask for a sample with the strap fastened to check the logo position and confirm the marking method.
+
+Use “Add to enquiry” for your chosen option, then “Review enquiry” to enter quantities, city and delivery date. In WhatsApp, specify how to pack each pair and ask MUSE to confirm the sample approval deadline for your handover date.
 
 ## When does product personalisation add more value?
 
