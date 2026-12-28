@@ -13,7 +13,12 @@
 <section class="gk-wrap gk-index">
   <p class="gk-kicker">MUSE / {{ if eq .Lang "ar" }}اختيار مدروس{{ else }}A considered choice{{ end }}</p>
   <h1>{{ .Title }}</h1><p class="gk-intro">{{ .Description }}</p>
-  <div class="gk-index-nav"><a href="{{ "guides/" | relLangURL }}">{{ if eq .Lang "ar" }}أدلة الشراء{{ else }}Buying guides{{ end }}</a><a href="{{ "blog/" | relLangURL }}">{{ if eq .Lang "ar" }}مجلة الهدايا{{ else }}Gift journal{{ end }}</a><a href="{{ "/" | relLangURL }}#gift-selection">{{ if eq .Lang "ar" }}استكشف الهدايا{{ else }}Explore the gifts{{ end }} ↗</a></div>
+  <div class="gk-index-nav">
+    <a href="{{ "guides/" | relLangURL }}">{{ if eq .Lang "ar" }}أدلة الشراء{{ else }}Buying guides{{ end }}</a>
+    <a href="{{ "blog/" | relLangURL }}">{{ if eq .Lang "ar" }}مجلة الهدايا{{ else }}Gift journal{{ end }}</a>
+    {{ with .Site.GetPage "/gift-catalogue" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+    <a href="{{ "/" | relLangURL }}#gift-selection">{{ if eq .Lang "ar" }}استكشف الهدايا{{ else }}Explore the gifts{{ end }} ↗</a>
+  </div>
   {{ if eq .Section "guides" }}
   <p class="gk-hub-answer">{{ .Params.answer }}</p>
   <div class="gk-guide-routes">

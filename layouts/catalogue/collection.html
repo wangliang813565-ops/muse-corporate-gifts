@@ -65,8 +65,11 @@
       </div>
     </section>
   {{ end }}
-  <div class="mc-end">
+  <div class="mc-end" style="flex-wrap:wrap">
     <a href="{{ .Site.Home.RelPermalink }}#gift-brief">{{ if $ar }}خطّط لمشروعك{{ else }}Plan a project{{ end }} ↗</a>
+    <a href="{{ "guides/corporate-gift-selection/" | relLangURL }}">{{ if $ar }}دليل اختيار الهدايا{{ else }}Gift selection guide{{ end }}</a>
+    <a href="{{ "guides/corporate-gift-moq-calculator-uae/" | relLangURL }}#quantities">{{ if $ar }}حاسبة الحد الأدنى للطلب{{ else }}Order quantity calculator{{ end }}</a>
+    <a href="{{ "guides/corporate-gift-rfq-template-uae/" | relLangURL }}">{{ if $ar }}نموذج طلب عرض سعر{{ else }}Request for quotation template{{ end }}</a>
     {{ if $catalogue.pdf }}<a download href="{{ $catalogue.pdf }}">{{ if $ar }}تحميل الكتالوج <bdi>PDF</bdi>{{ else }}Download catalogue PDF{{ end }} ↓</a>{{ end }}
   </div>
   <dialog data-viewer aria-labelledby="mc-view-name">

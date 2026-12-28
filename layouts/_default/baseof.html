@@ -540,6 +540,9 @@
   </main>
   <footer>
     <nav class="gift-footer-guides" aria-label="{{ if eq .Lang "ar" }}خطّط لهدايا شركتك{{ else }}Plan your corporate gifts{{ end }}">
+      {{ if or .IsHome (in (slice "guides" "blog") .Section) (eq .Path "/about") }}
+        {{ with .Site.GetPage "/gift-catalogue" }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      {{ end }}
       <a href="{{ "guides/uae-corporate-gifting-calendar/" | relLangURL }}">{{ if eq .Lang "ar" }}تقويم المناسبات{{ else }}Occasion calendar{{ end }}</a>
       <a href="{{ "guides/premium-technology-gifts/" | relLangURL }}">{{ if eq .Lang "ar" }}الهدايا التقنية{{ else }}Technology gifts{{ end }}</a>
       <a href="{{ "guides/corporate-gift-customisation/" | relLangURL }}">{{ if eq .Lang "ar" }}التخصيص والعينات{{ else }}Customisation & samples{{ end }}</a>
