@@ -69,6 +69,25 @@ function click(b,{placement='.vg-whatsapp-float',href='https://wa.me/97152568266
   b.documentEvents[type]({type,button,defaultPrevented,target:{closest(){return anchor?link:null;}}});
 }
 function whatsappEvents(b) {return (b.context.dataLayer||[]).map(a=>Array.from(a)).filter(a=>a[0]==='event' && a[1]==='whatsapp_click');}
+test('the exact QA URL labels real views and clicks only after analytics consent',()=>{
+  for (const query of ['?muse_qa=access-check','?muse_qa=access-check&name=private','']) {
+    const b=browser();
+    b.context.location.search=query;
+    click(b);
+    assert.equal(b.scripts.length,0);
+    b.buttons[0].click();
+    const config=b.context.dataLayer.find(a=>a[0]==='config')[2];
+    const qa=query==='?muse_qa=access-check';
+    assert.equal(config.debug_mode,qa?true:undefined);
+    assert.equal(config.campaign_source,qa?'muse_qa':undefined);
+    assert.equal(config.page_title,qa?'MUSE QA | Gifts':undefined);
+    assert.equal(whatsappEvents(b).length,0);
+    click(b);
+    assert.equal(whatsappEvents(b).length,1);
+    assert.equal(b.scripts.length,1);
+    assert.equal(JSON.stringify(b.context.dataLayer).includes('PRIVATE'),false);
+  }
+});
 test('share events count actual copies and validated views only after consent, with no picks or private strings',()=>{
   const b=browser();
   b.context.document.querySelector=selector=>selector.includes('data-shared-pick') ? {} : null;

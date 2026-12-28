@@ -13,6 +13,10 @@
   var sharedViewReported = false;
   // Static public labels only. Do not forward query strings or user-supplied values.
   function campaignLabels() {
+    if (location.search === '?muse_qa=access-check') {
+      return {debug_mode:true, traffic_type:'muse_qa', campaign_source:'muse_qa',
+        campaign_medium:'qa', campaign_name:'access_check', page_title:'MUSE QA | Gifts'};
+    }
     var query = new URLSearchParams(location.search);
     var fields = ['utm_source', 'utm_medium', 'utm_campaign'];
     var allowed = [
