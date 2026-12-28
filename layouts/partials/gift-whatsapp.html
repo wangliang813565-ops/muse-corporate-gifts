@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "welcome-kit-partial-delivery-check" -}}
+  {{- $intro = "Hello MUSE, please check the missing items in our welcome kit deliveries." -}}
+  {{- $fields = "Kit version and items per kit: __\nCarton 1 reference, date, item, expected / received: __\nCarton 2 reference, date, item, expected / received: __\nKits issued / ready now / on hold: __\nDelivery city and date needed: __\nPlease confirm what is in transit and the model, quantity, any charge and delivery date for each missing item. No employee names needed." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أرجو مراجعة القطع الناقصة في دفعات أطقم الترحيب بالموظفين." -}}
+    {{- $fields = "نسخة الطقم ومحتوياته: __\nالكرتون الأول، الرقم والتاريخ والصنف والكمية المتوقعة والمستلمة: __\nالكرتون الثاني، الرقم والتاريخ والصنف والكمية المتوقعة والمستلمة: __\nعدد الأطقم الموزّعة والجاهزة والناقصة: __\nمدينة التسليم والموعد المطلوب: __\nيرجى تأكيد القطع التي لا تزال في الطريق وبيان الطراز والكمية وأي تكلفة وموعد تسليم كل صنف ناقص. لا حاجة إلى أسماء الموظفين." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "welcome-gift-samples-count-toward-order" -}}
   {{- $intro = "Hello MUSE, please quote welcome gifts and confirm the balance after sampling." -}}
   {{- $fields = "Target quantities by version: __\nSamples already received by version: __\nSamples approved for handover / kept for reference: __\nDelivery city and date: __\nPlease show the remaining delivery by version, sample fees already paid, any agreed credit and the balance payable. No recipient names needed." -}}

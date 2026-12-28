@@ -20,7 +20,7 @@ imageFit: "contain"
 seoTitle: "Employee Welcome Kits Dubai | UAE Onboarding Planner | MUSE"
 imageAlt: "Brown zip-around folio with stationery pockets and a matching card holder"
 date: "2026-12-12T17:24:50+04:00"
-lastmod: "2026-12-24T08:03:57+04:00"
+lastmod: "2026-12-28T08:00:00+04:00"
 ---
 
 ## What goes in the box on day one?
@@ -46,3 +46,5 @@ For Arabic and English names, ask the employee to approve the spelling and displ
 Request the same headcount, spare quantity and delivery split from each supplier. Ask for separate lines for the item, box, sleeve, printed and blank cards, assembly, sample, delivery to each office and applicable tax. Check whether setup costs apply again when the next group joins.
 
 Approve a packed sample and one outer carton label. Include the office, start date, number of kits and box sequence on the label. [Open the sample checklist](/guides/corporate-gift-customisation/#sample-checklist).
+
+If accessories arrive separately, [check how many kits you can hand out after each delivery](/blog/welcome-kit-partial-delivery-check/). The Dubai example tracks the 20 kits through two receipts and a first round of handouts.
