@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <title>Gift lid artwork placement in millimetres</title>
+  <desc>Original MUSE worked drawing. The ruler starts at the finished left edge. At 10 drawing units per mm, the visible artwork spans 45 to 75 mm with its midpoint at 60 mm.</desc>
+  <defs>
+    <linearGradient id="paper" x2="0.35" y2="1">
+      <stop stop-color="#faf8f2"/><stop offset="1" stop-color="#e7e2d7"/>
+    </linearGradient>
+    <linearGradient id="cloth" x2="1" y2="0.6">
+      <stop stop-color="#243f55"/><stop offset="0.5" stop-color="#142d42"/><stop offset="1" stop-color="#091d2f"/>
+    </linearGradient>
+    <linearGradient id="foil" x2="0.94" y2="0.32">
+      <stop stop-color="#bc8445"/><stop offset=".32" stop-color="#ffdf9e"/><stop offset=".51" stop-color="#deb375"/><stop offset=".8" stop-color="#ffedbf"/><stop offset="1" stop-color="#cf9856"/>
+    </linearGradient>
+    <linearGradient id="steel" x2="0" y2="1">
+      <stop stop-color="#fcfcfa"/><stop offset=".68" stop-color="#e0e4e4"/><stop offset="1" stop-color="#c1c8c9"/>
+    </linearGradient>
+    <pattern id="weave" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 1H6 M1 0V6" stroke="#fff" stroke-opacity=".045" fill="none"/>
+    </pattern>
+    <pattern id="ticks" width="100" height="80" x="168" y="800" patternUnits="userSpaceOnUse">
+      <path d="M10 0V24 M20 0V24 M30 0V24 M40 0V24 M50 0V44 M60 0V24 M70 0V24 M80 0V24 M90 0V24" stroke="#233849" stroke-width="2.4"/>
+    </pattern>
+  </defs>
+  <rect width="1536" height="1024" fill="url(#paper)"/>
+  <rect x="181" y="230" width="1200" height="500" rx="14" fill="#142535" opacity=".09"/>
+  <rect x="173" y="221" width="1200" height="500" rx="12" fill="#142535" opacity=".18"/>
+  <rect x="168" y="216" width="1200" height="500" rx="9" fill="url(#cloth)"/>
+  <rect x="168" y="216" width="1200" height="500" rx="9" fill="url(#weave)"/>
+  <rect x="187" y="235" width="1162" height="462" rx="3" fill="none" stroke="#ccae76" stroke-width="2" opacity=".7"/>
+  <!-- The outer tips of the two lozenges are the visible bounds. -->
+  <path fill="url(#foil)" fill-rule="evenodd" d="M618 466 714 370 810 466 714 562Z M655 466 714 407 773 466 714 525Z M726 466 822 370 918 466 822 562Z M763 466 822 407 881 466 822 525Z"/>
+  <path stroke="#bd4817" stroke-width="3" fill="none" d="M168 83V216 M618 83V216 M918 83V216"/>
+  <path stroke="#ffb37b" stroke-width="3" stroke-dasharray="11 10" fill="none" d="M618 216V462 M918 216V462 M618 476V716 M918 476V716"/>
+  <path stroke="#bd4817" stroke-width="3" stroke-dasharray="11 10" d="M618 716V802 M918 716V802"/>
+  <path stroke="#9ee5e2" stroke-width="3" stroke-dasharray="17 8 4 8" d="M768 257V385 M768 545V716"/>
+  <path stroke="#086862" stroke-width="3" d="M768 716V802 M168 716V802"/>
+  <g fill="#b44315" stroke="#b44315" stroke-width="3">
+    <path d="M171 122H302 M484 122H615 M621 122H686 M850 122H915"/>
+    <path d="M171 122l23 -9v18z M615 122l-23 -9v18z M621 122l23 -9v18z M915 122l-23 -9v18z"/>
+  </g>
+  <path stroke="#086862" stroke-width="3" fill="#086862" d="M171 758H377 M559 758H765 M171 758l23 -9v18z M765 758l-23 -9v18z"/>
+  <g text-anchor="middle" font-family="Arial" font-weight="bold" font-size="59" fill="#ac3f14">
+    <text x="393" y="141">45<tspan font-size="37"> mm</tspan></text>
+    <text x="768" y="141">30<tspan font-size="37"> mm</tspan></text>
+    <text x="468" y="778" fill="#086862">60<tspan font-size="37"> mm</tspan></text>
+  </g>
+  <rect x="96" y="809" width="1350" height="144" rx="8" fill="#142535" opacity=".13"/>
+  <rect x="93" y="800" width="1350" height="144" rx="6" fill="url(#steel)" stroke="#91a0a9" stroke-width="2"/>
+  <rect x="168" y="800" width="1200" height="64" fill="url(#ticks)"/>
+  <path stroke="#233849" stroke-width="4" d="M168 800v62 M268 800v62 M368 800v62 M468 800v62 M568 800v62 M668 800v62 M768 800v62 M868 800v62 M968 800v62 M1068 800v62 M1168 800v62 M1268 800v62 M1368 800v62"/>
+  <path stroke="#b44315" stroke-width="7" d="M618 800v44 M918 800v44"/>
+  <path stroke="#086862" stroke-width="7" d="M168 800v62 M768 800v62"/>
+  <g font-family="Arial" text-anchor="middle" font-size="40" font-weight="bold" fill="#203649">
+    <text x="168" y="915" fill="#086862">0</text><text x="268" y="915">10</text><text x="368" y="915">20</text>
+    <text x="468" y="915">30</text><text x="568" y="915">40</text><text x="668" y="915">50</text>
+    <text x="768" y="915" fill="#086862">60</text><text x="868" y="915">70</text><text x="968" y="915">80</text>
+    <text x="1068" y="915">90</text><text x="1168" y="915">100</text><text x="1268" y="915">110</text><text x="1368" y="915">120</text>
+  </g>
+</svg>

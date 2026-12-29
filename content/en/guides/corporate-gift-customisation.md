@@ -18,7 +18,7 @@ sources: [{"title": "MUSE gift collection and customisation options", "url": "ht
 author: "MUSE Gift Team"
 seoTitle: "Corporate Gift Customisation Dubai | Packaging & Bespoke | MUSE"
 date: "2026-10-16"
-lastmod: "2026-12-29T02:50:11+04:00"
+lastmod: "2026-12-29T08:03:20+04:00"
 ---
 
 ## When is branded packaging the right choice?
@@ -101,6 +101,6 @@ Approve the exact product variant, applied branding and assembled package togeth
 
 - Record the model, regional version, colour and included accessories. Check phone, app, cable and charger compatibility against the selected manufacturer specifications where relevant.
 - Test the agreed functions on the branded sample. Check that decoration and inserts do not obstruct controls, ports, sensors, ventilation or normal use.
-- Proof the actual artwork version, logo position and recipient names in English and Arabic. Inspect finish and legibility under normal viewing conditions.
+- Check the artwork version, logo position and recipient names in English and Arabic. On a printed lid, [measure the logo from the agreed edge](/blog/logo-placement-sample-datums/). Inspect finish and legibility under normal viewing conditions.
 - Pack the actual product and accessories in the proposed box. [Check the divider and lid clearance](/blog/gift-box-insert-clearance-check/) with the final wrapping in place. Review protection, opening and instructions. Confirm that the recipient can identify and remove each item.
 - Keep the sample identifier, specification, dated approval, photos, agreed tolerances and unresolved points together. Reapprove substitutions of product, accessory, decoration or packaging before production.

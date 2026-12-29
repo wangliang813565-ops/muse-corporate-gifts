@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "logo-placement-sample-datums" -}}
+  {{- $intro = "Hello MUSE, please quote a gift box sample with our logo and the full order separately." -}}
+  {{- $fields = "Lid size and finish: __\nArtwork version, visible width and marking method: __\nReference edges and distances to the logo centre in mm (left and top): __\nQuantity, delivery city and date: __\nPlease propose tolerances for size and placement for us to agree before sampling. Include a top view of the sample with a millimetre ruler and the actual readings." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أرجو تسعير عيّنة من علبة الهدية تحمل شعارنا وتسعير الكمية كاملة بشكل منفصل." -}}
+    {{- $fields = "أبعاد الغطاء وتشطيبه: __\nإصدار التصميم وعرض الشعار الظاهر وطريقة وضعه: __\nالمسافة بالمليمتر من كلٍّ من الحافتين اليسرى والعلوية إلى مركز الشعار: __\nالكمية ومدينة التسليم وموعده: __\nيرجى اقتراح تفاوتات للأبعاد والموضع لنتفق عليها قبل إعداد العيّنة، وإرفاق صورة من أعلى للعيّنة مع مسطرة مدرّجة بالمليمتر والقراءات الفعلية." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "welcome-kit-partial-delivery-check" -}}
   {{- $intro = "Hello MUSE, please check the missing items in our welcome kit deliveries." -}}
   {{- $fields = "Kit version and items per kit: __\nCarton 1 reference, date, item, expected / received: __\nCarton 2 reference, date, item, expected / received: __\nKits issued / ready now / on hold: __\nDelivery city and date needed: __\nPlease confirm what is in transit and the model, quantity, any charge and delivery date for each missing item. No employee names needed." -}}
