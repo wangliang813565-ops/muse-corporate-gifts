@@ -598,7 +598,7 @@ Approve the exact product variant, applied branding and assembled package togeth
 - Test the agreed functions on the branded sample. Check that decoration and inserts do not obstruct controls, ports, sensors, ventilation or normal use.
 - Check the artwork version, logo position and recipient names in English and Arabic. On a printed lid, [measure the logo from the agreed edge](/blog/logo-placement-sample-datums/). Inspect finish and legibility under normal viewing conditions.
 - Pack the actual product and accessories in the proposed box. [Check the divider and lid clearance](/blog/gift-box-insert-clearance-check/) with the final wrapping in place. Review protection, opening and instructions. Confirm that the recipient can identify and remove each item.
-- Keep the sample identifier, specification, dated approval, photos, agreed tolerances and unresolved points together. Reapprove substitutions of product, accessory, decoration or packaging before production.
+- For a mixed order, [count the samples needed by colour and decoration](/blog/gift-colour-variant-sample-matrix/). Keep the sample identifier, specification, dated approval, photos, agreed tolerances and unresolved points together. Reapprove substitutions of product, accessory, decoration or packaging before production.
 
 ### Corporate gift sample checklist
 https://gifts.aimuse.ae/guides/corporate-gift-customisation/#sample-checklist
@@ -691,7 +691,7 @@ https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/
 - اختبر الوظائف المتفق عليها على العينة بعد تطبيق العلامة. تأكّد من أن الزخرفة والحامل الداخلي لا تعيق الأزرار أو المنافذ أو المستشعرات أو التهوية أو الاستخدام المعتاد.
 - دقّق إصدار التصميم وموضع الشعار وأسماء المستلمين بالعربية والإنجليزية. إذا كان الشعار مطبوعاً على الغطاء، [فقِس موضعه من الحافة المتفق عليها](/ar/blog/logo-placement-sample-datums/). افحص التشطيب ووضوح القراءة في ظروف مشاهدة عادية.
 - ضع المنتج والملحقات الفعلية داخل الصندوق المقترح. [راجع سماكة الفاصل والفراغ تحت الغطاء](/ar/blog/gift-box-insert-clearance-check/) بعد التغليف النهائي. افحص الحماية وطريقة الفتح والتعليمات، وتأكد من قدرة المستلم على تمييز كل قطعة وإخراجها.
-- احتفظ بمعرّف العينة والمواصفات والاعتماد المؤرّخ والصور والتفاوتات المقبولة والنقاط المعلّقة معاً. أعد اعتماد أي بديل للمنتج أو الملحق أو الزخرفة أو التغليف قبل الإنتاج.
+- إذا تعدّدت الألوان، [حدّد عدد العيّنات بحسب اللون وطريقة تنفيذ الشعار](/ar/blog/gift-colour-variant-sample-matrix/). احتفظ بمعرّف العينة والمواصفات والاعتماد المؤرّخ والصور والتفاوتات المقبولة والنقاط المعلّقة معاً. أعد اعتماد أي بديل للمنتج أو الملحق أو الزخرفة أو التغليف قبل الإنتاج.
 
 ### قائمة فحص عيّنة هدايا الشركات
 https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/#sample-checklist
@@ -3163,6 +3163,70 @@ https://gifts.aimuse.ae/ar/blog/logo-placement-sample-datums/
 ### مراجع
 - [قائمة ميوز لفحص عيّنة الهدية · الشعار وموضعه](https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/#sample-checklist)
 - [رسم توضيحي من ميوز · غطاء عرضه 120 مم وشعار عرضه 30 مم](https://gifts.aimuse.ae/images/corporate-gifts/v2/logo-placement-sample-datums.webp)
+
+## Can one sample cover the same gift in two colours?
+https://gifts.aimuse.ae/blog/gift-colour-variant-sample-matrix/
+You can use one approval sheet for both colours. Give each combination of base colour and decoration its own line and check a finished sample against it. In this example the black sleeve is approved. Two blush samples are still needed, one with white ink and one with gold foil.
+
+### How do two colours add up to three samples?
+Our [colour passport sleeves](/collections/corporate-gifts/#piece-passport-colours) show several plain covers. Take the black and blush colours as a starting point. The quantities, decoration methods and approvals below are a worked example. Ask the supplier to confirm the material, colours and suitable processes for your order.
+| Sample | Base colour | Logo | Order quantity | Sample decision |
+| --- | --- | --- | ---: | --- |
+| A | Black | White ink | 40 | Approved |
+| B | Blush | White ink | 30 | Request one |
+| C | Blush | Gold foil | 10 | Request one |
+The order totals **40 + 30 + 10 = 80 sleeves**. The buyer wants one finished reference per combination. Three combinations are on the order and one is already approved, leaving **two samples to request**. There is no black sleeve with gold foil on this order.
+
+### What can we sign off once?
+If all three use the same pattern, record the dimensions, pocket layout, logo file, logo width and [placement measured from the agreed edge](/blog/logo-placement-sample-datums/) once. Check each finished sleeve against that drawing. Record the actual colour, ink or foil reference and application method on each line.
+**Compare A with B.** The ink stays white and the background changes. View both sleeves side by side under the same light. Can you see the two small details beside the central motif on the blush cover? Check whether the base shows through the white print.
+**Compare B with C.** The blush cover stays the same. For C, check the gold foil shade, the outer points and the open centre of the motif. Ask for the proposed foil on the actual cover. A gold-coloured ink proof would leave the foil untested.
+
+### What if only one version needs another sample?
+If B passes but the foil fills the centre on C, record the sample IDs, date and decisions on your approval sheet. Attach a separate [gift sample checklist](/guides/corporate-gift-customisation/#sample-checklist) for each reference. Keep A and B approved if their specifications stay unchanged. Hold the ten C sleeves and request a corrected C sample. Agree separately whether production can start on the other 70.
+[Ask MUSE for a sample count by colour and decoration](/?journal=gift-colour-variant-sample-matrix#gift-brief). Give the quantity and any approved sample ID for each combination, plus the delivery city and date. Request the method, sample fee and approval deadline for each outstanding line.
+
+### Would two samples be enough if every sleeve had white print?
+Yes, under this plan. Moving the ten foil sleeves to white print leaves 40 black and 40 blush sleeves, all with the same print. If A is approved, only the blush sample remains.
+
+### Can a plain colour swatch replace the second printed sleeve?
+A swatch can help select a base colour. It leaves the ink coverage and fine logo details on that colour unchecked. Record those checks as pending until you see the decorated sample.
+
+### References
+- [MUSE gift catalogue · Colour passport sleeves](https://gifts.aimuse.ae/collections/corporate-gifts/#piece-passport-colours)
+- [MUSE gift sample checklist · Product, finish and logo](https://gifts.aimuse.ae/guides/corporate-gift-customisation/#sample-checklist)
+
+## هل تكفي عيّنة واحدة لاعتماد الهدية نفسها بلونين؟
+https://gifts.aimuse.ae/ar/blog/gift-colour-variant-sample-matrix/
+يمكنك جمع اللونين في نموذج اعتماد واحد. خصّص سطراً لكل تركيبة من لون الهدية وطريقة تنفيذ الشعار، وافحص عيّنة نهائية لكل سطر. في هذا المثال اعتُمدت الحافظة السوداء، وبقيت عيّنتان باللون الوردي الفاتح، إحداهما بحبر أبيض والأخرى برقائق ذهبية.
+
+### لماذا نحتاج إلى ثلاث عيّنات للونين فقط؟
+يعرض دليلنا [حافظات جوازات ملوّنة](/ar/collections/corporate-gifts/#piece-passport-colours) من دون شعار. اخترنا من الصورة الأسود والوردي الفاتح لتوضيح الفكرة. الكميات وطرق تنفيذ الشعار وحالات الاعتماد أدناه افتراضية. اطلب من المورّد تأكيد الخامة والألوان وطرق التنفيذ المناسبة لطلبك.
+| العيّنة | لون الحافظة | الشعار | الكمية المطلوبة | قرار العيّنة |
+| --- | --- | --- | ---: | --- |
+| A | أسود | حبر أبيض | 40 | معتمدة |
+| B | وردي فاتح | حبر أبيض | 30 | اطلب عيّنة واحدة |
+| C | وردي فاتح | رقائق ذهبية | 10 | اطلب عيّنة واحدة |
+مجموع الطلب **80 حافظة**، منها 40 سوداء و30 وردية بطباعة بيضاء و10 وردية برقائق ذهبية. يريد المشتري عيّنة نهائية لكل تركيبة. من أصل ثلاث عيّنات اعتُمدت واحدة، فبقي **طلب عيّنتين**. لا يتضمّن الطلب حافظة سوداء برقائق ذهبية.
+
+### ما الذي يمكن اعتماده مرة واحدة؟
+إذا كان تصميم الحافظة واحداً، فسجّل الأبعاد وترتيب الجيوب وملف الشعار وعرضه و[موضعه من الحافة المتفق عليها](/ar/blog/logo-placement-sample-datums/) مرة واحدة. طابق كل حافظة نهائية مع الرسم نفسه. دوّن في كل سطر لون الحافظة الفعلي ورمز الحبر أو الرقائق وطريقة التنفيذ.
+**قارن العيّنة A بالعيّنة B.** الحبر أبيض في الحالتين، لكن لون الحافظة يتغيّر. ضع الحافظتين جنباً إلى جنب تحت الإضاءة نفسها. هل ترى الشكلين الصغيرين على جانبَي الشعار بوضوح على الحافظة الوردية؟ افحص ما إذا كان لون الحافظة يظهر من خلال الحبر الأبيض.
+**قارن العيّنة B بالعيّنة C.** لون الحافظة واحد. في العيّنة C، افحص درجة اللون الذهبي ودقّة أطراف الشعار وبقاء الفراغ في وسطه. اطلب تطبيق الرقائق المقترحة على الحافظة الفعلية. لا تكفي طباعة الشعار بحبر ذهبي لتقييم نتيجة استخدام الرقائق.
+
+### ماذا لو احتجنا إلى إعادة عيّنة واحدة فقط؟
+إذا اجتازت العيّنة B الفحص وغطّت الرقائق الفراغ في وسط الشعار على العيّنة C، فسجّل أرقام العيّنات والتاريخ والقرارات في نموذج الاعتماد. أرفق بكل عيّنة نسخة مستقلة من [قائمة فحص الهدية](/ar/guides/corporate-gift-customisation/#sample-checklist). يظلّ اعتماد العيّنتين A وB سارياً إذا لم تتغيّر مواصفاتهما. علّق إنتاج الحافظات العشر من المجموعة C واطلب عيّنة مصحّحة. اتفق مع المورّد بشكل منفصل على إمكان بدء إنتاج الحافظات السبعين الأخرى.
+[اطلب من ميوز تحديد عدد العيّنات لكل لون وطريقة تنفيذ للشعار](/ar/?journal=gift-colour-variant-sample-matrix#gift-brief). اذكر الكمية ورقم العيّنة المعتمدة إن وجدت لكل تركيبة، مع مدينة التسليم وموعده. اطلب تأكيد طريقة التنفيذ وتكلفة العيّنة وآخر موعد لاعتمادها لكل بند معلّق.
+
+### هل تكفي عيّنتان إذا طُبع الشعار بالحبر الأبيض على كل الحافظات؟
+نعم، وفق هذه الخطة. إذا استُخدم الحبر الأبيض بدلاً من الرقائق على الحافظات العشر، يصبح لدينا 40 حافظة سوداء و40 وردية بالطباعة نفسها. وإذا كانت العيّنة A معتمدة، فتبقى العيّنة الوردية فقط.
+
+### هل تغني قصاصة من الخامة باللون الثاني عن فحص الحافظة المطبوعة؟
+تساعد القصاصة في اختيار لون الحافظة. يبقى عليك فحص تغطية الحبر ووضوح تفاصيل الشعار على هذا اللون. اترك هذين البندين معلّقين حتى تفحص العيّنة التي تحمل الشعار.
+
+### مراجع
+- [دليل هدايا ميوز · حافظات جوازات ملوّنة](https://gifts.aimuse.ae/ar/collections/corporate-gifts/#piece-passport-colours)
+- [قائمة ميوز لفحص عيّنة الهدية · المنتج والتشطيب والشعار](https://gifts.aimuse.ae/ar/guides/corporate-gift-customisation/#sample-checklist)
 
 ## What corporate gifts work for Ramadan in the UAE?
 https://gifts.aimuse.ae/#occasion-ramadan

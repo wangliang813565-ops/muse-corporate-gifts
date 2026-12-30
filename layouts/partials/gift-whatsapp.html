@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "gift-colour-variant-sample-matrix" -}}
+  {{- $intro = "Hello MUSE, how many finished samples should we request for each colour and decoration combination?" -}}
+  {{- $fields = "Gift, material and artwork version: __\nOne line per combination (base colour / ink or foil / method / quantity / approved sample ID if any): __\nDelivery city and date: __\nPlease confirm which combinations need a physical sample, the proposed method, sample count, fee and approval deadline for each." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، كم عيّنة نهائية نحتاج لكل لون وطريقة تنفيذ للشعار؟" -}}
+    {{- $fields = "الهدية والخامة وإصدار التصميم: __\nسطر لكل تركيبة (لون الهدية / الحبر أو الرقائق / طريقة التنفيذ / الكمية / رقم العيّنة المعتمدة إن وجدت): __\nمدينة التسليم وموعده: __\nيرجى تحديد التركيبات التي تتطلّب عيّنة فعلية وتأكيد طريقة التنفيذ المقترحة وعدد العيّنات والتكلفة وآخر موعد للاعتماد لكل تركيبة." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "logo-placement-sample-datums" -}}
   {{- $intro = "Hello MUSE, please quote a gift box sample with our logo and the full order separately." -}}
   {{- $fields = "Lid size and finish: __\nArtwork version, visible width and marking method: __\nReference edges and distances to the logo centre in mm (left and top): __\nQuantity, delivery city and date: __\nPlease propose tolerances for size and placement for us to agree before sampling. Include a top view of the sample with a millimetre ruler and the actual readings." -}}
