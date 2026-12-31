@@ -4,3 +4,5 @@ static/downloads/MUSE-Corporate-Gifts.pdf binary
 static/js/gift-catalogue.js text eol=lf
 static/css/gift-catalogue.css text eol=lf
 data/catalogue/products.json text eol=lf
+# Keep the play-area model files byte for byte.
+static/play-area/** -text
