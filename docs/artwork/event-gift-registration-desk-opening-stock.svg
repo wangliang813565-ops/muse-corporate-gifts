@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <title>Registration desk replenishment plan</title>
+  <desc>Eight numbered cartons hold 20 gifts each. Cartons 01 to 03 are ready at 09:00, 04 and 05 at 09:30, and 06 to 08 at 10:00.</desc>
+  <defs>
+    <linearGradient id="backdrop" x2="0.4" y2="1">
+      <stop stop-color="#223e55"/><stop offset="1" stop-color="#0b1d2d"/>
+    </linearGradient>
+    <linearGradient id="kraft" x1="0" y1=".1" x2="1" y2=".4">
+      <stop stop-color="#e8c092"/><stop offset=".65" stop-color="#dbad74"/><stop offset="1" stop-color="#ce9b60"/>
+    </linearGradient>
+    <linearGradient id="top" x2=".6" y2="1">
+      <stop stop-color="#f1d8b0"/><stop offset="1" stop-color="#ffe5ba"/>
+    </linearGradient>
+    <linearGradient id="side" x2="1" y2="1">
+      <stop stop-color="#b68148"/><stop offset="1" stop-color="#9e6d3d"/>
+    </linearGradient>
+    <pattern id="paper" width="23" height="16" patternUnits="userSpaceOnUse">
+      <path d="M3 4h6m2 6h7m-2 -9h3M0 15h3" stroke="#754523" stroke-opacity=".08" stroke-width="1.6"/>
+    </pattern>
+    <g id="box">
+      <path d="M0 0L66 -43H320L254 0Z" fill="url(#top)"/>
+      <path d="M254 0L320 -43V100L254 143Z" fill="url(#side)"/>
+      <rect width="254" height="143" fill="url(#kraft)"/>
+      <rect width="254" height="143" fill="url(#paper)"/>
+      <path d="M0 0H254L320 -43" fill="none" stroke="#ffdfad" stroke-width="3"/>
+      <path d="M0 142H254L320 99" fill="none" stroke="#734721" stroke-width="3"/>
+      <path d="M94 0L160 -43H226L160 0V22L151 19L143 22L134 19L124 22L113 19L105 22L94 19Z" fill="#c49e6a" opacity=".75"/>
+      <path d="M127 0L193 -43" stroke="#8d6843" stroke-width="2"/>
+      <rect x="21" y="28" width="146" height="92" rx="5" fill="#fffaf1"/>
+      <path d="M21 34Q21 28 27 28H42V120H27Q21 120 21 114Z" fill="currentColor"/>
+      <g fill="none" stroke="#744824" stroke-width="4">
+        <path d="M188 112H233M200 101V65L191 76M200 65L209 76M222 101V65L213 76M222 65L231 76"/>
+      </g>
+      <path d="M254 43L320 0V32L254 75Z" fill="currentColor" opacity=".92"/>
+    </g>
+    <g id="base">
+      <path d="M-17 785L57 737H347L274 785Z" fill="#020c15" opacity=".45"/>
+      <path d="M-25 806H345" stroke="white" stroke-opacity=".26" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="1536" height="1024" fill="url(#backdrop)"/>
+  <path d="M58 169H1478" stroke="#8095a3" stroke-width="3"/>
+  <g fill="#fff9ef" font-family="Arial" font-size="80" font-weight="bold" text-anchor="middle">
+    <text x="288" y="116">09:00</text><text x="768" y="116">09:30</text><text x="1248" y="116">10:00</text>
+  </g>
+  <g font-family="Arial" font-weight="bold" font-size="70" fill="#132939" text-anchor="middle">
+    <g transform="translate(128 0)" color="#e55f24">
+      <circle cx="160" cy="169" r="14" fill="#ff8c50"/>
+      <use xlink:href="#base"/>
+      <use xlink:href="#box" y="621"/><text x="105" y="99" transform="translate(0 621)">03</text>
+      <use xlink:href="#box" y="473"/><text x="105" y="572">02</text>
+      <use xlink:href="#box" y="325"/><text x="105" y="424">01</text>
+      <text x="160" y="923" fill="#ffac79" font-size="60">3 × 20 = 60</text>
+    </g>
+    <g transform="translate(608 0)" color="#117d7d">
+      <circle cx="160" cy="169" r="14" fill="#52c9bf"/>
+      <use xlink:href="#base"/>
+      <use xlink:href="#box" y="621"/><text x="105" y="720">05</text>
+      <use xlink:href="#box" y="473"/><text x="105" y="572">04</text>
+      <text x="160" y="923" fill="#87e0d7" font-size="60">2 × 20 = 40</text>
+    </g>
+    <g transform="translate(1088 0)" color="#4367aa">
+      <circle cx="160" cy="169" r="14" fill="#93b8ed"/>
+      <use xlink:href="#base"/>
+      <use xlink:href="#box" y="621"/><text x="105" y="720">08</text>
+      <use xlink:href="#box" y="473"/><text x="105" y="572">07</text>
+      <use xlink:href="#box" y="325"/><text x="105" y="424">06</text>
+      <text x="160" y="923" fill="#b2d1ff" font-size="60">3 × 20 = 60</text>
+    </g>
+  </g>
+</svg>

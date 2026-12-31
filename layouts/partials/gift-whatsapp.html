@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "event-gift-registration-desk-opening-stock" -}}
+  {{- $intro = "Hello MUSE, please quote our event gifts and provide a packing list for opening and each registration desk refill." -}}
+  {{- $fields = "Event date, venue and desk: __\nGift and total quantity: __\nOpening time and first group size: __\nEach refill (ready time and next group size): __\nReceiving point and person moving cartons to the desk: __\nPlease confirm units per carton, carton numbers and quantities by batch, delivery window and handover point." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أرجو عرض سعر لهدايا الفعالية وكشف تعبئة يحدّد دفعة الافتتاح وكل دفعة تالية لمكتب التسجيل." -}}
+    {{- $fields = "تاريخ الفعالية والموقع ومكتب التسجيل: __\nالهدية والكمية الإجمالية: __\nموعد الافتتاح وعدد الضيوف في الفترة الأولى: __\nكل دفعة تالية (موعد الجاهزية وعدد الضيوف في الفترة التالية): __\nنقطة الاستلام والمسؤول عن نقل الكراتين إلى المكتب: __\nيرجى تأكيد عدد الهدايا في كل كرتون وأرقام الكراتين والكميات لكل دفعة وفترة التسليم ونقطة التسليم." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "gift-colour-variant-sample-matrix" -}}
   {{- $intro = "Hello MUSE, how many finished samples should we request for each colour and decoration combination?" -}}
   {{- $fields = "Gift, material and artwork version: __\nOne line per combination (base colour / ink or foil / method / quantity / approved sample ID if any): __\nDelivery city and date: __\nPlease confirm which combinations need a physical sample, the proposed method, sample count, fee and approval deadline for each." -}}
