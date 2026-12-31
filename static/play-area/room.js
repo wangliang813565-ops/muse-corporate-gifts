@@ -1,16 +1,18 @@
-// The room: baked geometry and textures, ten zones, product markers, dimensions.
+// The room: ten zones, product markers, dimensions. Materials and light are in stage.js and lit.js.
 import * as T from './lib/three.js';
+import { room as furnish, picture } from './stage.js';
 const { OrbitControls } = T;
 
-const $ = s => document.querySelector(s), small = matchMedia('(max-width:820px)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const $ = s => document.querySelector(s), small = matchMedia('(max-width:820px)').matches || (navigator.deviceMemory || 8) < 4, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bar = $('#load i');
 
 // ---------- files, with real progress
 const conf = await (await fetch('room.json')).json(), zones = await (await fetch('zones.json')).json();
-const total = conf.bytes; let got = 0;
+const total = conf.bytes[small ? 's' : 'l']; let got = 0;
 const tick = n => { got += n; bar.style.width = Math.min(100, got / total * 100) + '%'; };
+const pull = async (url, n = 3) => { try { const r = await fetch(url); if (r.ok) return r; throw Error(url); } catch (e) { if (n < 2) throw e; await new Promise(r => setTimeout(r, 600)); return pull(url, n - 1); } }; // a dropped connection gets another go
 async function bytes(url) {
-  const r = await fetch(url); if (!r.ok) throw Error(url);
+  const r = await pull(url);
   if (!r.body) { const b = await r.arrayBuffer(); tick(b.byteLength); return b; }
   const rd = r.body.getReader(), out = []; let n = 0;
   for (;;) { const { done, value } = await rd.read(); if (done) break; out.push(value); n += value.length; tick(value.length); }
@@ -24,16 +26,15 @@ async function texture(url, srgb = true, flip = true) {
 
 // ---------- stage
 const R = new T.WebGLRenderer({ canvas: $('#c'), antialias: true, powerPreference: 'high-performance' });
-R.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 2)); R.toneMapping = T.NoToneMapping;
+let sharp = small ? Math.min(devicePixelRatio, 2) : Math.min(2, Math.max(1.5, devicePixelRatio)); R.setPixelRatio(sharp); // plywood edges and seams need the extra samples
+R.toneMapping = T.NoToneMapping;
 const S = new T.Scene(), haze = new T.Color('#ead6bb'); S.background = haze; S.fog = new T.Fog(haze, 62, 118);
 { const g = new T.SphereGeometry(150, 32, 24), p = g.attributes.position, c = new Float32Array(p.count * 3), a = new T.Color('#ead6bb'), b = new T.Color('#a9d3da'), q = new T.Color(); // sky for the eye-level views
   for (let i = 0; i < p.count; i++) { q.copy(a).lerp(b, Math.min(1, Math.max(0, p.getY(i) / 150 - .02) * 1.9)); q.toArray(c, i * 3); } g.setAttribute('color', new T.BufferAttribute(c, 3)); const m = new T.Mesh(g, new T.MeshBasicMaterial({ vertexColors: true, side: T.BackSide, fog: false, depthWrite: false })); m.renderOrder = -2; S.add(m); }
 const cam = new T.PerspectiveCamera(26, 1, .1, 260), C = new OrbitControls(cam, R.domElement);
-Object.assign(C, { enableDamping: true, dampingFactor: .07, minPolarAngle: .12, maxPolarAngle: 1.36, minDistance: 2.6, maxDistance: 66, rotateSpeed: .62, zoomSpeed: .8, panSpeed: .7, screenSpacePanning: false });
+Object.assign(C, { enableDamping: true, dampingFactor: .07, minPolarAngle: .12, maxPolarAngle: 1.36, minDistance: 2.6, maxDistance: 84, rotateSpeed: .62, zoomSpeed: .8, panSpeed: .7, screenSpacePanning: false });
 
-const size = small ? 's' : 'l', file = n => `tex/${n}-${size}.${n === "ground" ? "jpg" : "webp"}`;
-const jobs = [bytes('room.dat').then(b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), texture(file('ground')), conf.shadow ? texture('tex/shadow.png', false) : null, ...conf.maps.map(n => texture(file(n), true, false))];
-const [buf, ground, shadow, ...maps] = await Promise.all(jobs); const map = Object.fromEntries(conf.maps.map((n, i) => [n, maps[i]]));
+const [buf, ground, shadow] = await Promise.all([bytes('room.dat').then(b => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()), texture(`tex/ground-${small ? 's' : 'l'}.jpg`), conf.shadow ? texture('tex/shadow.png', false) : null]);
 
 // ground: a photograph of the oasis from straight above, mirrored outward into haze
 { const G = conf.ground, g = new T.PlaneGeometry(G.size * 5, G.size * 5); ground.wrapS = ground.wrapT = T.MirroredRepeatWrapping; ground.repeat.set(5, 5); ground.offset.set(-2 + 0, -2 + 0);
@@ -45,28 +46,13 @@ const [buf, ground, shadow, ...maps] = await Promise.all(jobs); const map = Obje
         .replace('#include <map_fragment>', '#include <map_fragment>\nvec2 st=(wxz-bx.xy)/(bx.zw-bx.xy);if(st.x>0.&&st.x<1.&&st.y>0.&&st.y<1.){float k=texture2D(sh,vec2(st.x,1.-st.y)).r;diffuseColor.rgb*=mix(vec3(.50,.43,.42),vec3(1.),k);}'); }; }
   const p = new T.Mesh(g, m); p.rotation.set(-Math.PI / 2, 0, G.turn); p.position.set(G.x, G.y, G.z); p.renderOrder = -1; S.add(p); }
 
-// room pieces. Outer faces of the walls are dropped so the interior stays open from every side.
-const L = conf.outline, inside = (x, z) => { let k = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) if ((L[i][1] > z) !== (L[j][1] > z) && x < (L[j][0] - L[i][0]) * (z - L[i][1]) / (L[j][1] - L[i][1]) + L[i][0]) k = !k; return k; };
-for (const d of conf.parts) {
-  const q = new Uint16Array(buf, d.pos, d.nv * 4), v = new Float32Array(d.nv * 3); for (let i = 0; i < d.nv; i++) for (let k = 0; k < 3; k++) v[i * 3 + k] = q[i * 4 + k] / 65535 * d.span[k] + d.lo[k];
-  let ix = d.w === 2 ? new Uint16Array(buf, d.idx, d.ni) : new Uint32Array(buf, d.idx, d.ni);
-  if (d.cut) { const keep = [], a = new T.Vector3(), b = new T.Vector3(), c = new T.Vector3(), n = new T.Vector3();
-    for (let i = 0; i < d.ni; i += 3) { a.fromArray(v, ix[i] * 3); b.fromArray(v, ix[i + 1] * 3); c.fromArray(v, ix[i + 2] * 3); n.subVectors(b, a).cross(c.clone().sub(a)).normalize(); a.add(b).add(c).divideScalar(3);
-      if (Math.abs(n.y) < .5 && a.y > .02 && !inside(a.x + n.x * .3, a.z + n.z * .3)) continue; keep.push(ix[i], ix[i + 1], ix[i + 2]); }
-    ix = new (d.nv < 65536 ? Uint16Array : Uint32Array)(keep); }
-  const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(v, 3)); g.setIndex(new T.BufferAttribute(ix, 1));
-  let m;
-  if (d.glass) m = new T.MeshBasicMaterial({ color: '#dff1ee', transparent: true, opacity: .16, depthWrite: false, side: T.DoubleSide, fog: false });
-  else if (d.uv !== undefined && map[d.map]) { g.setAttribute('uv', new T.BufferAttribute(new Uint16Array(buf, d.uv, d.nv * 2), 2, true)); m = new T.MeshBasicMaterial({ map: map[d.map], side: d.cut ? T.FrontSide : T.DoubleSide, fog: false }); }
-  else { g.computeVertexNormals(); m = new T.MeshLambertMaterial({ color: new T.Color(...d.col), flatShading: true, fog: false }); if (!S.userData.lit) { S.add(new T.HemisphereLight('#fff', '#d8c3a4', 2.2)); const s = new T.DirectionalLight('#fff3df', 2.4); s.position.set(20, 17, -3); S.add(s); S.userData.lit = 1; } }
-  if (/^shell_floor/.test(d.name)) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; }
-  const o = new T.Mesh(g, m); if (d.glass) o.renderOrder = 5; S.add(o);
-}
+// room pieces
+const stage = await furnish({ conf, buf, small, scene: S, eyes: conf.eyes, aniso: small ? 4 : 8, picture: (u, k) => picture(u, k, bytes) });
 
 // ---------- camera: turn it from above, or walk through at eye level
 const V = (x, y, z) => new T.Vector3(x, y, z), sph = (az, pol, r) => V(Math.sin(az) * Math.sin(pol), Math.cos(pol), Math.cos(az) * Math.sin(pol)).multiplyScalar(r);
 const port = () => innerWidth / innerHeight, tall = () => port() < .8, narrow = () => innerWidth <= 820, flat = () => tall() ? 34 : 26, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-const wide = () => { const p = port(); return tall() ? { to: V(0, 0, 0), az: -1.2, pol: .8, r: 29.5 / p } : { to: V(0, 0, .6), az: conf.home[0], pol: conf.home[1], r: Math.min(41 / Math.min(1, p / 1.7), 66) }; };
+const wide = () => { const p = port(); return tall() ? { to: V(0, 0, 0), az: -1.2, pol: .8, r: Math.min(35 / p, 82) } : { to: V(0, 0, .6), az: conf.home[0], pol: conf.home[1], r: Math.min(41 / Math.min(1, p / 1.7), 66) }; };
 const zoneView = z => { const v = conf.views[z.n - 1], p = port(); return { to: V(v.x, v.y ?? .5, v.z), az: v.az, pol: v.pol, r: v.r * (p > 1.2 ? 1 : Math.min(1.9, 1.15 / p)) }; };
 const eyeFov = h => tall() ? 64 : clamp(2 * Math.atan(18 / h / Math.max(1.25, port())) * 180 / Math.PI, 40, 58);
 let fov = 26, walk = false, fly = null, now = null, sway = !calm, t0 = performance.now(), ox = 0, oy = 0;
@@ -157,20 +143,20 @@ $('#dims').onclick = e => { const v = dims.visible = !dims.visible; e.currentTar
 const resize = () => { const w = innerWidth, h = innerHeight; R.setSize(w, h, false); cam.aspect = w / h; if (!walk) fov = flat(); if (!now && !fly && !walk) place(wide()); cam.updateProjectionMatrix(); };
 addEventListener('resize', resize);
 let boxes = []; const hidden = (x, y) => boxes.some(b => x > b.left - 10 && x < b.right + 10 && y > b.top - 4 && y < b.bottom + 22), measure = () => { boxes = narrow() ? [] : [list, card.classList.contains('on') ? card : null].filter(Boolean).map(e => e.getBoundingClientRect()); }; setInterval(measure, 400);
-const P = V(); function put(e, p, vis) { P.copy(p).project(cam); vis = vis && P.z < 1 && Math.abs(P.x) < 1.05 && Math.abs(P.y) < 1.05 && !hidden((P.x + 1) / 2 * innerWidth, (1 - P.y) / 2 * innerHeight); e.classList.toggle('on', vis); e.classList.toggle('far', !vis); if (vis) e.style.transform = `translate(${((P.x + 1) / 2 * innerWidth).toFixed(1)}px,${((1 - P.y) / 2 * innerHeight).toFixed(1)}px)`; }
+const P = V(), set = []; function put(e, p, vis, apart) { P.copy(p).project(cam); vis = vis && P.z < 1 && Math.abs(P.x) < 1.05 && Math.abs(P.y) < 1.05 && !hidden((P.x + 1) / 2 * innerWidth, (1 - P.y) / 2 * innerHeight); e.classList.toggle('on', vis); e.classList.toggle('far', !vis); if (!vis) return; let x = (P.x + 1) / 2 * innerWidth, y = (1 - P.y) / 2 * innerHeight; if (apart) { for (const q of set) { const dx = Math.abs(x - q[0]), dy = Math.abs(y - q[1]), need = Math.sqrt(Math.max(0, 1156 - dx * dx)); if (dy < need) y = q[1] - need; } set.push([x, y]); } e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; } // two numbers never sit on top of each other
 const near = () => { let best = null, d = 1e9; for (const m of marks) { const q = Math.hypot(m.p.x - me.x + Math.sin(me.yaw) * 1.6, m.p.z - me.z + Math.cos(me.yaw) * 1.6); if (q < d) { d = q; best = m.z; } } return d < 3 ? best : null; };
-let last = performance.now(), since = 0;
+let last = performance.now(), since = 0, rich = small ? .55 : 1, slow = 0; // rich: how much pile the machine can carry
 function frame(t) {
-  const dt = Math.min(.05, (t - last) / 1000); last = t; let m = 0;
+  const gap = t - last, dt = Math.min(.05, gap / 1000); last = t; let m = 0; if (gap < 200) { slow += ((gap > 24 ? 1 : 0) - slow) * .04; if (slow > .6 && (rich > .45 || sharp > .9)) { if (rich > .45) rich *= .75; else R.setPixelRatio(sharp *= .82); slow = .1; } }
   if (fly) step(t); else if (sway && !now && !walk) { const w = wide(); w.az += Math.sin((t - t0) / 9000) * (tall() ? .14 : .30); place(w); m = drive(dt); } else m = drive(dt);
   if (m) document.body.classList.add('moved');
   if (walk && !fly && m && t - since > 350) { since = t; const z = near(); if (z && z !== now) open(z, false); }
-  { const n = walk ? 9 : 62, f = walk ? 42 : 118; S.fog.near += (n - S.fog.near) * .06; S.fog.far += (f - S.fog.far) * .06; }
+  { const n = walk ? 9 : tall() ? 84 : 62, f = walk ? 42 : tall() ? 140 : 118; S.fog.near += (n - S.fog.near) * .06; S.fog.far += (f - S.fog.far) * .06; }
   { const r = walk || fly?.b.walk ? .3 : cam.position.distanceTo(C.target); cam.near = walk ? .06 : Math.max(.06, r * .16); cam.far = walk ? 170 : r + 190; }
-  cam.fov = fov; shift(); R.render(S, cam);
-  for (const k of marks) put(k.e, k.p, walk ? !fly && Math.hypot(k.p.x - me.x, k.p.z - me.z) < 4.6 && k.z === now : now === k.z && !(fly && t - fly.t < 700));
+  cam.fov = fov; shift(); cam.updateMatrixWorld(); stage.tick(cam, R.domElement.height, rich); R.render(S, cam);
+  set.length = 0; for (const k of marks) put(k.e, k.p, walk ? !fly && Math.hypot(k.p.x - me.x, k.p.z - me.z) < 4.6 && k.z === now : now === k.z && !(fly && t - fly.t < 700), true);
   for (const l of labels) put(l.e, l.p, dims.visible && !walk);
 }
 resize(); place(wide()); R.setAnimationLoop(frame); requestAnimationFrame(() => requestAnimationFrame(() => { t0 = performance.now(); $('#load').classList.add('off'); setTimeout(() => $('#load').remove(), 1000);
   const h = /^#zone-(\d+)$/.exec(location.hash); if (h && zones[h[1] - 1]) open(zones[h[1] - 1]); }));
-window.room = { cam, C, conf, zones, open, whole, enter, me, keys, S, R, place, stop: () => { sway = false; } };
+window.room = { cam, C, conf, zones, open, whole, enter, me, keys, S, R, T, place, stage, set fov(v) { fov = v; }, stop: () => { sway = false; } };
