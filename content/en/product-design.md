@@ -7,5 +7,5 @@ url: "/product-design/"
 translationKey: "product-design"
 image: "/images/corporate-gifts/design/wind-crown-finishes.webp"
 imageAlt: "Three Wind Crown oud burners side by side: titanium sand with turquoise leather, pearl silver with falcon blue leather, and rose gold with burgundy leather."
-lastmod: 2026-12-31T19:13:00+04:00
+lastmod: 2026-12-31T19:46:00+04:00
 ---

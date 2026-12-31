@@ -21,5 +21,6 @@ The English and Arabic pages share one ordered list in `data/catalogue/products.
 - `data/product_design.json` holds every word, finish, detail and dimension in both languages. The page, home entry, structured data, image sitemap and `llms.txt` all read it. Update both content dates when the page changes.
 - `layouts/design/studio.html` is the page and `layouts/partials/design-entry.html` is the home entry. The copy, images and facts are complete without JavaScript.
 - `tools/product-design/viewer.js` is the source of `static/js/product-design.js`. In that folder run `npm install`, then `npm run build`. The site build itself does not need Node.
+- The guided demo has eight chapters. Their captions are `demo` in the data file; their camera, timing and motion are `CHAPTERS` in `viewer.js`, matched by `id`. `/product-design/#demo` starts it at once. Captions follow the product manual, so change them together with the design.
 - `static/models/` holds public files only: the visible exterior, the chamber and the bowl, with English part names. Keep engineering files, internal assemblies and supplier records out of this repository.
 - `wind-crown-stage.webp` is the first frame of the stage at 2:1. Render it again if the front view, default finish or background colour changes.

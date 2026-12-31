@@ -7,5 +7,5 @@ url: "/ar/product-design/"
 translationKey: "product-design"
 image: "/images/corporate-gifts/design/wind-crown-finishes.webp"
 imageAlt: "ثلاث مباخر «تاج البرج» جنباً إلى جنب: رملي تيتانيوم مع جلد فيروزي، وفضي لؤلؤي مع جلد أزرق، وذهبي وردي مع جلد عنابي."
-lastmod: 2026-12-31T19:13:00+04:00
+lastmod: 2026-12-31T19:46:00+04:00
 ---

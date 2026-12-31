@@ -21,15 +21,24 @@
     <img class="pd-poster" src="{{ $d.stage.poster | relURL }}" alt="{{ $ui.posterAlt }}" width="1800" height="900" fetchpriority="high" decoding="async">
     <canvas role="img" aria-label="{{ $ui.canvas }}"></canvas>
     <p class="pd-status" data-stage-status role="status" data-loading="{{ $ui.loading }}" data-failed="{{ $ui.failed }}" data-hint="{{ $ui.hint }}"></p>
+    <div class="pd-marks" data-marks aria-hidden="true"><div data-tall><b>160 mm</b></div><div data-wide><b>72 mm</b></div></div>
     <div class="pd-zoom"><button type="button" data-zoom="in" aria-label="{{ $ui.zoomIn }}">+</button><button type="button" data-zoom="out" aria-label="{{ $ui.zoomOut }}">−</button></div>
   </div>
   <div class="pd-controls">
     <div class="pd-options">
+      <button type="button" class="vg-button pd-play" data-demo="play"><svg viewBox="0 0 12 14" width="11" height="13" aria-hidden="true"><path d="M0 0l12 7-12 7z" fill="currentColor"/></svg>{{ $ui.play }}</button>
       <div class="pd-swatches" role="group" aria-label="{{ $ui.finish }}">{{ range $d.finishes }}{{ $t := index . $lang }}<button type="button" data-finish="{{ .id }}" aria-pressed="{{ eq .id $d.stage.finish }}" aria-label="{{ $t.name }}" title="{{ $t.name }}" style="--metal:{{ index .swatch 0 | safeCSS }};--leather:{{ index .swatch 1 | safeCSS }}"><i></i></button>{{ end }}</div>
       <p class="pd-finish-name">{{ range $d.finishes }}{{ $t := index . $lang }}<span data-finish-name="{{ .id }}"{{ if ne .id $d.stage.finish }} hidden{{ end }}><strong>{{ $t.name }}</strong>{{ $t.grain }}</span>{{ end }}</p>
       <button type="button" class="vg-button pd-lid" data-lid data-open="{{ $ui.open }}" data-close="{{ $ui.close }}" aria-pressed="false">{{ $ui.open }}</button>
     </div>
     <div class="pd-views" role="group" aria-label="{{ $ui.views }}">{{ range $d.views }}<button type="button" data-view="{{ .id }}" aria-pressed="{{ eq .id "front" }}">{{ index . $lang }}</button>{{ end }}</div>
+  </div>
+  <div class="pd-demo" id="demo" data-demo-panel role="region" aria-label="{{ $ui.demoLabel }}" hidden>
+    <div class="pd-demo-copy" aria-live="polite"><p class="pd-demo-number" data-demo-number dir="ltr"></p><h2 data-demo-title></h2><p data-demo-text></p></div>
+    <div class="pd-demo-bar">
+      <ol>{{ range $d.demo }}{{ $t := index . $lang }}<li><button type="button" data-chapter="{{ .id }}" data-title="{{ index $t 0 }}" data-text="{{ index $t 1 }}" aria-label="{{ index $t 0 }}" title="{{ index $t 0 }}"><i></i></button></li>{{ end }}</ol>
+      <div class="pd-demo-buttons"><button type="button" data-demo="toggle" data-play="{{ $ui.demoPlay }}" data-pause="{{ $ui.demoPause }}" data-replay="{{ $ui.demoReplay }}">{{ $ui.demoPause }}</button><button type="button" data-demo="full" data-enter="{{ $ui.demoFull }}" data-exit="{{ $ui.demoExit }}">{{ $ui.demoFull }}</button><button type="button" data-demo="close">{{ $ui.demoClose }}</button></div>
+    </div>
   </div>
 </section>
 

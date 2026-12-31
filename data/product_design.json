@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T19:13:00+04:00",
+  "updated_at": "2026-12-31T19:46:00+04:00",
   "guide": "blog/muse-architectural-oud-burner-gifts/",
   "stage": {
     "background": "#ece7dd",
@@ -43,9 +43,18 @@
       "customise": "How customisation works",
       "homeTitle": "See a MUSE design from every side.",
       "homeText": "Open Wind Crown in 3D. Turn the oud burner, lift its lid and switch between three metal and leather finishes.",
-      "homeButton": "Open the 3D design",
+      "homeButton": "Explore the design",
       "homeAlt": "Three Wind Crown oud burners side by side: titanium sand with turquoise leather, pearl silver with falcon blue leather, and rose gold with burgundy leather.",
-      "inline": "Turn Wind Crown in 3D"
+      "inline": "Turn Wind Crown in 3D",
+      "play": "Play the demo",
+      "demoPlay": "Play",
+      "demoPause": "Pause",
+      "demoReplay": "Replay",
+      "demoFull": "Full screen",
+      "demoExit": "Exit full screen",
+      "demoClose": "Close",
+      "demoLabel": "Wind Crown demo",
+      "homeDemo": "Play the 3D demo"
     },
     "ar": {
       "nav": "تصميم المنتجات",
@@ -81,9 +90,18 @@
       "customise": "كيف يتم التخصيص",
       "homeTitle": "شاهد تصميم ميوز من كل جانب.",
       "homeText": "افتح «تاج البرج» بنموذج ثلاثي الأبعاد. أدِر المبخرة وارفع غطاءها وبدّل بين ثلاثة تشطيبات من المعدن والجلد.",
-      "homeButton": "افتح النموذج ثلاثي الأبعاد",
+      "homeButton": "استكشف التصميم",
       "homeAlt": "ثلاث مباخر «تاج البرج» جنباً إلى جنب: رملي تيتانيوم مع جلد فيروزي، وفضي لؤلؤي مع جلد أزرق، وذهبي وردي مع جلد عنابي.",
-      "inline": "أدِر «تاج البرج» بالأبعاد الثلاثية"
+      "inline": "أدِر «تاج البرج» بالأبعاد الثلاثية",
+      "play": "شغّل العرض",
+      "demoPlay": "تشغيل",
+      "demoPause": "إيقاف مؤقت",
+      "demoReplay": "إعادة العرض",
+      "demoFull": "ملء الشاشة",
+      "demoExit": "إنهاء ملء الشاشة",
+      "demoClose": "إغلاق",
+      "demoLabel": "عرض «تاج البرج»",
+      "homeDemo": "شغّل العرض ثلاثي الأبعاد"
     }
   },
   "views": [
@@ -267,6 +285,48 @@
     {
       "en": ["Power", "Rechargeable battery, charged by USB-C"],
       "ar": ["الطاقة", "بطارية قابلة للشحن عبر USB-C"]
+    }
+  ],
+  "demo": [
+    {
+      "id": "form",
+      "en": ["A crown for oud", "Wind Crown joins anodised metal with four stitched leather arches."],
+      "ar": ["تاج للعود", "يجمع «تاج البرج» بين المعدن المؤكسد وأربعة أقواس من الجلد المخيط."]
+    },
+    {
+      "id": "size",
+      "en": ["Sized for one hand", "It stands 160 mm tall. The 72 mm base is also sized for a car cup holder."],
+      "ar": ["بمقاس اليد الواحدة", "ارتفاعه 160 مم، وقطر قاعدته 72 مم بمقاس يناسب أيضاً حامل الأكواب في السيارة."]
+    },
+    {
+      "id": "open",
+      "en": ["One lift opens it", "The upper crown and the lid turn back together."],
+      "ar": ["يُفتح بحركة واحدة", "يرتفع أعلى التاج والغطاء معاً إلى الخلف."]
+    },
+    {
+      "id": "oud",
+      "en": ["Set the oud", "A whole piece of wood sits in the aluminium bowl. Fragrance paste works too."],
+      "ar": ["ضع العود", "تستقر قطعة العود كاملة في الوعاء الألمنيوم، ويمكن استخدام المعجون العطري أيضاً."]
+    },
+    {
+      "id": "start",
+      "en": ["Hold, then press", "Hold the button, then press it once more. The lights pulse while the bowl warms."],
+      "ar": ["اضغط مطوّلاً ثم مرة أخرى", "اضغط الزر مطوّلاً ثم اضغطه مرة أخرى. تنبض الأضواء أثناء تسخين الوعاء."]
+    },
+    {
+      "id": "smoke",
+      "en": ["Smoke rises through the crown", "Air enters low on the body. Fragrant smoke leaves through the centre of the lid."],
+      "ar": ["يصعد الدخان عبر التاج", "يدخل الهواء من أسفل الجسم، ويخرج الدخان العطري من وسط الغطاء."]
+    },
+    {
+      "id": "clean",
+      "en": ["Lift out the bowl", "Use tongs to lift the bowl, and the ash goes with it. A new bowl drops in for the next guest."],
+      "ar": ["ارفع الوعاء", "ارفع الوعاء بالملقط فيخرج الرماد معه، ثم ضع وعاءً جديداً للضيف التالي."]
+    },
+    {
+      "id": "finish",
+      "en": ["Choose a finish", "Three pairings of metal, leather and stitching, or one matched to your company colours."],
+      "ar": ["اختر التشطيب", "ثلاثة تنسيقات من المعدن والجلد والخياطة، أو تنسيق بألوان شركتك."]
     }
   ]
 }
