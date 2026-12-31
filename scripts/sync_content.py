@@ -188,7 +188,12 @@ def synchronise():
         "WhatsApp: +971 52 568 2660. Email: musetrendytoy@gmail.com.",
         "Brand/model selection, permitted decoration, packaging, samples and delivery are agreed for each project."]
     company_links = ["", "## Company and privacy", "- [About MUSE](" + url("en", "about") + ")", "- [عن ميوز](" + url("ar", "about") + ")", "- [Gift-site privacy](" + url("en", "privacy") + ")", "- [خصوصية موقع الهدايا](" + url("ar", "privacy") + ")"]
-    short[6:6] = company_links
+    design = read("product_design.json")
+    design_links = ["", "## Product design"]
+    for l in ("en", "ar"):
+        ui = design["ui"][l]
+        design_links.append(f'- [{ui["object"]}]({url(l, "product-design")})')
+    short[6:6] = design_links + company_links
     full += company_links
     for l, hub in structured["guide_hub"].items():
         short.append(f'- [{hub["title"]}]({hub["url"]})')
@@ -222,6 +227,13 @@ def synchronise():
             if c.get("sources"):
                 full += ["", "### References" if l == "en" else "### مراجع"]
                 full += [f'- [{s["title"]}]({s["url"]})' for s in c["sources"]]
+    for l in ("en", "ar"):
+        ui = design["ui"][l]
+        full += ["", "## " + ui["object"], url(l, "product-design"), ui["lede"], ui["finishesText"]]
+        for item in design["finishes"]:
+            full += ["### " + item[l]["name"], *[f"- {ui[k]}: {item[l][k]}" for k in ("metal", "leather", "stitch", "ring")]]
+        for item in design["details"]: full += ["### " + item[l]["title"], item[l]["text"]]
+        full += ["### " + ui["specTitle"], *["- " + ": ".join(row[l]) for row in design["specs"]], "### " + ui["askTitle"], ui["askText"]]
     short += ["", "## UAE occasions"]
     for o in occasions:
         for l in ("en", "ar"):

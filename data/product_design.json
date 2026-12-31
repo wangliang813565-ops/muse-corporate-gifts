@@ -1,0 +1,272 @@
+{
+  "updated_at": "2026-12-31T19:13:00+04:00",
+  "guide": "blog/muse-architectural-oud-burner-gifts/",
+  "stage": {
+    "background": "#ece7dd",
+    "models": "/models/wind-crown/",
+    "model": "wind-crown.glb",
+    "finish": "sand",
+    "poster": "/images/corporate-gifts/design/wind-crown-stage.webp"
+  },
+  "ui": {
+    "en": {
+      "nav": "Product design",
+      "object": "Wind Crown electric oud burner",
+      "kicker": "MUSE product design",
+      "titleOne": "Product design,",
+      "titleTwo": "from every side.",
+      "lede": "Wind Crown is a portable electric oud burner designed by MUSE. Turn it, lift the lid and compare three finishes.",
+      "canvas": "Wind Crown in 3D. Drag or use the arrow keys to turn it.",
+      "posterAlt": "Wind Crown oud burner in titanium sand metal with Gulf turquoise leather arches and an open scalloped crown.",
+      "loading": "Loading the 3D model",
+      "failed": "The 3D model did not load. Every finish is shown below.",
+      "hint": "Drag to turn",
+      "finish": "Finish",
+      "views": "Views",
+      "open": "Open the lid",
+      "close": "Close the lid",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out",
+      "finishesTitle": "Three finishes, one form",
+      "finishesText": "The metal, leather and stitching change together. We can match a pairing to your company colours.",
+      "show": "See it in 3D",
+      "metal": "Metal",
+      "leather": "Leather",
+      "stitch": "Stitching",
+      "ring": "Base ring",
+      "detailsTitle": "Design details",
+      "specTitle": "Size and materials",
+      "askTitle": "Have an object of your own in mind?",
+      "askText": "Tell us who will receive it, how many you need and when. MUSE draws the form, builds the 3D model and has a sample made. You approve the metal, the leather and the packed box on that sample before production.",
+      "ask": "Start a design on WhatsApp",
+      "forms": "Compare our three oud-burner forms",
+      "customise": "How customisation works",
+      "homeTitle": "See a MUSE design from every side.",
+      "homeText": "Open Wind Crown in 3D. Turn the oud burner, lift its lid and switch between three metal and leather finishes.",
+      "homeButton": "Open the 3D design",
+      "homeAlt": "Three Wind Crown oud burners side by side: titanium sand with turquoise leather, pearl silver with falcon blue leather, and rose gold with burgundy leather.",
+      "inline": "Turn Wind Crown in 3D"
+    },
+    "ar": {
+      "nav": "تصميم المنتجات",
+      "object": "مبخرة «تاج البرج» الكهربائية",
+      "kicker": "تصميم المنتجات من ميوز",
+      "titleOne": "تصميم المنتجات،",
+      "titleTwo": "من كل جانب.",
+      "lede": "«تاج البرج» مبخرة كهربائية محمولة من تصميم ميوز. أدِرها وافتح غطاءها وقارن بين ثلاثة تشطيبات.",
+      "canvas": "مبخرة «تاج البرج» بنموذج ثلاثي الأبعاد. اسحب أو استخدم مفاتيح الأسهم لتدويرها.",
+      "posterAlt": "مبخرة «تاج البرج» بمعدن رملي تيتانيوم وأقواس من الجلد الفيروزي وتاج مفتوح بحافة مموّجة.",
+      "loading": "يجري تحميل النموذج ثلاثي الأبعاد",
+      "failed": "تعذّر تحميل النموذج ثلاثي الأبعاد. تجد صور كل التشطيبات في الأسفل.",
+      "hint": "اسحب للتدوير",
+      "finish": "التشطيب",
+      "views": "زوايا العرض",
+      "open": "افتح الغطاء",
+      "close": "أغلق الغطاء",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير",
+      "finishesTitle": "شكل واحد وثلاثة تشطيبات",
+      "finishesText": "يتغيّر المعدن والجلد والخياطة معاً. ويمكننا تنسيق الألوان مع هوية شركتك.",
+      "show": "شاهده بالأبعاد الثلاثية",
+      "metal": "المعدن",
+      "leather": "الجلد",
+      "stitch": "الخياطة",
+      "ring": "حلقة القاعدة",
+      "detailsTitle": "تفاصيل التصميم",
+      "specTitle": "المقاس والخامات",
+      "askTitle": "هل تفكّر في قطعة خاصة بك؟",
+      "askText": "أخبرنا لمن ستُهدى القطعة وكم قطعة تحتاج ومتى. ترسم ميوز الشكل وتبني النموذج ثلاثي الأبعاد وتجهّز عيّنة منه. تعتمد أنت المعدن والجلد والعلبة المعبّأة على هذه العيّنة قبل الإنتاج.",
+      "ask": "ابدأ تصميمك عبر واتساب",
+      "forms": "قارن بين أشكال مباخرنا الثلاثة",
+      "customise": "كيف يتم التخصيص",
+      "homeTitle": "شاهد تصميم ميوز من كل جانب.",
+      "homeText": "افتح «تاج البرج» بنموذج ثلاثي الأبعاد. أدِر المبخرة وارفع غطاءها وبدّل بين ثلاثة تشطيبات من المعدن والجلد.",
+      "homeButton": "افتح النموذج ثلاثي الأبعاد",
+      "homeAlt": "ثلاث مباخر «تاج البرج» جنباً إلى جنب: رملي تيتانيوم مع جلد فيروزي، وفضي لؤلؤي مع جلد أزرق، وذهبي وردي مع جلد عنابي.",
+      "inline": "أدِر «تاج البرج» بالأبعاد الثلاثية"
+    }
+  },
+  "views": [
+    {
+      "id": "front",
+      "en": "Front",
+      "ar": "الأمام"
+    },
+    {
+      "id": "leather",
+      "en": "Leather",
+      "ar": "الجلد"
+    },
+    {
+      "id": "button",
+      "en": "Button",
+      "ar": "الزر"
+    },
+    {
+      "id": "top",
+      "en": "Top",
+      "ar": "الأعلى"
+    },
+    {
+      "id": "back",
+      "en": "Back",
+      "ar": "الخلف"
+    },
+    {
+      "id": "hinge",
+      "en": "Hinge",
+      "ar": "المفصّلة"
+    }
+  ],
+  "finishes": [
+    {
+      "id": "sand",
+      "image": "/images/corporate-gifts/design/wind-crown-sand.webp",
+      "swatch": ["#c6b596", "#16625f"],
+      "en": {
+        "name": "Titanium sand, Gulf turquoise",
+        "grain": "Cross-grain cowhide",
+        "metal": "Sand anodised aluminium",
+        "leather": "Turquoise cowhide with an embossed cross grain",
+        "stitch": "Pale gold",
+        "ring": "Gold",
+        "alt": "Wind Crown oud burner in titanium sand metal with Gulf turquoise leather and a gold base ring."
+      },
+      "ar": {
+        "name": "رملي تيتانيوم وفيروزي الخليج",
+        "grain": "جلد بقري بنقش متقاطع",
+        "metal": "ألمنيوم مؤكسد بلون رملي",
+        "leather": "جلد بقري فيروزي بنقش متقاطع",
+        "stitch": "ذهبي فاتح",
+        "ring": "ذهبي",
+        "alt": "مبخرة «تاج البرج» بمعدن رملي تيتانيوم وجلد فيروزي وحلقة قاعدة ذهبية."
+      }
+    },
+    {
+      "id": "pearl",
+      "image": "/images/corporate-gifts/design/wind-crown-pearl.webp",
+      "swatch": ["#c9ccd2", "#243b64"],
+      "en": {
+        "name": "Moonlight pearl, falcon blue",
+        "grain": "Pebbled cowhide",
+        "metal": "Silver anodised aluminium",
+        "leather": "Deep blue cowhide with a pebbled grain",
+        "stitch": "Light blue",
+        "ring": "Light blue",
+        "alt": "Wind Crown oud burner in pearl silver metal with falcon blue leather and a light blue base ring."
+      },
+      "ar": {
+        "name": "فضي لؤلؤي وأزرق الصقر",
+        "grain": "جلد بقري محبّب",
+        "metal": "ألمنيوم مؤكسد بلون فضي",
+        "leather": "جلد بقري أزرق داكن بملمس محبّب",
+        "stitch": "أزرق فاتح",
+        "ring": "أزرق فاتح",
+        "alt": "مبخرة «تاج البرج» بمعدن فضي لؤلؤي وجلد أزرق داكن وحلقة قاعدة زرقاء فاتحة."
+      }
+    },
+    {
+      "id": "rose",
+      "image": "/images/corporate-gifts/design/wind-crown-rose.webp",
+      "swatch": ["#dcb09f", "#641721"],
+      "en": {
+        "name": "Rose gold, burgundy",
+        "grain": "Smooth calfskin",
+        "metal": "Rose gold anodised aluminium",
+        "leather": "Burgundy calfskin with a smooth face",
+        "stitch": "Dusty pink",
+        "ring": "Copper",
+        "alt": "Wind Crown oud burner in rose gold metal with burgundy leather and a copper base ring."
+      },
+      "ar": {
+        "name": "ذهبي وردي وعنابي",
+        "grain": "جلد عجل أملس",
+        "metal": "ألمنيوم مؤكسد بلون ذهبي وردي",
+        "leather": "جلد عجل عنابي أملس",
+        "stitch": "وردي هادئ",
+        "ring": "نحاسي",
+        "alt": "مبخرة «تاج البرج» بمعدن ذهبي وردي وجلد عنابي وحلقة قاعدة نحاسية."
+      }
+    }
+  ],
+  "details": [
+    {
+      "image": "/images/corporate-gifts/design/wind-crown-crown.webp",
+      "en": {
+        "title": "The crown lets the smoke out",
+        "text": "Air enters through slim slots along the body. Fragrant smoke leaves through the centre of the lid and rises out of the open crown.",
+        "alt": "Rose gold crown with a scalloped rim, narrow cut arches and a band of small triangles."
+      },
+      "ar": {
+        "title": "يخرج الدخان من التاج",
+        "text": "يدخل الهواء من فتحات رفيعة على امتداد الجسم، ويخرج الدخان العطري من وسط الغطاء ويرتفع عبر التاج المفتوح.",
+        "alt": "تاج ذهبي وردي بحافة مموّجة وأقواس ضيقة مفرّغة وشريط من المثلثات الصغيرة."
+      }
+    },
+    {
+      "image": "/images/corporate-gifts/design/wind-crown-leather.webp",
+      "en": {
+        "title": "Leather sits in the metal",
+        "text": "Four arched panels rest in recesses cut to their outline. A polished edge frames each one and the stitching follows the arch.",
+        "alt": "Turquoise leather arch with pale gold stitching, set flush into sand-coloured metal."
+      },
+      "ar": {
+        "title": "الجلد مثبّت داخل المعدن",
+        "text": "أربع لوحات مقوّسة تستقر في تجاويف مقصوصة على حدودها. يحيط بكل لوحة إطار مصقول وتتبع الخياطة شكل القوس.",
+        "alt": "قوس من الجلد الفيروزي بخياطة ذهبية فاتحة مثبّت داخل معدن بلون رملي."
+      }
+    },
+    {
+      "image": "/images/corporate-gifts/design/wind-crown-bowl.webp",
+      "en": {
+        "title": "One lift opens it",
+        "text": "The upper crown and lid turn back together. The aluminium bowl takes a whole piece of oud or a fragrance paste, then lifts out so the burner stays clean.",
+        "alt": "Open Wind Crown burner with a piece of oud wood in its aluminium bowl."
+      },
+      "ar": {
+        "title": "يُفتح بحركة واحدة",
+        "text": "يرتفع أعلى التاج والغطاء معاً إلى الخلف. يتّسع الوعاء الألمنيوم لقطعة عود كاملة أو لمعجون عطري، ثم يُرفع ليبقى داخل المبخرة نظيفاً.",
+        "alt": "مبخرة «تاج البرج» مفتوحة وفي وعائها الألمنيوم قطعة من خشب العود."
+      }
+    },
+    {
+      "image": "/images/corporate-gifts/design/wind-crown-port.webp",
+      "en": {
+        "title": "Controls stay out of the way",
+        "text": "One button and a line of small lights sit on a slim rib at the front. The USB-C port is on the matching rib at the back.",
+        "alt": "USB-C port on a slim vertical rib between two falcon blue leather arches."
+      },
+      "ar": {
+        "title": "أزرار لا تزاحم الشكل",
+        "text": "زر واحد وصف من الأضواء الصغيرة على ضلع رفيع في الأمام، ومنفذ USB-C على الضلع المقابل في الخلف.",
+        "alt": "منفذ USB-C على ضلع عمودي رفيع بين قوسين من الجلد الأزرق الداكن."
+      }
+    }
+  ],
+  "specs": [
+    {
+      "en": ["Height", "160 mm"],
+      "ar": ["الارتفاع", "160 مم"]
+    },
+    {
+      "en": ["Base diameter", "72 mm, sized for one hand and a car cup holder"],
+      "ar": ["قطر القاعدة", "72 مم، بمقاس يناسب اليد الواحدة وحامل الأكواب في السيارة"]
+    },
+    {
+      "en": ["Body", "Anodised aluminium"],
+      "ar": ["الجسم", "ألمنيوم مؤكسد"]
+    },
+    {
+      "en": ["Panels", "Four stitched leather arches"],
+      "ar": ["اللوحات", "أربعة أقواس من الجلد المخيط"]
+    },
+    {
+      "en": ["Bowl", "Removable aluminium bowl for oud pieces or fragrance paste"],
+      "ar": ["الوعاء", "وعاء ألمنيوم قابل للرفع لقطع العود أو المعجون العطري"]
+    },
+    {
+      "en": ["Power", "Rechargeable battery, charged by USB-C"],
+      "ar": ["الطاقة", "بطارية قابلة للشحن عبر USB-C"]
+    }
+  ]
+}

@@ -98,4 +98,12 @@
   {{- $fields = "Delegation visit\nOffice gifts (quantity):\nIndividual gifts (quantity):\nPreferred set and branding:\nVenue and delivery deadline:" -}}
   {{- if eq .Lang "ar" }}{{ $fields = "زيارة وفد\nعدد هدايا الجهات:\nعدد الهدايا الفردية:\nالطقم المطلوب وموضع الشعار:\nالموقع وآخر موعد للتسليم:" }}{{ end -}}
 {{- end -}}
+{{- if eq .Type "design" -}}
+  {{- $intro = "Hello MUSE, I would like to talk about a product design." -}}
+  {{- $fields = "Design (Wind Crown or my own idea): __\nFinish or company colours: __\nWho will receive it: __\nQuantity: __\nDelivery city and date: __" -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أودّ التحدث عن تصميم منتج." -}}
+    {{- $fields = "التصميم (تاج البرج أو فكرة خاصة بي): __\nالتشطيب أو ألوان الشركة: __\nالمستلمون: __\nالكمية: __\nمدينة التسليم وموعده: __" -}}
+  {{- end -}}
+{{- end -}}
 {{- return (printf "https://wa.me/%s?text=%s" .Site.Params.whatsapp (printf "%s\n%s\n%s" $intro $fields .Permalink | urlquery)) -}}

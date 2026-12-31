@@ -24,6 +24,8 @@
 </section>
 <section class="vg-category-section vg-wrap" aria-label="{{ $v.categoryTitle }}"><div class="vg-category-heading"><p>{{ $v.categoryTitle }}</p><a href="#gift-selection" data-reset class="vg-link">{{ $v.all }} <span aria-hidden="true">↗</span></a></div><div class="vg-category-grid">{{ range $new.categories }}{{ if ne .id "all" }}<a class="vg-category" data-collection="{{ .id }}" href="#gift-selection"><img src="{{ printf "images/corporate-gifts/v2/%s-card.webp" .image | relURL }}" alt="" width="160" height="160" loading="lazy"><span>{{ index .title $lang }}</span><span class="vg-category-arrow" aria-hidden="true">↗</span></a>{{ end }}{{ end }}</div></section>
 
+{{ partial "design-entry.html" . }}
+
 {{ partial "gift-buyer-routes.html" . }}
 
 <section class="vg-catalog vg-section" id="gift-selection" aria-labelledby="selection-heading"><div class="vg-wrap">

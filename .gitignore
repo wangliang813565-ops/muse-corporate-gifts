@@ -3,3 +3,4 @@ resources/
 .hugo_build.lock
 output/
 __pycache__/
+node_modules/

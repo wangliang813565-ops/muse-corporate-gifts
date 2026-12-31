@@ -10,6 +10,9 @@
   {{- range partialCached "catalogue-groups.html" . -}}
     {{- range .items -}}{{- $images = $images | append .image -}}{{- end -}}
   {{- end -}}
+{{- else if eq .Type "design" -}}
+  {{- range hugo.Data.product_design.finishes -}}{{- $images = $images | append .image -}}{{- end -}}
+  {{- range hugo.Data.product_design.details -}}{{- $images = $images | append .image -}}{{- end -}}
 {{- else if .Params.knowledgeId -}}
   {{- $images = $images | append .Params.image -}}
   {{- range .Params.products -}}

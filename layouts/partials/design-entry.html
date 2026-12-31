@@ -1,0 +1,7 @@
+{{ $d := hugo.Data.product_design }}{{ $ui := index $d.ui .Lang }}{{ $page := "product-design/" | relLangURL }}
+{{ $style := resources.FromString "css/product-design-entry.css" (readFile "static/css/product-design-entry.css") | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+<section class="pd-entry" id="product-design" aria-labelledby="product-design-heading">
+  <a class="pd-entry-image" href="{{ $page }}" tabindex="-1"><img src="{{ "/images/corporate-gifts/design/wind-crown-finishes.webp" | relURL }}" alt="{{ $ui.homeAlt }}" width="1800" height="1200" loading="lazy" decoding="async"></a>
+  <div class="pd-entry-copy"><p class="vg-kicker">{{ $ui.nav }}</p><h2 id="product-design-heading">{{ $ui.homeTitle }}</h2><p>{{ $ui.homeText }}</p><a class="vg-button" href="{{ $page }}">{{ $ui.homeButton }} <span aria-hidden="true">→</span></a></div>
+</section>

@@ -1,0 +1,62 @@
+{{ define "pagehead" }}
+{{ $d := hugo.Data.product_design }}
+<link rel="stylesheet" href="{{ "css/corporate-gifts.css" | relURL }}">
+{{ range slice "gift-atelier" "gift-knowledge" "product-design" }}
+{{ $path := printf "css/%s.css" . }}{{ $style := resources.FromString $path (readFile (printf "static/%s" $path)) | fingerprint }}
+<link rel="stylesheet" href="{{ $style.RelPermalink }}">
+{{ end }}
+<link rel="preload" as="image" href="{{ $d.stage.poster | relURL }}" fetchpriority="high">
+{{ end }}
+{{ define "main" }}
+{{ $lang := .Lang }}{{ $d := hugo.Data.product_design }}{{ $ui := index $d.ui $lang }}{{ $wa := partial "gift-whatsapp.html" . }}
+{{ $first := index (where $d.finishes "id" $d.stage.finish) 0 }}
+<div class="cg vg pd">
+<section class="pd-stage" id="wind-crown" data-design-stage data-models="{{ $d.stage.models | relURL }}" data-bytes="{{ (os.Stat (printf "static%s%s" $d.stage.models $d.stage.model)).Size }}" data-background="{{ $d.stage.background }}" data-finish="{{ $d.stage.finish }}" aria-labelledby="design-heading">
+  <div class="pd-copy">
+    <p class="vg-kicker">{{ $ui.kicker }}</p>
+    <h1 id="design-heading">{{ $ui.titleOne }}<br><em>{{ $ui.titleTwo }}</em></h1>
+    <p class="vg-lede">{{ $ui.lede }}</p>
+  </div>
+  <div class="pd-frame">
+    <img class="pd-poster" src="{{ $d.stage.poster | relURL }}" alt="{{ $ui.posterAlt }}" width="1800" height="900" fetchpriority="high" decoding="async">
+    <canvas role="img" aria-label="{{ $ui.canvas }}"></canvas>
+    <p class="pd-status" data-stage-status role="status" data-loading="{{ $ui.loading }}" data-failed="{{ $ui.failed }}" data-hint="{{ $ui.hint }}"></p>
+    <div class="pd-zoom"><button type="button" data-zoom="in" aria-label="{{ $ui.zoomIn }}">+</button><button type="button" data-zoom="out" aria-label="{{ $ui.zoomOut }}">−</button></div>
+  </div>
+  <div class="pd-controls">
+    <div class="pd-options">
+      <div class="pd-swatches" role="group" aria-label="{{ $ui.finish }}">{{ range $d.finishes }}{{ $t := index . $lang }}<button type="button" data-finish="{{ .id }}" aria-pressed="{{ eq .id $d.stage.finish }}" aria-label="{{ $t.name }}" title="{{ $t.name }}" style="--metal:{{ index .swatch 0 | safeCSS }};--leather:{{ index .swatch 1 | safeCSS }}"><i></i></button>{{ end }}</div>
+      <p class="pd-finish-name">{{ range $d.finishes }}{{ $t := index . $lang }}<span data-finish-name="{{ .id }}"{{ if ne .id $d.stage.finish }} hidden{{ end }}><strong>{{ $t.name }}</strong>{{ $t.grain }}</span>{{ end }}</p>
+      <button type="button" class="vg-button pd-lid" data-lid data-open="{{ $ui.open }}" data-close="{{ $ui.close }}" aria-pressed="false">{{ $ui.open }}</button>
+    </div>
+    <div class="pd-views" role="group" aria-label="{{ $ui.views }}">{{ range $d.views }}<button type="button" data-view="{{ .id }}" aria-pressed="{{ eq .id "front" }}">{{ index . $lang }}</button>{{ end }}</div>
+  </div>
+</section>
+
+<section class="vg-section vg-wrap" id="finishes" aria-labelledby="finishes-heading">
+  <div class="vg-section-heading"><h2 id="finishes-heading">{{ $ui.finishesTitle }}</h2><p>{{ $ui.finishesText }}</p></div>
+  <div class="pd-finishes">{{ range $d.finishes }}{{ $t := index . $lang }}
+    <article id="finish-{{ .id }}">
+      <img data-design-image src="{{ .image | relURL }}" alt="{{ $t.alt }}" width="1000" height="1250" loading="lazy" decoding="async">
+      <h3>{{ $t.name }}</h3>
+      <dl><dt>{{ $ui.metal }}</dt><dd>{{ $t.metal }}</dd><dt>{{ $ui.leather }}</dt><dd>{{ $t.leather }}</dd><dt>{{ $ui.stitch }}</dt><dd>{{ $t.stitch }}</dd><dt>{{ $ui.ring }}</dt><dd>{{ $t.ring }}</dd></dl>
+      <a class="vg-link" href="#wind-crown" data-show-finish="{{ .id }}" aria-label="{{ $ui.show }}: {{ $t.name }}">{{ $ui.show }} <span aria-hidden="true">↑</span></a>
+    </article>{{ end }}
+  </div>
+</section>
+
+<section class="pd-details" id="details" aria-labelledby="details-heading"><div class="vg-wrap">
+  <h2 id="details-heading">{{ $ui.detailsTitle }}</h2>
+  <div class="pd-detail-grid">{{ range $d.details }}{{ $t := index . $lang }}
+    <article><img data-design-image src="{{ .image | relURL }}" alt="{{ $t.alt }}" width="1600" height="1200" loading="lazy" decoding="async"><h3>{{ $t.title }}</h3><p>{{ $t.text }}</p></article>{{ end }}
+  </div>
+</div></section>
+
+<section class="vg-section vg-wrap pd-end">
+  <div class="pd-spec" id="specification"><h2>{{ $ui.specTitle }}</h2><p class="pd-object">{{ $ui.object }}</p><dl>{{ range $d.specs }}{{ $row := index . $lang }}<div><dt>{{ index $row 0 }}</dt><dd>{{ index $row 1 }}</dd></div>{{ end }}</dl></div>
+  <div class="pd-ask" id="start-a-design"><h2>{{ $ui.askTitle }}</h2><p>{{ $ui.askText }}</p><a class="vg-button" href="{{ $wa }}" target="_blank" rel="noopener noreferrer">{{ $ui.ask }} <span aria-hidden="true">↗</span></a>
+    <a class="vg-link" href="{{ $d.guide | relLangURL }}">{{ $ui.forms }}</a><a class="vg-link" href="{{ "guides/corporate-gift-customisation/" | relLangURL }}">{{ $ui.customise }}</a></div>
+</section>
+</div>
+{{ $script := resources.FromString "js/product-design.js" (readFile "static/js/product-design.js") | fingerprint }}<script type="module" src="{{ $script.RelPermalink }}"></script>
+{{ end }}

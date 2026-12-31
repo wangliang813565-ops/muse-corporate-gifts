@@ -111,7 +111,7 @@ def check_image_maps(index, sampled):
         require(mapped_images(language_map, label) == expected, label + ": image or page mismatch")
         check_home_dates(index, language_map, lang)
     # Compare independently against visible content. Reuse the existing page and image cache.
-    selector = ".vg-product-photo img, .vg-hero-image img, .gk-design-grid img, .gk-hero img, .gk-products img, [data-gift-catalogue] [data-view] img"
+    selector = ".vg-product-photo img, .vg-hero-image img, .gk-design-grid img, .gk-hero img, .gk-products img, [data-gift-catalogue] [data-view] img, [data-design-image]"
     for path in sampled:
         visible = set()
         for img in html(path).select(selector):

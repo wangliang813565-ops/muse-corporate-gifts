@@ -25,6 +25,7 @@
       <figcaption>
         <h3>{{ .name }}</h3>
         <p><strong>{{ .form }}</strong> {{ .presentation }}</p>
+        {{ if eq .id "wind-crown" }}<p><a class="gk-read" href="{{ "product-design/" | relLangURL }}">{{ (index hugo.Data.product_design.ui $.Lang).inline }} ↗</a></p>{{ end }}
         <a class="gk-oud-quote" href="{{ printf "https://wa.me/%s?text=%s" $.Site.Params.whatsapp (urlquery $draft) }}" target="_blank" rel="noopener noreferrer" aria-label="{{ if $ar }}اطلب عرض سعر عبر واتساب{{ else }}Request a WhatsApp quote for{{ end }} — {{ .name }}">{{ if $ar }}اطلب عرض سعر عبر واتساب{{ else }}Get a WhatsApp quote{{ end }} ↗</a>
       </figcaption>
     </figure>

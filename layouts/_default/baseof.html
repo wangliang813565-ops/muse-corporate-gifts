@@ -522,6 +522,7 @@
     <nav id="site-navigation">
       {{ $home := "/" | relLangURL }}
       <a href="{{ $home }}#gift-selection">{{ if eq .Lang "ar" }}الهدايا{{ else }}The gifts{{ end }}</a>
+      <a href="{{ "product-design/" | relLangURL }}"{{ if eq .Type "design" }} aria-current="page"{{ end }}>{{ if eq .Lang "ar" }}تصميم المنتجات{{ else }}Product design{{ end }}</a>
       <a href="{{ "guides/uae-corporate-gifting-calendar/" | relLangURL }}">{{ if eq .Lang "ar" }}حسب المناسبة{{ else }}By occasion{{ end }}</a>
       <a href="{{ "guides/corporate-gift-customisation/" | relLangURL }}">{{ if eq .Lang "ar" }}قدراتنا{{ else }}Our capabilities{{ end }}</a>
       <a href="{{ "guides/" | relLangURL }}">{{ if eq .Lang "ar" }}دليل الشراء{{ else }}Buying guides{{ end }}</a>

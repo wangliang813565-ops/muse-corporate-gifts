@@ -12,3 +12,5 @@ html:has(.cg){scroll-behavior:smooth;scroll-padding-top:25px}
 @media(max-width:460px){.cg-form-grid{grid-template-columns:1fr}.cg-field label{min-height:0}}
 @media(max-width:390px){.cg-actions{gap:15px}.cg-actions .cg-button{padding-inline:14px;gap:14px}.cg-actions .cg-text-link{gap:10px}.cg-hero-visual figcaption{gap:10px}.cg-image-index{font-size:9px;letter-spacing:1px}}
 @media(prefers-reduced-motion:reduce){html:has(.cg){scroll-behavior:auto}.cg *,.cg *::before,.cg *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(min-width:1101px) and (max-width:1360px){body.page-corporate-gifts header nav{gap:clamp(11px,1.35vw,18px)}body.page-corporate-gifts header nav a{white-space:nowrap;letter-spacing:.2px}}
+@media(min-width:1101px) and (max-width:1220px){body.page-corporate-gifts header nav{gap:11px}body.page-corporate-gifts header nav a{font-size:11px;letter-spacing:.1px}}
