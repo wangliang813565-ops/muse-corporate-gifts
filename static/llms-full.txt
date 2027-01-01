@@ -761,6 +761,7 @@ For desk play, compare [EKETOP](/#gift-eketop), [GiiKER Super Slide](/#gift-giik
 
 ### Approve a complete gift, not just the retail product
 For branded technology, confirm sourcing terms and regional after-sales arrangements alongside the selected model. Agree how the product, original instructions, accessories and greeting fit into the presentation. Branded boxes, sleeves and bilingual cards can carry your identity; product decoration is considered separately.
+If an extra cable changes after sample approval, [check the replacement with the device and the packed gift](/blog/tech-gift-accessory-substitution-check/) before releasing the affected sets.
 Send MUSE your recipient groups, approximate quantities, required date and preferred technology directions. We will shape a shortlist around the actual people and compare the complete presentation and delivery scope before production.
 
 ### How do we approve a charging gift for staff with different laptops?
@@ -819,6 +820,7 @@ https://gifts.aimuse.ae/ar/guides/premium-technology-gifts/
 
 ### اعتمد الهدية كاملة
 للمنتجات التقنية ذات العلامات المعروفة، أكّد شروط التوريد وخدمات ما بعد البيع الإقليمية مع الطراز المختار. اتفق على ترتيب المنتج والتعليمات الأصلية والملحقات والتهنئة داخل التغليف. تحمل العلبة والغلاف والبطاقة ثنائية اللغة هوية شركتك، فيما يُبحث تخصيص الجهاز نفسه على حدة.
+إذا تغيّر الكابل الإضافي بعد اعتماد العيّنة، [فجرّب البديل مع الجهاز وفي علبة الهدية الكاملة](/ar/blog/tech-gift-accessory-substitution-check/) قبل تسليم الأطقم المتأثّرة.
 أرسل إلى ميوز فئات المستلمين والكميات التقريبية والموعد المطلوب والاتجاهات التقنية المفضلة. نعدّ قائمة تناسب الأشخاص الفعليين، ونقارن نطاق التقديم والتسليم كاملاً قبل الإنتاج.
 
 ### كيف نعتمد شاحناً هديةً لموظفين يستخدمون حواسيب محمولة مختلفة؟
@@ -3293,6 +3295,68 @@ https://gifts.aimuse.ae/ar/blog/event-gift-registration-desk-opening-stock/
 ### مراجع
 - [دليل ميوز لهدايا المؤتمرات في دبي · حساب المستلمين وترقيم الكراتين](https://gifts.aimuse.ae/ar/guides/conference-exhibition-gifts-dubai/)
 - [دليل ميوز لتوصيل هدايا الفعاليات · من ينقل الكراتين من منطقة التفريغ؟](https://gifts.aimuse.ae/ar/blog/dubai-event-gifts-split-delivery/)
+
+## The supplier changed the cable in our executive gift. What needs checking again?
+https://gifts.aimuse.ae/blog/tech-gift-accessory-substitution-check/
+Hold the sets that use the replacement. Check the manufacturer’s packing list, both ends of the cable and charging with the intended power source. Then fit the whole gift into the final box. In this example eight of 24 gifts need another review because the new cable pack stands 3 mm too high.
+
+### Which parts actually come with the earbuds?
+For [HUAWEI FreeClip 2](/#gift-huawei-freeclip), [Huawei’s UAE specifications](https://consumer.huawei.com/ae-en/headphones/freeclip2/specs/) list a pair of earbuds, a charging case, a quick start and safety leaflet and a warranty card. The case has a USB-C charging port. Huawei explicitly excludes a USB-C charging cable from this pack.
+In this example the buyer adds one cable beside every sealed retail box. The supplier proposes changing that extra cable in eight sets. Keep the manufacturer’s contents together and give the two cable versions separate lines on the packing list.
+
+### What changes across the 24 sets?
+Suppose the original sample with cable A has passed review. The supplier offers cable B for eight sets. The counts and measurements below are illustrative. Measure the coiled cable with its tie and wrapper in place. Allow 18 mm from the finished pocket floor to the underside of the closed lid, including the effect of the greeting card.
+| Extra cable | Sets | Packed height | Space remaining |
+| --- | ---: | ---: | --- |
+| A · approved | 16 | 15 mm | 3 mm clear |
+| B · proposed | 8 | 21 mm | 3 mm too high |
+The order still needs **16 + 8 = 24 cables** for 24 gifts. The extra height is 6 mm, but A had only 3 mm to spare. Keep the 16 unchanged sets under the existing approval. For the other eight, request a revised insert or a different cable pack before signing off.
+
+### What should the supplier demonstrate?
+**Connection.** Record both cable model numbers, lengths and connector types. In this example the agreed power source has a USB-C outlet. Check that each end seats fully in its intended port. Use a demonstration unit to verify charging with the proposed cable and that source. Record the result against the tested combination.
+**Complete fit.** Place the sealed retail box, wrapped cable and final card into the [finished insert](/blog/gift-box-insert-clearance-check/). Close the lid without pressure. Reopen it and look for a bowed lid, card marks or trapped plugs. Photograph the loaded and closed box and record the insert revision.
+Use the [technology gift guide](/guides/premium-technology-gifts/) to confirm the regional version. [Ask MUSE for a substitution list by model and one fully packed trial set](/?journal=tech-gift-accessory-substitution-check#gift-brief). Include the original and proposed accessories, affected quantity, power source, delivery city and date. Ask for any change to cost or timing before approval.
+
+### If both cables have USB-C plugs, can we skip the test?
+The plugs identify the connector shape. Check the cable specifications against the intended use and verify charging with the actual case and power source. The packed dimensions still need a separate check.
+
+### What if the new insert will be used in all 24 boxes?
+Recheck both versions in the revised insert. A deeper pocket could leave the smaller pack loose. Confirm retention and removal with each cable before approving the shared insert.
+
+### References
+- [HUAWEI UAE · FreeClip 2 specifications, charging method and box contents](https://consumer.huawei.com/ae-en/headphones/freeclip2/specs/)
+- [MUSE · Finished gift box insert and lid clearance](https://gifts.aimuse.ae/blog/gift-box-insert-clearance-check/)
+
+## غيّر المورّد كابل هدية المديرين التنفيذيين. ما الذي نعيد فحصه؟
+https://gifts.aimuse.ae/ar/blog/tech-gift-accessory-substitution-check/
+علّق اعتماد الأطقم التي تضمّ الكابل البديل. راجع قائمة محتويات العبوة من الشركة المصنّعة، وافحص طرفَي الكابل وجرّب الشحن بمصدر الطاقة المقصود. ثم جرّب وضع الهدية كاملة في علبتها النهائية. في هذا المثال تحتاج ثماني هدايا من أصل 24 إلى مراجعة جديدة لأن ارتفاع عبوة الكابل البديل يتجاوز المساحة المتاحة بمقدار 3 مم.
+
+### ماذا تتضمّن عبوة السماعات الأصلية؟
+بحسب [مواصفات هواوي في الإمارات](https://consumer.huawei.com/ae/headphones/freeclip2/specs/)، تضمّ عبوة [HUAWEI FreeClip 2](/ar/#gift-huawei-freeclip) زوجاً من السماعات وحافظة شحن ودليل التشغيل السريع مع معلومات السلامة وبطاقة ضمان. لحافظة الشحن منفذ USB-C، وتوضح هواوي أن العبوة لا تتضمّن كابل شحن من هذا النوع.
+نفترض أن المشتري طلب إضافة كابل واحد بجوار كل عبوة أصلية مغلقة. اقترح المورّد تغيير هذا الكابل الإضافي في ثمانية أطقم. أبقِ محتويات العبوة الأصلية معاً وخصّص سطراً مستقلاً لكلٍّ من نوعَي الكابل في كشف التعبئة.
+
+### ما الذي يتغيّر في الأطقم الـ24؟
+لنفترض أن العيّنة الأصلية التي تضمّ الكابل A اجتازت الفحص وأن المورّد يقترح الكابل B لثمانية أطقم. الأعداد والقياسات التالية افتراضية. قِس ارتفاع الكابل الملفوف مع رباطه وغلافه. نفترض أن الارتفاع المتاح من قاع الحجرة بعد تبطينها إلى أسفل الغطاء المغلق يبلغ 18 مم بعد احتساب سماكة بطاقة الإهداء.
+| الكابل الإضافي | عدد الأطقم | ارتفاع العبوة | الفراغ المتبقي |
+| --- | ---: | ---: | --- |
+| A المعتمد | 16 | 15 مم | فراغ 3 مم |
+| B المقترح | 8 | 21 مم | تجاوز بمقدار 3 مم |
+يبقى الإجمالي **24 كابلاً لعدد 24 هدية**، منها 16 بالكابل A و8 بالبديل. زاد ارتفاع العبوة 6 مم ولم يكن فوق العبوة الأولى سوى 3 مم. يظلّ اعتماد الأطقم الستة عشر سارياً إذا بقيت مواصفاتها كما هي. اطلب تعديل الحامل الداخلي أو تغيير تغليف الكابل قبل اعتماد الأطقم الثمانية الأخرى.
+
+### ماذا نطلب من المورّد أن يجرّب؟
+**التوصيل.** سجّل رقم طراز كل كابل وطوله ونوع الموصّل عند كل طرف. في مثالنا، لمصدر الطاقة المتفق عليه منفذ USB-C. تأكّد من دخول كل موصّل بالكامل في منفذه. جرّب شحن حافظة مخصّصة للاختبار باستخدام الكابل المقترح ومصدر الطاقة المحدّد. سجّل النتيجة مع بيانات القطع التي اختبرتها معاً.
+**تركيب الطقم كاملاً.** ضع العبوة الأصلية المغلقة والكابل المغلّف وبطاقة الإهداء النهائية في [الحامل الداخلي النهائي](/ar/blog/gift-box-insert-clearance-check/). أغلق الغطاء من دون ضغط وافتحه مجدداً. افحص تقوّس الغطاء وآثار الضغط على البطاقة وانحشار طرفَي الكابل. صوّر العلبة بمحتوياتها ثم بعد إغلاقها وسجّل إصدار الحامل.
+راجع [دليل الهدايا التقنية](/ar/guides/premium-technology-gifts/) لتأكيد النسخة الإقليمية. [اطلب من ميوز قائمة بالملحقات البديلة حسب الطراز وعيّنة كاملة بتغليفها النهائي](/ar/?journal=tech-gift-accessory-substitution-check#gift-brief). اذكر الملحق الأصلي والبديل والكمية المتأثّرة ومصدر الطاقة ومدينة التسليم وموعده. اطلب توضيح أي تغيير في التكلفة أو الموعد قبل الاعتماد.
+
+### هل يمكن تجاوز الاختبار إذا كان الكابلان مزوّدين بموصّلات USB-C؟
+شكل الموصّل وحده لا يكفي. طابق مواصفات الكابل مع الاستخدام المطلوب وجرّب الشحن بالحافظة ومصدر الطاقة الفعليين. افحص أبعاد عبوة الكابل بشكل مستقل.
+
+### ماذا لو استُخدم الحامل الجديد في العلب الأربع والعشرين؟
+أعِد فحص النوعين في الحامل المعدّل. قد تتحرّك العبوة الأصغر في الحجرة الأعمق. تحقّق من ثبات كل عبوة وسهولة إخراجها قبل اعتماد الحامل المشترك.
+
+### مراجع
+- [هواوي الإمارات · مواصفات FreeClip 2 وطريقة الشحن ومحتويات العلبة](https://consumer.huawei.com/ae/headphones/freeclip2/specs/)
+- [ميوز · فحص الحامل الداخلي والفراغ تحت غطاء علبة الهدية](https://gifts.aimuse.ae/ar/blog/gift-box-insert-clearance-check/)
 
 ## Wind Crown electric oud burner
 https://gifts.aimuse.ae/product-design/

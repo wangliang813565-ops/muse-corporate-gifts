@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "tech-gift-accessory-substitution-check" -}}
+  {{- $intro = "Hello MUSE, please quote one fully packed trial set and list the accessory changes by model." -}}
+  {{- $fields = "Device and regional version: __\nOriginal and proposed accessory references, length and connectors: __\nPower source: __\nTotal sets and affected sets: __\nCity and delivery date: __\nPlease separate retail contents from extras, confirm charging and insert checks, and show any cost or timing changes." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أرجو تسعير عيّنة كاملة بتغليفها النهائي وإرسال قائمة بتغييرات الملحقات حسب الطراز." -}}
+    {{- $fields = "الجهاز والنسخة الإقليمية: __\nطراز الملحق المعتمد والبديل والطول والموصّلات: __\nمصدر الطاقة: __\nإجمالي الأطقم وعدد الأطقم المتأثّرة: __\nالمدينة وموعد التسليم: __\nيرجى فصل محتويات العبوة الأصلية عن الإضافات وتوضيح نتائج فحص الشحن والحامل الداخلي وأي تغيير في التكلفة أو الموعد." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "event-gift-registration-desk-opening-stock" -}}
   {{- $intro = "Hello MUSE, please quote our event gifts and provide a packing list for opening and each registration desk refill." -}}
   {{- $fields = "Event date, venue and desk: __\nGift and total quantity: __\nOpening time and first group size: __\nEach refill (ready time and next group size): __\nReceiving point and person moving cartons to the desk: __\nPlease confirm units per carton, carton numbers and quantities by batch, delivery window and handover point." -}}
