@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1536" height="1024" viewBox="0 0 1536 1024">
+  <title>Repeat order · 126 mm from the left tangent to the insert wall</title>
+  <desc>Top views. Both 80 mm bodies share the same centre reference and the handle points right. The 110 mm outline leaves 16 mm, while the 116 mm outline leaves only 10 mm. The dashed line marks a 12 mm finger space.</desc>
+  <defs>
+    <linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#fffaf2"/><stop offset="1" stop-color="#e9e3d8"/></linearGradient>
+    <linearGradient id="foam" x2=".8" y2="1"><stop stop-color="#304c62"/><stop offset="1" stop-color="#11293e"/></linearGradient>
+    <linearGradient id="glaze" x2=".5" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e2ded5"/></linearGradient>
+    <radialGradient id="inside" cx=".43" cy=".36" r=".7"><stop stop-color="#d9d3c6"/><stop offset=".6" stop-color="#f6f5f0"/><stop offset=".9" stop-color="#e6e4de"/><stop offset="1" stop-color="#b1b0ae"/></radialGradient>
+    <pattern id="grain" width="16" height="13" patternUnits="userSpaceOnUse">
+      <path d="M0 2H6M12 9H16M3 7H5" stroke="white" stroke-width="1.6" stroke-opacity=".06"/>
+    </pattern>
+    <g id="tray">
+      <rect x="-30" y="184" width="690" height="592" rx="38" fill="url(#foam)"/>
+      <rect x="-30" y="184" width="690" height="592" rx="38" fill="url(#grain)"/>
+      <path d="M200 264A216 216 0 0 0 200 696A216 216 0 0 0 404.34 550H630V410H404.34A216 216 0 0 0 200 264Z" fill="#091a29"/>
+      <rect x="570" y="410" width="60" height="140" fill="#eed197" opacity=".62"/>
+      <path d="M570 363V600" stroke="#ffde99" stroke-width="4" stroke-dasharray="11 7"/>
+      <path d="M570 635V670M630 635V670M570 653H630" stroke="#ffde99" stroke-width="4"/>
+      <text x="570" y="727" text-anchor="middle" fill="#ffde99" font-family="Arial" font-weight="bold" font-size="40">12 mm</text>
+      <path d="M0 86V169M630 86V169M0 129H202M428 129H630" stroke="#1c354a" stroke-width="4"/>
+      <path d="M0 129l21 -9v18zM630 129l-21 -9v18z" fill="#1c354a"/>
+      <text x="315" y="147" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="52" fill="#1c354a">126 mm</text>
+    </g>
+    <g id="body">
+      <circle cx="200" cy="480" r="200" fill="url(#glaze)"/>
+      <circle cx="200" cy="480" r="188" fill="url(#inside)"/>
+      <path d="M183 480H217M200 463V497" stroke="#7c827e" stroke-width="3"/>
+      <text x="200" y="577" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="43" fill="#334852">Ø 80 mm</text>
+    </g>
+  </defs>
+  <rect width="1536" height="1024" fill="url(#paper)"/>
+  <g font-family="Arial" font-weight="bold" text-anchor="middle">
+    <g transform="translate(65 0)">
+      <use xlink:href="#tray"/>
+      <rect x="355" y="455" width="195" height="50" rx="25" fill="url(#glaze)"/>
+      <use xlink:href="#body"/>
+      <text x="200" y="428" font-size="92" fill="#12635e">A</text>
+      <path d="M0 804V947M550 804V947M630 804V947M0 867H166M384 867H550M550 867H630" fill="none" stroke="#12635e" stroke-width="4"/>
+      <text x="275" y="885" font-size="55" fill="#12635e">110 mm</text>
+      <text x="590" y="846" font-size="44" fill="#12635e">16</text>
+    </g>
+    <g transform="translate(841 0)">
+      <use xlink:href="#tray"/>
+      <rect x="355" y="455" width="225" height="50" rx="25" fill="url(#glaze)"/>
+      <use xlink:href="#body"/>
+      <text x="200" y="428" font-size="92" fill="#ac451d">B</text>
+      <path d="M0 804V947M580 804V947M630 804V947M0 867H181M399 867H580M580 867H630" fill="none" stroke="#ac451d" stroke-width="4"/>
+      <text x="290" y="885" font-size="55" fill="#ac451d">116 mm</text>
+      <rect x="577" y="808" width="56" height="45" fill="#f1ece3"/>
+      <text x="605" y="846" font-size="44" fill="#ac451d">10</text>
+    </g>
+  </g>
+</svg>

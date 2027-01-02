@@ -285,6 +285,7 @@ Already have both samples? [Check whether 22, 23 or 24 boxes are still due](/blo
 
 ### How to check a mixed delivery
 Ask for one packed sample of each selected combination. Verify that the card is visible on opening, the charger box stays in place and each cup has its own recess. Agree whether the samples count towards the order.
+For a repeat order with handled mugs, [compare the new mug with the old insert](/blog/repeat-gift-order-cup-insert-reuse/) and check that the recipient can lift it out.
 Send MUSE the quantities, logo locations, delivery city and handover date. Request separate lines for packaging, assembly and any spare items. For multiple offices, give a desk, travel and host count for each destination.
 
 ### Can I use the set calculator for newborn welcome boxes?
@@ -320,6 +321,7 @@ https://gifts.aimuse.ae/ar/guides/corporate-gift-sets-dubai/
 
 ### كيف نراجع الطلب قبل التسليم؟
 اطلب عيّنة مغلّفة من كل طقم اخترته. تأكّد من ظهور البطاقة عند الفتح وثبات علبة الشاحن ووجود تجويف مستقل لكل فنجان. اتفق مسبقاً على احتساب العيّنات ضمن الكمية أو خارجها.
+عند تكرار طلب أكواب بمقابض، [قارن الكوب الجديد بالحامل السابق](/ar/blog/repeat-gift-order-cup-insert-reuse/) وتأكّد من سهولة إخراجه من العلبة.
 أرسل إلى ميوز الكميات ومواضع الشعار ومدينة التسليم وموعده. اطلب بنوداً منفصلة للتغليف والتجميع والقطع الاحتياطية. وإذا تعددت المكاتب، فحدّد عدد أطقم المكتب والسفر والضيافة لكل موقع.
 
 ### هل يمكن استخدام حاسبة الأطقم لهدايا المواليد؟
@@ -3357,6 +3359,68 @@ https://gifts.aimuse.ae/ar/blog/tech-gift-accessory-substitution-check/
 ### مراجع
 - [هواوي الإمارات · مواصفات FreeClip 2 وطريقة الشحن ومحتويات العلبة](https://consumer.huawei.com/ae/headphones/freeclip2/specs/)
 - [ميوز · فحص الحامل الداخلي والفراغ تحت غطاء علبة الهدية](https://gifts.aimuse.ae/ar/blog/gift-box-insert-clearance-check/)
+
+## Can we reuse the gift box insert for a new batch of mugs?
+https://gifts.aimuse.ae/blog/repeat-gift-order-cup-insert-reuse/
+Reuse the insert only after a mug from the new batch sits in the old recess with the artwork facing the right way and lifts out easily. In this example both mugs fit inside the box. The longer handle leaves just 10 mm for fingers, 2 mm short of the agreed space, so hold the repeat order for a new fit check.
+
+### What changed if both mugs are 80 mm across?
+Take a handled cup like the [classic ceramic mug](/collections/corporate-gifts/#piece-white-mug). The measurements below are a paper exercise. For your order, use the approved insert and a wrapped mug from each batch. Mark the front of the box, the centre of the recess and the direction of the artwork.
+Viewed from above, both handles point to three o’clock. From the far left of the wrapped body to the insert wall on the right, the available span is 126 mm. In this exercise the buyer wants 12 mm clear beyond the handle for lifting. Set your own requirement with the person who will unpack the sample.
+| Mug | Body | Handle projects | Full width | Space beyond handle |
+| --- | ---: | ---: | ---: | ---: |
+| A · approved | 80 mm | 30 mm | 110 mm | 16 mm |
+| B · new batch | 80 mm | 36 mm | 116 mm | 10 mm |
+The maximum width for this layout is **126 − 12 = 114 mm**. Mug B measures 116 mm including the handle. Turning it towards the lid hinge could move the handle out of its cut-out or turn the artwork away from the recipient.
+
+### How can we check the outline before cutting another insert?
+Print two copies of the [A4 paper template (SVG)](/downloads/mug-insert-paper-check.svg) at 100% with scaling off. Check the 50 mm bar with a ruler. Cut around the solid outline of B on one sheet. Lay it over A on the other sheet, matching the centre crosses and the handle direction. The tip passes the dashed line by 2 mm.
+Repeat with your own outlines. Trace the widest projection of each wrapped mug from above, including the rim, handle and protective wrap. Line up the centres over the old insert. Check the handle opening along its full length, including the narrow point where it meets the body.
+
+### What should we approve before reordering?
+Pack the new mug alongside every other item on the [gift set list](/guides/corporate-gift-sets-dubai/). Add the card and check [lid clearance](/blog/gift-box-insert-clearance-check/) separately. Close and reopen the box. Ask someone to lift the mug without pulling up the insert or disturbing the next item. Record any snag and photograph the loaded sample with a ruler.
+[Ask MUSE to compare reuse and a new insert](/?journal=repeat-gift-order-cup-insert-reuse#gift-brief). Send the previous insert reference, new sample dimensions, handle direction, quantity, delivery city and date. Request a trial with the old insert and separate costs for reuse, a new cutting tool, replacement inserts and the revised sample.
+
+### Does a 12 mm gap always work?
+The 12 mm gap is a target for this example. The depth of the recess and the shape of the handle also affect grip. Check removal with the complete gift in front of you.
+
+### Can we keep the existing outer box?
+Possibly. Ask for a revised insert inside the same box and check the neighbouring items, lid and removal again. Confirm the box and insert separately on the approved sample.
+
+### References
+- [MUSE gift catalogue · Classic ceramic mug](https://gifts.aimuse.ae/collections/corporate-gifts/#piece-white-mug)
+- [MUSE · A4 paper outlines and 50 mm calibration bar](https://gifts.aimuse.ae/downloads/mug-insert-paper-check.svg)
+
+## هل يصلح الحامل الداخلي للعلبة السابقة لدفعة جديدة من الأكواب؟
+https://gifts.aimuse.ae/ar/blog/repeat-gift-order-cup-insert-reuse/
+أعد استخدام الحامل بعد تجربة كوب من الدفعة الجديدة في التجويف السابق والتأكّد من ظهور الرسم بالاتجاه المطلوب وسهولة رفع الكوب. في هذا المثال يتّسع التجويف لكلّ كوب على حدة، لكن المقبض الأطول يترك للأصابع 10 مم فقط. ينقصنا 2 مم عن الفراغ المتفق عليه، لذا نؤجّل اعتماد الطلب الجديد إلى حين إعادة التجربة.
+
+### ما الذي تغيّر إذا كان قطر كل كوب 80 مم؟
+لنأخذ كوباً بمقبض مثل [الكوب الخزفي الأبيض](/ar/collections/corporate-gifts/#piece-white-mug). القياسات التالية افتراضية لتوضيح طريقة المقارنة على الورق. لطلبك الفعلي، أحضر الحامل المعتمد وكوباً مغلّفاً من كل دفعة. حدّد مقدّمة العلبة ومركز التجويف واتجاه الرسم.
+عند النظر من أعلى، يتّجه المقبضان إلى اليمين عند موضع الساعة الثالثة. تبلغ المسافة من أقصى يسار جسم الكوب المغلّف إلى الجدار الأيمن للتجويف 126 مم. في المثال، طلب المشتري ترك 12 مم بعد طرف المقبض لإدخال الأصابع ورفع الكوب. حدّد الفراغ المطلوب مع من سيجرّب إخراج العيّنة.
+| الكوب | قطر الجسم | بروز المقبض | العرض الكلّي | الفراغ بعد المقبض |
+| --- | ---: | ---: | ---: | ---: |
+| A المعتمد | 80 مم | 30 مم | 110 مم | 16 مم |
+| B الدفعة الجديدة | 80 مم | 36 مم | 116 مم | 10 مم |
+إذا خصمنا 12 مم من أصل 126 مم، يصبح **أقصى عرض مسموح به 114 مم**. عرض الكوب B مع مقبضه 116 مم. وقد يؤدّي تدوير المقبض نحو مفصلة الغطاء إلى خروجه من الفتحة المخصّصة له أو إخفاء الرسم عن مستلم الهدية.
+
+### كيف نفحص شكل الكوب قبل قصّ حامل جديد؟
+اطبع نسختين من [النموذج الورقي بمقاس A4 بصيغة SVG](/downloads/mug-insert-paper-check.svg) بالحجم الفعلي 100% من دون تحجيم. قِس خط المعايرة بالمسطرة وتأكّد من أنّ طوله 50 مم. قصّ الكوب B على امتداد الخط الخارجي المتّصل في نسخة، ثم ضعه فوق الكوب A في النسخة الأخرى. طابق علامتَي المركز واتجاه المقبض. يتجاوز طرف المقبض الخط المتقطّع بمقدار 2 مم.
+كرّر التجربة على الكوبين الفعليين. ارسم من أعلى الحدود الخارجية عند أعرض نقاط كل كوب، بما فيها الحافة والمقبض والغلاف الواقي. حاذِ مركز كل رسم مع مركز التجويف في الحامل السابق. افحص فتحة المقبض على امتدادها، خصوصاً عند الجزء الضيّق حيث يتّصل المقبض بجسم الكوب.
+
+### ماذا نعتمد قبل تكرار الطلب؟
+ضع الكوب الجديد مع بقية القطع الواردة في [قائمة طقم الهدية](/ar/guides/corporate-gift-sets-dubai/). أضف البطاقة وافحص [الفراغ تحت الغطاء](/ar/blog/gift-box-insert-clearance-check/) بشكل مستقل. أغلق العلبة وافتحها ثم اطلب من شخص رفع الكوب من دون رفع الحامل أو تحريك القطعة المجاورة. سجّل أي موضع يعلق فيه الكوب وصوّر الطقم داخل العلبة وبجواره مسطرة.
+[اطلب من ميوز مقارنة تكلفة إعادة استخدام الحامل بتكلفة صنع حامل جديد](/ar/?journal=repeat-gift-order-cup-insert-reuse#gift-brief). أرسل رقم الحامل السابق وأبعاد العيّنة الجديدة واتجاه المقبض والكمية ومدينة التسليم وموعده. اطلب تجربة الكوب في الحامل السابق وتفصيل تكاليف إعادة الاستخدام وقالب القصّ الجديد والحوامل البديلة والعيّنة المعدّلة.
+
+### هل يكفي دائماً ترك فراغ 12 مم؟
+هذا الفراغ افتراض خاص بالمثال. يؤثّر عمق التجويف وشكل المقبض أيضاً في سهولة الإمساك بالكوب. جرّب إخراجه بعد ترتيب الطقم كاملاً في العلبة.
+
+### هل يمكن الاحتفاظ بالعلبة الخارجية نفسها؟
+قد يكون ذلك ممكناً. اطلب تجربة الحامل المعدّل في العلبة نفسها، ثم افحص القطع المجاورة والغطاء وسهولة الإخراج من جديد. سجّل اعتماد العلبة والحامل كلّاً على حدة.
+
+### مراجع
+- [دليل هدايا ميوز · الكوب الخزفي الأبيض](https://gifts.aimuse.ae/ar/collections/corporate-gifts/#piece-white-mug)
+- [ميوز · نموذج ورقي بمقاس A4 وخط معايرة بطول 50 مم](https://gifts.aimuse.ae/downloads/mug-insert-paper-check.svg)
 
 ## Wind Crown electric oud burner
 https://gifts.aimuse.ae/product-design/

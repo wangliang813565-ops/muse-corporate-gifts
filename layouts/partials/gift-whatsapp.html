@@ -6,6 +6,14 @@
   {{- $fields = printf "Reference: %s\nMy occasion and recipient group: __\nQuantity: __\nBranding or packaging: __\nDelivery city and date: __\nPlease confirm sample options and delivered cost." .Title -}}
   {{- if eq .Lang "ar" }}{{ $fields = printf "الموضوع: %s\nالمناسبة والمستلمون: __\nالكمية: __\nالشعار أو التغليف: __\nمدينة التسليم والموعد: __\nأرجو تأكيد خيارات العيّنات والتكلفة مع التوصيل." .Title }}{{ end -}}
 {{- end -}}
+{{- if eq .Params.knowledgeId "repeat-gift-order-cup-insert-reuse" -}}
+  {{- $intro = "Hello MUSE, please try the new mug in our previous insert and compare reuse with making a new insert." -}}
+  {{- $fields = "Previous order and insert reference: __\nNew mug model, wrapped diameter and full width with handle: __\nHandle direction, artwork position and space for lifting: __\nQuantity, delivery city and date: __\nPlease quote reuse and replacement separately, including any cutting tool and sample charges. Please show the packed set and how the mug lifts out." -}}
+  {{- if eq .Lang "ar" -}}
+    {{- $intro = "مرحباً ميوز، أرجو تجربة الكوب الجديد في الحامل السابق ومقارنة تكلفة إعادة استخدامه بتكلفة صنع حامل جديد." -}}
+    {{- $fields = "رقم الطلب السابق ومرجع الحامل: __\nطراز الكوب الجديد وقطره بعد التغليف وعرضه الكامل مع المقبض: __\nاتجاه المقبض وموضع الرسم والفراغ اللازم لرفع الكوب: __\nالكمية ومدينة التسليم وموعده: __\nيرجى تسعير إعادة الاستخدام والاستبدال كلّاً على حدة مع توضيح تكلفة قالب القصّ والعيّنة، وإظهار الطقم كاملاً داخل العلبة وطريقة إخراج الكوب." -}}
+  {{- end -}}
+{{- end -}}
 {{- if eq .Params.knowledgeId "tech-gift-accessory-substitution-check" -}}
   {{- $intro = "Hello MUSE, please quote one fully packed trial set and list the accessory changes by model." -}}
   {{- $fields = "Device and regional version: __\nOriginal and proposed accessory references, length and connectors: __\nPower source: __\nTotal sets and affected sets: __\nCity and delivery date: __\nPlease separate retail contents from extras, confirm charging and insert checks, and show any cost or timing changes." -}}

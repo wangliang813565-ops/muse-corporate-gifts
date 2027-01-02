@@ -20,7 +20,7 @@ imageFit: "contain"
 seoTitle: "Corporate Gift Sets Dubai | Plan Quantities & Get a Quote"
 imageAlt: "MUSE personalised leather folio for desk and travel sets"
 date: "2026-12-12T21:59:00+04:00"
-lastmod: "2026-12-27T08:02:00+04:00"
+lastmod: "2027-01-02T08:00:00+04:00"
 ---
 
 ## What goes into each gift set?
@@ -50,5 +50,7 @@ Already have both samples? [Check whether 22, 23 or 24 boxes are still due](/blo
 ## How to check a mixed delivery
 
 Ask for one packed sample of each selected combination. Verify that the card is visible on opening, the charger box stays in place and each cup has its own recess. Agree whether the samples count towards the order.
+
+For a repeat order with handled mugs, [compare the new mug with the old insert](/blog/repeat-gift-order-cup-insert-reuse/) and check that the recipient can lift it out.
 
 Send MUSE the quantities, logo locations, delivery city and handover date. Request separate lines for packaging, assembly and any spare items. For multiple offices, give a desk, travel and host count for each destination.
